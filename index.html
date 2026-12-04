@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="pt-BR" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vyral | Criatividade que viraliza resultados</title>
+<meta name="description" content="Agência de marketing estratégico e criativo. Social selling, TikTok Shop, influência e performance, do conteúdo ao checkout.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Vyral">
+<meta property="og:title" content="Vyral | Criatividade que viraliza resultados">
+<meta property="og:description" content="Agência de marketing estratégico e criativo. Social selling, TikTok Shop, influência e performance, do conteúdo ao checkout.">
+<meta property="og:url" content="https://vyralmedia.com.br/">
+<meta property="og:image" content="https://vyralmedia.com.br/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="brand/simbolo_Y_colorido.png" type="image/png">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="canonical" href="https://vyralmedia.com.br/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400..600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="brand/logo_horizontal_branca.png" fetchpriority="high">
+<link rel="preload" as="image" href="assets/video/vyral-colagem-08-16x9-poster.jpg" fetchpriority="high">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<style>
+:root {
+  --p-bg: #0b0b0b; --p-surface: #141414; --p-ink: #f5f5f5; --p-muted: #808080;
+  --p-accent: #ff007a; --p-accent-ink: #0b0b0b; --p-action: #ff007a; --p-action-ink: #0b0b0b;
+  --p-inv-bg: #f5f5f5; --p-inv-surface: #e2e2e2; --p-inv-ink: #0b0b0b; --p-inv-muted: #585858;
+  --p-inv-accent: #ff007a; --p-inv-accent-ink: #0b0b0b; --p-inv-action: #ff007a; --p-inv-action-ink: #0b0b0b;
+  --font-display: "Big Shoulders Display", "Inter", system-ui, sans-serif;
+  --font-text: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --display-weight: 400; --display-tracking: 0; --display-tracking-xl: 0; --ly-scale: 1;
+}
+/* a intro da marca (pedido do Caê em 04/12: a Vyral é nova, a logo tem de ficar na memória). A cada carregamento, a logo
+   "carrega" no centro da tela, da esquerda para a direita, com a linha neon embaixo; dá um pulso e a cortina sobe com a
+   linha neon na borda, revelando o hero. 1 s no total. Só CSS, então some sozinha mesmo se o script não chegar */
+.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #0b0b0b; pointer-events: none;
+  animation: intro-out .3s cubic-bezier(.76, 0, .24, 1) .72s both; }
+.intro::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 2px; background: #ff007a; box-shadow: 0 0 14px #ff007a;
+  opacity: 0; animation: intro-line .3s linear .72s both; }
+.intro__logo { position: relative; width: min(62vw, 440px); animation: intro-pop .24s ease-out .62s both; }
+.intro__logo img { display: block; width: 100%; height: auto; }
+.intro__base { opacity: .13; filter: grayscale(1); }
+.intro__fill { position: absolute; inset: 0; clip-path: inset(0 100% 0 0); animation: intro-fill .54s cubic-bezier(.6, 0, .25, 1) .08s both; }
+.intro__edge { position: absolute; top: -14%; bottom: -14%; left: 0; width: 2px; background: #ff007a; box-shadow: 0 0 12px #ff007a; opacity: 0;
+  animation: intro-edge .54s cubic-bezier(.6, 0, .25, 1) .08s both; }
+.intro__bar { position: absolute; left: 0; right: 0; bottom: -22px; height: 2px; background: #ff007a; transform: scaleX(0); transform-origin: 0 50%;
+  animation: intro-bar .54s cubic-bezier(.6, 0, .25, 1) .08s both; }
+@keyframes intro-fill { to { clip-path: inset(0 0 0 0); } }
+@keyframes intro-edge { 0% { left: 0; opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes intro-bar { to { transform: scaleX(1); } }
+@keyframes intro-pop { 0% { scale: 1; filter: none; } 45% { scale: 1.035; filter: drop-shadow(0 0 22px rgb(255 0 122 / .6)); } 100% { scale: 1.02; filter: drop-shadow(0 0 10px rgb(255 0 122 / .3)); } }
+@keyframes intro-out { to { transform: translateY(calc(-100% - 4px)); visibility: hidden; } }
+@keyframes intro-line { 0% { opacity: 0; } 12%, 100% { opacity: 1; } }
+/* com "reduzir movimento": a logo aparece inteira e a tela some num esmaecer curto, sem nada se mexer */
+@media (prefers-reduced-motion: reduce) {
+  .intro { animation: intro-fade .25s ease .6s both; }
+  .intro::after, .intro__edge, .intro__bar { display: none; }
+  .intro__logo, .intro__fill { animation: none; clip-path: none; }
+  @keyframes intro-fade { to { opacity: 0; visibility: hidden; } }
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>(()=>{const h=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('rv-on');setTimeout(()=>h.classList.add('hv-run'),700);setTimeout(()=>{if(!window.__vyralMotion)h.classList.add('rv-done')},3000)})()</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<style>
+  ::selection { background: var(--p-accent); color: var(--p-accent-ink); }
+  .nav__logo img { height: 26px; width: auto; }
+  /* o neon: uma palavra por título. A Big Shoulders não tem itálico: a palavra fica em neon e um peso acima */
+  :is(.hero, main > section, .closing) :is(h1, h2) em { font-style: normal; font-weight: 600; color: var(--accent); font-synthesis: none; }
+  /* os títulos na Big Shoulders, em caixa alta: condensada, ela pede um corpo maior que o do kit para ter a mesma presença */
+  main > section:not(.hero) h2 { font-size: calc(var(--t-h2) * 1.32); line-height: .98; text-transform: uppercase; letter-spacing: .005em; }
+  main > section:not(.hero) h2.manifesto__h { font-size: calc(var(--t-h1) * 1.18); line-height: .94; max-width: 16ch; }
+
+  /* ---------- o fundo que acompanha a rolagem (pedido do Caê em 04/12): um brilho neon que anda pela página e a palavra neon
+     do título da seção, gigante e vazada, correndo atrás de tudo. Une as dobras num fundo só; js/vyral-motion.js move as variáveis ---------- */
+  html { background: var(--p-bg); }
+  body { background: transparent; }
+  .bg-live { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .bg-live__glow { position: absolute; left: 50%; top: 50%; width: 80vmax; height: 80vmax; margin: -40vmax 0 0 -40vmax; border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(255 0 122 / .17), rgb(255 0 122 / .06) 52%, transparent);
+    transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0) scale(var(--gs, 1)); will-change: transform; }
+  .bg-live__glow--b { width: 56vmax; height: 56vmax; margin: -28vmax 0 0 -28vmax;
+    background: radial-gradient(closest-side, rgb(255 255 255 / .05), transparent);
+    transform: translate3d(calc(var(--gx, 0px) * -1.4), calc(var(--gy, 0px) * -.8), 0); }
+  .bg-live__word { position: absolute; left: 0; top: 52%; white-space: nowrap; font: 300 clamp(150px, 24vw, 400px)/.8 var(--font-display);
+    text-transform: uppercase; color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / .09);
+    transform: translate3d(var(--wx, 0px), -50%, 0); will-change: transform; transition: opacity .5s ease, filter .5s ease; }
+  .bg-live__word.is-swap { opacity: 0; filter: blur(12px); }
+  /* a linha neon do alto mostra quanto da página já passou */
+  .scroll-line { position: fixed; left: 0; top: 0; z-index: 60; width: 100%; height: 2px; background: var(--accent); transform-origin: 0 50%;
+    transform: scaleX(var(--sp, 0)); pointer-events: none; }
+
+  /* ---------- o hero (formato Sinnu): o vídeo de ponta a ponta, uma linha mono em cima e outra embaixo, o título no centro, em duas linhas ---------- */
+  .hero--vyral { background: #000; color: #fff; --ink: #fff; --muted: rgb(255 255 255 / .74); --line: rgb(255 255 255 / .28); --line-strong: rgb(255 255 255 / .6); overflow: clip; }
+  /* o vídeo escurecido e sem cor: os cartões brancos dele não disputam com o título fino */
+  .hero--vyral > .hero__bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; --hv-dim: brightness(.56) contrast(1.08) saturate(0); filter: var(--hv-dim); }
+  /* o escuro por cima do vídeo: mais fechado no meio, onde o título fica, e fundindo no preto da página embaixo */
+  .hero--vyral::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(60% 50% at 50% 50%, rgb(0 0 0 / .55), rgb(0 0 0 / .22) 70%, transparent),
+                linear-gradient(to bottom, rgb(0 0 0 / .8), rgb(0 0 0 / .3) 14%, transparent 26%, transparent 74%, var(--p-bg)); }
+  .hero--vyral::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; z-index: 1; height: 2px; background: var(--accent); opacity: 0; transform: scaleX(0); pointer-events: none; }
+  /* o efeito no vídeo: linhas de varredura finas e um grão que treme, por cima da imagem e por baixo do texto */
+  .hv-fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .5; mix-blend-mode: overlay;
+    background: repeating-linear-gradient(to bottom, rgb(255 255 255 / .07) 0 1px, transparent 1px 3px),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"); }
+  .hero--vyral > .wrap { position: relative; z-index: 2; }
+  .hero--vyral .hero-text { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .hv-kick, .hero--vyral .hero__lead { font: 400 clamp(12px, .3vw + 9px, 14px)/1.7 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: rgb(255 255 255 / .8); }
+  .hv-kick { margin-bottom: var(--s-6); }
+  .hero--vyral .hero__lead { margin-top: var(--s-6); max-width: 46ch; text-wrap: balance; }
+  .hero--vyral .hero__lead i { font-style: normal; color: var(--accent); }
+  .hero--vyral h1 { font: 300 clamp(52px, 8.4vw, 132px)/.86 var(--font-display); letter-spacing: .005em; text-transform: uppercase; max-width: none; text-wrap: initial; }
+  .hero--vyral h1 em { font-weight: 500; }
+  /* a máscara de cada linha tem folga em cima e embaixo, para a subida não cortar as letras */
+  .hv-line { display: block; overflow: clip; padding: .2em .1em; margin: -.2em -.1em; }
+  .hv-w { display: inline-block; }
+  .hero--vyral .btn-row { justify-content: center; margin-top: var(--s-7); }
+  /* uma frente por vez cruza o vídeo com rastro de RGB, como as frases da Sinnu (o texto troca no fim de cada passada) */
+  .hv-sweep { position: absolute; z-index: 1; left: 0; right: 0; bottom: 9%; text-align: center; white-space: nowrap; pointer-events: none;
+    font: 500 clamp(28px, 4.2vw, 64px)/1 var(--font-text); letter-spacing: -0.03em; color: rgb(255 255 255 / .9); mix-blend-mode: screen; }
+  .hv-sweep > span { display: inline-block; opacity: 0; }
+  /* o fechamento ecoa o hero: a assinatura grande, fina, em caixa alta */
+  .closing .close--type h2 { font: 300 clamp(44px, 6.4vw, 104px)/.88 var(--font-display); letter-spacing: .005em; text-transform: uppercase; max-width: 16ch; }
+  .closing .close--type h2 em { font-weight: 500; }
+  .closing__cta > .btn { flex: none; }
+  /* a Big Shoulders fica nos títulos; o botão grande e a frase do rodapé voltam para a Inter, que lê melhor nesse corpo */
+  .btn--xl { font: 500 clamp(18px, .5vw + 14px, 22px)/1 var(--font-text); letter-spacing: -0.01em; }
+  .footer__lede { font: 500 var(--t-lead)/1.35 var(--font-text); letter-spacing: -0.01em; }
+  /* o botão de pausa do vídeo no pé do hero, à direita */
+  .hv-strip { align-self: stretch; display: flex; justify-content: flex-end; align-items: center; min-height: 44px; }
+  /* o menu fica transparente enquanto está sobre o vídeo do hero */
+  .nav { transition: background-color .45s ease, border-color .45s ease; }
+  @media (min-width: 640px) { html.is-over-hero .nav:not(.is-open, :has(.nav__item:hover)) { background: transparent; border-bottom-color: transparent; } }
+  @media (max-width: 639px) {
+    /* no celular o vídeo começa abaixo do menu e se dissolve no preto antes do pé do hero: o manifesto abre com o mesmo vão
+       que as outras seções têm entre si */
+    .hero--vyral > .hero__bg { top: var(--nav); height: calc(100% - var(--nav) - 88px);
+      -webkit-mask: linear-gradient(to bottom, #000 60%, transparent); mask: linear-gradient(to bottom, #000 60%, transparent); }
+    /* o kit tira a faixa do hero no celular: aqui ela volta só com o botão de pausa, no canto de cima; o texto desce para o pé
+       do hero; a frase cruza o vídeo no alto */
+    .hero--vyral > .wrap > .hv-strip { display: flex; position: absolute; top: 12px; right: 0; min-height: 0; }
+    .hero--vyral .hero-text { justify-content: flex-end; padding-bottom: 72px; }
+    .hv-sweep { bottom: auto; top: 30%; }
+    /* os títulos um pouco mais juntos no celular: o método fecha nas duas telas */
+    main > section:not(.hero) h2 { line-height: .94; }
+    /* o manifesto cresce com o texto (num celular pequeno ele passa de uma tela) */
+    main > #agencia > .wrap > .manifesto.fill { flex: none; }
+    /* (com o seletor mais forte: as regras do tablet, mais abaixo, venciam estas) */
+    main > #agencia .manifesto__text { gap: var(--s-5); }
+    main > #agencia .develop { margin-top: var(--s-4); }
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .hero--vyral.is-held :is(h1 em, .hv-sweep > span, .hv-fx, .hero__bg) { animation-play-state: paused; }
+    .hv-sweep > span { animation: hv-sweep 4.2s cubic-bezier(.7, 0, .2, 1) 2.9s infinite; }
+    .hv-fx { animation: hv-grain .9s steps(4) infinite; }
+    /* a entrada, uma vez, ao abrir: o vídeo acende, a linha neon corta a tela, as palavras sobem das máscaras com o desfoque e o RGB do vídeo;
+       depois o vídeo segue num zoom lento, de ida e volta */
+    html.hv-run .hero--vyral > .hero__bg { animation: hv-video 1.9s cubic-bezier(.2, .8, .2, 1) both, hv-drift 22s ease-in-out 1.9s infinite alternate; }
+    html.hv-run .hero--vyral::after { animation: hv-scan 1.1s cubic-bezier(.7, 0, .2, 1) .15s both; }
+    html.hv-run .hero--vyral .hv-kick { animation: hv-up .9s cubic-bezier(.16, 1, .3, 1) .3s both; }
+    html.hv-run .hero--vyral .hv-w { animation: hv-rise 1.05s cubic-bezier(.16, 1, .3, 1) both; }
+    html.hv-run .hero--vyral .hv-line:nth-child(1) .hv-w:nth-child(1) { animation-delay: .42s; }
+    html.hv-run .hero--vyral .hv-line:nth-child(1) .hv-w:nth-child(2) { animation-delay: .5s; }
+    html.hv-run .hero--vyral .hv-line:nth-child(1) em.hv-w { animation: hv-rise 1.05s cubic-bezier(.16, 1, .3, 1) .6s both, hv-glitch 7s steps(1, end) 2.6s infinite; }
+    html.hv-run .hero--vyral .hv-line:nth-child(2) .hv-w { animation-delay: .72s; }
+    html.hv-run .hero--vyral .hero__lead { animation: hv-up .9s cubic-bezier(.16, 1, .3, 1) 1.1s both; }
+    html.hv-run .hero--vyral .btn-row { animation: hv-pop .8s cubic-bezier(.34, 1.56, .64, 1) 1.28s both; }
+    html.hv-run .hero--vyral .hv-strip { animation: hv-fade 1.2s ease 1.5s both; }
+    html.hv-run .nav { animation: hv-nav .9s cubic-bezier(.16, 1, .3, 1) .1s both; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hv-sweep { display: none; } }
+  @keyframes hv-video { from { opacity: 0; scale: 1.14; filter: blur(16px) brightness(2.2) contrast(1.4); } 45% { opacity: 1; } to { opacity: 1; scale: 1; filter: var(--hv-dim); } }
+  @keyframes hv-drift { from { transform: none; } to { transform: scale(1.07) translateY(-1.5%); } }
+  @keyframes hv-grain { 0% { background-position: 0 0, 0 0; } 25% { background-position: 0 1px, -40px 30px; } 50% { background-position: 0 2px, 60px -20px; } 75% { background-position: 0 1px, -20px -50px; } 100% { background-position: 0 0, 0 0; } }
+  @keyframes hv-sweep {
+    0%   { transform: translateX(-70vw) skewX(-18deg); filter: blur(14px); opacity: 0; text-shadow: -40px 0 rgb(255 0 122 / .9), 40px 0 rgb(0 230 255 / .8); }
+    16%  { transform: translateX(0) skewX(0); filter: blur(0); opacity: 1; text-shadow: -3px 0 rgb(255 0 122 / .7), 3px 0 rgb(0 230 255 / .6); }
+    22%, 70% { transform: translateX(0); filter: blur(0); opacity: .9; text-shadow: none; }
+    86%  { transform: translateX(70vw) skewX(18deg); filter: blur(14px); opacity: 0; text-shadow: 40px 0 rgb(255 0 122 / .9), -40px 0 rgb(0 230 255 / .8); }
+    100% { transform: translateX(70vw); opacity: 0; }
+  }
+  @keyframes hv-scan { 0% { opacity: 1; transform: scaleX(0); } 55% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1) scaleY(.2); } }
+  @keyframes hv-rise {
+    from { transform: translateY(150%) skewY(7deg); filter: blur(10px); text-shadow: -.06em 0 rgb(255 0 122 / .9), .06em 0 rgb(0 230 255 / .7); }
+    60% { filter: blur(0); text-shadow: -.02em 0 rgb(255 0 122 / .6), .02em 0 rgb(0 230 255 / .5); }
+    to { transform: none; filter: none; text-shadow: none; }
+  }
+  /* um corte de RGB de 0,4 s na palavra neon a cada 7 s, como os cortes do vídeo (pausa com o botão do vídeo) */
+  @keyframes hv-glitch {
+    0%, 93%, 100% { transform: none; text-shadow: none; clip-path: none; }
+    94% { transform: translateX(-.03em) skewX(-10deg); text-shadow: .05em 0 rgb(0 230 255 / .8), -.05em 0 #fff; clip-path: inset(10% 0 38% 0); }
+    95.5% { transform: translateX(.03em); text-shadow: -.04em 0 rgb(0 230 255 / .7); clip-path: inset(46% 0 4% 0); }
+    97% { transform: translateX(-.01em); text-shadow: .02em 0 #fff; clip-path: none; }
+  }
+  @keyframes hv-up { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes hv-pop { from { opacity: 0; transform: translateY(18px) scale(.86); } to { opacity: 1; transform: none; } }
+  @keyframes hv-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes hv-nav { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+
+  /* ---------- as dobras entram como na Sinnu (js/vyral-motion.js): títulos palavra a palavra, textos subindo, fotos e vídeos abrindo de cortina ---------- */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    html.rv-on:not(.rv-done) :is(main > section:not(.hero) h2, .closing h2):not(.rv-in) { opacity: 0; }
+    html.rv-on:not(.rv-done) :is(.rv-up, .rv-card):not(.rv-in) { opacity: 0; transform: translateY(40px); filter: blur(6px); }
+    html.rv-on .rv-up, html.rv-on .rv-card { transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform 1.1s cubic-bezier(.16, 1, .3, 1), filter .9s ease; transition-delay: var(--rv-d, 0ms); }
+    html.rv-on:not(.rv-done) .rv-curtain:not(.rv-in) { clip-path: inset(22% 6% 22% 6% round var(--r-lg)); }
+    html.rv-on:not(.rv-done) .rv-curtain:not(.rv-in) > :is(img, video) { scale: 1.22; }
+    html.rv-on .rv-curtain { transition: clip-path 1.3s cubic-bezier(.7, 0, .15, 1); transition-delay: var(--rv-d, 0ms); }
+    html.rv-on .rv-curtain > :is(img, video) { transition: scale 1.6s cubic-bezier(.16, 1, .3, 1); transition-delay: var(--rv-d, 0ms); }
+  }
+  /* a máscara de cada palavra tem folga em cima, embaixo e à direita (o itálico), nunca à esquerda: o título fica na linha da grade */
+  .rv-w { display: inline-block; overflow: clip; vertical-align: top; padding: .2em .08em .2em 0; margin: -.2em -.08em -.2em 0; }
+  .rv-w__in { display: inline-block; }
+  /* os vídeos de colagem: o pôster enquanto o arquivo não chega, o vídeo por cima quando toca */
+  .tile__media > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @media (hover: hover) and (pointer: fine) { a.tile:hover .tile__media > video { transform: scale(1.03); } a.tile:hover .tile__head h3 { color: var(--accent); } }
+  .tile__head h3 { transition: color var(--dur, .2s) var(--ease, ease); }
+  #servicos .tile { --tile-ratio: 4 / 3; }
+  .tile__num { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: var(--s-2); }
+  .tile__head .ic { flex: none; width: auto; height: 22px; }
+  /* a faixa de vídeo de "Por que a Vyral": a colagem 01 de ponta a ponta do .wrap, no que sobra da tela */
+  .film { position: relative; overflow: hidden; border-radius: var(--r-lg); background: #000; margin-top: var(--s-7); min-height: 320px; }
+  .film > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .porque__head { align-items: start; }
+  .porque__head > p { margin: 0; }
+  /* o manifesto: duas colunas da mesma altura; o título no topo, o texto no pé, a foto (picture-develops) de ponta a ponta ao lado */
+  .manifesto { align-items: stretch; }
+  .manifesto__text { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-7); }
+  .manifesto__h { font-size: var(--t-h1); line-height: 1.04; max-width: 15ch; text-box: trim-start cap alphabetic; }
+  .manifesto__text > .t-lead { max-width: 44ch; }
+  .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: 100%; min-height: 320px; }
+  .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+  /* as seis frentes: o vídeo cresce até o pé de cada tela */
+  @media (min-width: 1024px) {
+    #servicos .tile { grid-template-rows: minmax(0, 1fr) auto auto; }
+    #servicos .tile__media { aspect-ratio: auto; min-height: 260px; }
+    #por-que .card > p { min-height: 4lh; }
+    /* o texto de cada frente ocupa quatro linhas: os vídeos da mesma linha têm a mesma altura e os títulos ficam alinhados */
+    #servicos .tile > p { min-height: 4lh; }
+  }
+  /* o diagrama do squad no chão escuro da página */
+  #por-que .panel { --ground-bg: #1a1a1a; }
+  /* o formulário */
+  .form-card { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-7); }
+  .form-card > h3 { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; margin-bottom: var(--s-5); }
+  #por-que .card > h3 { font-size: var(--t-card); line-height: 1.3; }
+  .form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .form legend { padding: 0; margin-bottom: var(--s-2); }
+  .choices { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+  .choice { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; font-weight: 400; font-size: var(--t-body); cursor: pointer; }
+  .field .choice input, .field input.consent__box { width: 20px; height: 20px; padding: 0; flex: none; accent-color: var(--p-accent); }
+  .consent { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; font-weight: 400; cursor: pointer; }
+  .consent a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color var(--dur, .2s) var(--ease, ease), text-decoration-thickness var(--dur, .2s) var(--ease, ease); }
+  .consent a:hover { color: var(--accent); text-decoration-thickness: 2px; }
+  .conversa__photo { position: relative; overflow: hidden; border-radius: var(--r-lg); flex: 1 1 0; min-height: 200px; margin-top: var(--s-6); }
+  .conversa__photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #conversa .wrap > .grid { flex: 1 1 auto; align-items: stretch; }
+  #conversa .span-5 { display: flex; flex-direction: column; }
+  .closing .nav__logo img { height: 30px; }
+  /* o método no desktop: a moldura das fotos ocupa a tela como as outras seções (o kit centraliza um bloco mais baixo e abre um vão maior antes e depois) */
+  main #como.is-live .mo-pc__visuals { aspect-ratio: auto; height: calc(100svh - 192px); }
+  /* de 640 a 1279 o kit estica o .wrap até a altura da seção (flex 1 0 auto); a moldura fixa do método precisa ficar com uma tela */
+  main > #como.is-live > .mo-pc__grid { flex: none; }
+  /* o link da seção na tela: neon, com o traço de 2px do kit */
+  .nav__link[aria-current="true"] { color: var(--accent); }
+  .nav__link[aria-current="true"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .nav__link[aria-current="true"]::after { left: var(--s-2); right: var(--s-2); } }
+  .nav.is-open .nav__link[aria-current="true"]::after { left: 0; right: auto; width: 24px; bottom: 10px; }
+  .footer__legal a { color: inherit; }
+  /* 1024-1279: os três cards de "Por que" seguem lado a lado (o kit põe dois e deixa um sozinho) */
+  @media (min-width: 1024px) and (max-width: 1279px) { #por-que .grid > .card.span-4 { grid-column: auto / span 4; } }
+  @media (max-width: 1023px) {
+    .manifesto { align-items: start; }
+    .manifesto__text { gap: var(--s-6); }
+    .develop { align-self: start; width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 9; margin-top: var(--s-6); }
+    #conversa .wrap > .grid { align-items: start; }
+    .conversa__photo { flex: none; min-height: 0; aspect-ratio: 16 / 9; margin-top: var(--s-6); }
+    .form-card { background: none; padding: 0; border-radius: 0; }
+    /* tablet e celular: o formulário e a foto em duas telas; os passos do método em duas telas (a seção seguinte nunca aparece pela metade) */
+    #conversa { --h: 2; }
+    main > #como[data-moment]:not(.is-live) { min-height: 200vh; min-height: 200svh; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    /* as frentes em linhas: o vídeo à esquerda, o texto à direita, três por tela */
+    #servicos .tile { grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gutter); row-gap: var(--s-2); align-content: start; --tile-ratio: 3 / 2; }
+    #servicos .tile__media { grid-row: 1 / span 2; }
+    /* os três cards de "Por que" na horizontal: o texto à esquerda, o painel à direita */
+    #por-que .grid > .card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-content: start; }
+    #por-que .card > .panel { grid-column: 2; grid-row: 1 / span 2; --p-h: 200px; margin: calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) 0; border-radius: calc(var(--c-r) - var(--c-gap)); }
+    /* as fotos do método quadradas no tablet: os quatro passos enchem as duas telas */
+    #como:not(.is-live) .mo-pc__visual > img { aspect-ratio: 1; max-height: 36svh; }
+    .conversa__photo { aspect-ratio: 1; }
+    .closing__links .grid > .footer__col { grid-column: auto / span 4; }
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) { #servicos .tile__media { min-height: 140px; } }
+  @media (max-width: 639px) {
+    /* celular: cada frente numa linha, o vídeo vertical à esquerda e o texto à direita; as seis cabem em duas telas */
+    #servicos .tile { grid-column: 1 / -1; grid-template-columns: 128px minmax(0, 1fr); column-gap: var(--s-4); row-gap: var(--s-2); align-content: start; --tile-ratio: 3 / 4; }
+    #servicos .tile__media { grid-row: 1 / span 2; align-self: start; }
+    /* o método: cada foto numa faixa larga (21:9) embaixo do passo, para os quatro passos fecharem duas telas */
+    #como:not(.is-live) .mo-pc__visual > img { aspect-ratio: 21 / 9; max-height: none; object-position: 50% 38%; }
+    /* Por que: o filme em 16:9 e os painéis mais baixos, para a seção caber em duas telas */
+    #por-que .film { flex: none; height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+    #por-que .card > .panel { --p-h: 136px; }
+    #por-que .card:has(.dg) > .panel { --p-h: 200px; } /* o diagrama precisa de altura para as linhas aparecerem */
+    .conversa__photo { aspect-ratio: 4 / 5; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Vyral",
+  "slogan": "Criatividade que viraliza resultados.",
+  "description": "Agência de marketing estratégico e criativo. Social selling, TikTok Shop, influência e performance, do conteúdo ao checkout.",
+  "url": "https://vyralmedia.com.br/",
+  "logo": "https://vyralmedia.com.br/brand/logo_horizontal_branca.png",
+  "knowsAbout": ["Social selling", "TikTok Shop", "Marketing de influência", "Conversão e performance", "Retenção e recompra", "Pós-venda"]
+}
+</script>
+</head>
+<body>
+
+<div class="intro" aria-hidden="true">
+  <div class="intro__logo">
+    <img class="intro__base" src="brand/logo_horizontal_branca.png" alt="" width="1024" height="232" fetchpriority="high">
+    <img class="intro__fill" src="brand/logo_horizontal_branca.png" alt="" width="1024" height="232">
+    <span class="intro__edge"></span><span class="intro__bar"></span>
+  </div>
+</div>
+<script>(()=>{const i=document.currentScript.previousElementSibling;const end=()=>i.remove();i.addEventListener('animationend',e=>{if(e.target===i)end()});setTimeout(end,2500)})()</script>
+
+<div class="bg-live" aria-hidden="true"><div class="bg-live__glow"></div><div class="bg-live__glow bg-live__glow--b"></div><div class="bg-live__word"></div></div>
+<div class="scroll-line" aria-hidden="true"></div>
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="nav__logo" href="#top"><img src="brand/logo_horizontal_branca-252.png" alt="Vyral" width="115" height="26"></a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#agencia">A agência</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#servicos">Serviços <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-2" href="#social-selling"><div class="panel"><img class="frame__img" src="assets/video/vyral-colagem-03-16x9-poster-400.jpg" width="400" height="225" alt="Colagem de conversas e de um pagamento no celular" loading="lazy"></div><span class="t-card">Social selling</span></a>
+            <a class="menu-card span-2" href="#tiktok-shop"><div class="panel"><img class="frame__img" src="assets/video/vyral-colagem-04-16x9-poster-400.jpg" width="400" height="225" alt="Colagem de uma live e de uma vitrine de vídeo" loading="lazy"></div><span class="t-card">TikTok Shop</span></a>
+            <a class="menu-card span-2" href="#influencia"><div class="panel"><img class="frame__img" src="assets/video/vyral-colagem-02-16x9-poster-400.jpg" width="400" height="225" alt="Colagem de creators gravando com o celular" loading="lazy"></div><span class="t-card">Influência</span></a>
+            <a class="menu-card span-2" href="#performance"><div class="panel"><img class="frame__img" src="assets/video/vyral-colagem-05-16x9-poster-400.jpg" width="400" height="225" alt="Colagem de gráficos de campanha e de um analista à noite" loading="lazy"></div><span class="t-card">Conversão e performance</span></a>
+            <a class="menu-card span-2" href="#retencao"><div class="panel"><img class="frame__img" src="assets/video/vyral-colagem-06-16x9-poster-400.jpg" width="400" height="225" alt="Colagem de uma caixa aberta e de mensagens de recompra" loading="lazy"></div><span class="t-card">Retenção e recompra</span></a>
+            <a class="menu-card span-2" href="#pos-venda"><div class="panel"><img class="frame__img" src="assets/video/vyral-colagem-07-16x9-poster-400.jpg" width="400" height="225" alt="Colagem de uma entrega na porta e de um atendimento por chat" loading="lazy"></div><span class="t-card">Pós-venda</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#por-que">Por que a Vyral</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#conversa">Vamos conversar</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Abrir o menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+    <section class="hero hero--vyral is-entered" data-enter aria-labelledby="hero-h">
+    <video class="hero__bg" data-video="08" data-pause="hero-pause" data-ambient data-phone="v" data-fit="auto" muted loop playsinline preload="none" poster="assets/video/vyral-colagem-08-16x9-poster.jpg" aria-hidden="true"></video>
+    <div class="hv-fx" aria-hidden="true"></div>
+        <div class="hv-sweep" aria-hidden="true" data-words="Social selling|TikTok Shop|Influência|Conversão e performance|Retenção e recompra|Pós-venda"><span>Social selling</span></div>
+    <div class="wrap">
+      <div class="hero-text hero__in">
+        <p class="hv-kick">Agência de marketing estratégico e criativo</p>
+        <h1 id="hero-h"><span class="hv-line"><span class="hv-w">Criatividade</span> <span class="hv-w">que</span> <em class="hv-w">viraliza</em></span> <span class="hv-line"><span class="hv-w">resultados.</span></span></h1>
+        <p class="hero__lead">Do conteúdo ao <i>checkout</i>, um squad que cria, distribui e vende.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#conversa">Vamos conversar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      </div>
+      <div class="hero-strip hv-strip">
+        <button class="loop-pause" id="hero-pause" type="button" aria-label="Pausar o vídeo"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="agencia" aria-labelledby="agencia-h">
+    <div class="wrap">
+            <div class="grid manifesto fill">
+        <div class="manifesto__text span-6">
+          <h2 class="manifesto__h" id="agencia-h">A Vyral é uma agência focada em transformar atenção em <em>venda.</em></h2>
+          <p class="t-lead">Unimos estratégia, criação e performance: social selling, TikTok Shop, influência, conversão, retenção e pós-venda. Um squad dedicado entra no seu negócio, cria, distribui e acompanha cada entrega até o resultado.</p>
+        </div>
+        <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="assets/img/reuniao-letreiro-1600.jpg" srcset="assets/img/reuniao-letreiro-800.jpg 598w, assets/img/reuniao-letreiro-1600.jpg 1194w" sizes="(min-width: 1024px) 50vw, 100vw" alt="Na sala de reunião da Vyral, uma pessoa apresenta ao time diante do letreiro aceso da marca, enquanto um colega passa apressado em primeiro plano" width="1194" height="1600" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="servicos" aria-labelledby="servicos-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="servicos-h">Seis frentes. Um único objetivo: <em>resultado.</em></h2>
+          <p>A gente cria, distribui e vende com um squad dedicado a cada cliente. Comece pela frente que o seu negócio precisa agora.</p>
+        </div>
+        <div class="grid">
+          <a class="tile span-4" id="social-selling" href="#conversa" data-front="Social selling">
+            <div class="tile__media m-zoom"><video data-video="03" data-hover data-fit="auto" muted loop playsinline preload="none" poster="assets/video/vyral-colagem-03-16x9-poster-800.jpg" aria-hidden="true"></video></div>
+            <div class="tile__head"><h3><span class="tile__num">01</span>Social selling</h3></div>
+            <p>A conversa certa, no canal certo, quando a pessoa está pronta para comprar. Conteúdo que abre o diálogo e conduz até o checkout.</p>
+          </a>
+          <a class="tile span-4" id="tiktok-shop" href="#conversa" data-front="TikTok Shop">
+            <div class="tile__media m-zoom"><video data-video="04" data-hover data-fit="auto" muted loop playsinline preload="none" poster="assets/video/vyral-colagem-04-16x9-poster-800.jpg" aria-hidden="true"></video></div>
+            <div class="tile__head"><h3><span class="tile__num">02</span>TikTok Shop</h3><img class="ic" src="assets/icons/tiktok.svg" alt="TikTok" width="35" height="40" loading="lazy"></div>
+            <p>Vitrine, live e criativo no mesmo lugar. A gente estrutura a loja, o conteúdo e a operação para o vídeo virar pedido.</p>
+          </a>
+          <a class="tile span-4" id="influencia" href="#conversa" data-front="Influência">
+            <div class="tile__media m-zoom"><video data-video="02" data-hover data-fit="auto" muted loop playsinline preload="none" poster="assets/video/vyral-colagem-02-16x9-poster-800.jpg" aria-hidden="true"></video></div>
+            <div class="tile__head"><h3><span class="tile__num">03</span>Influência</h3></div>
+            <p>O creator certo para o produto certo, escolhido pelo público e pelo histórico de venda, não pelo número de seguidores. Publicidade identificada, do briefing ao resultado.</p>
+          </a>
+        </div>
+      </div>
+      <div class="grid">
+        <a class="tile span-4" id="performance" href="#conversa" data-front="Conversão e performance">
+          <div class="tile__media m-zoom"><video data-video="05" data-hover data-fit="auto" muted loop playsinline preload="none" poster="assets/video/vyral-colagem-05-16x9-poster-800.jpg" aria-hidden="true"></video></div>
+          <div class="tile__head"><h3><span class="tile__num">04</span>Conversão e performance</h3></div>
+          <p>Mídia, criativo e página trabalhando juntos. A gente testa, mede e escala o que traz venda de verdade, sem inflar métrica de vaidade.</p>
+        </a>
+        <a class="tile span-4" id="retencao" href="#conversa" data-front="Retenção e recompra">
+          <div class="tile__media m-zoom"><video data-video="06" data-hover data-fit="auto" muted loop playsinline preload="none" poster="assets/video/vyral-colagem-06-16x9-poster-800.jpg" aria-hidden="true"></video></div>
+          <div class="tile__head"><h3><span class="tile__num">05</span>Retenção e recompra</h3></div>
+          <p>A venda não acaba no pix. CRM, conteúdo e oferta para o cliente voltar e para render mais quem já conhece a marca.</p>
+        </a>
+        <a class="tile span-4" id="pos-venda" href="#conversa" data-front="Pós-venda">
+          <div class="tile__media m-zoom"><video data-video="07" data-hover data-fit="auto" muted loop playsinline preload="none" poster="assets/video/vyral-colagem-07-16x9-poster-800.jpg" aria-hidden="true"></video></div>
+          <div class="tile__head"><h3><span class="tile__num">06</span>Pós-venda</h3></div>
+          <p>Atendimento, reputação e relacionamento depois da compra. O pós faz parte da estratégia, não fica para depois.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+    <section class="section" id="como" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="como-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <div class="section-head">
+          <h2 id="como-h">Estratégia, design e gestão das <em>entregas.</em></h2>
+          <p>O marketing da Vyral transforma o que o cliente precisa em estratégia, criação e resultado medido. A gente planeja as estratégias, cria as peças e acompanha cada entrega até o resultado. Também cuida da própria marca Vyral, para que ela viralize do mesmo jeito que promete aos clientes.</p>
+        </div>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>01 Escuta e diagnóstico</h3>
+            <p>Entendemos o negócio, o público e o ponto de partida. O plano nasce do que precisa acontecer, não de um pacote pronto.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/lounge-cliente-1600.jpg" srcset="assets/img/lounge-cliente-800.jpg 644w, assets/img/lounge-cliente-1600.jpg 1288w" sizes="(min-width: 640px) 50vw, 320px" alt="No lounge da Vyral, um estrategista de moletom ouve uma cliente que explica com as mãos, sob o letreiro da marca, e alguém passa borrado na frente" width="1288" height="1600" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>02 Estratégia e criação</h3>
+            <p>Desenhamos as frentes, a oferta e as peças no mesmo squad.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/mural-ideias-1600.jpg" srcset="assets/img/mural-ideias-800.jpg 644w, assets/img/mural-ideias-1600.jpg 1288w" sizes="(min-width: 640px) 50vw, 320px" alt="Numa sala clara, duas pessoas organizam post-its e fotos de referência na parede branca, e um colega passa borrado em primeiro plano" width="1288" height="1600" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>03 Distribuição e venda</h3>
+            <p>Colocamos o trabalho para circular: conteúdo, creators, mídia, TikTok Shop e social selling.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/parede-conteudo-1600.jpg" srcset="assets/img/parede-conteudo-800.jpg 644w, assets/img/parede-conteudo-1600.jpg 1288w" sizes="(min-width: 640px) 50vw, 320px" alt="Diante da parede com o slogan da Vyral, duas pessoas riem de um vídeo vertical no celular enquanto um colega passa apressado" width="1288" height="1600" loading="lazy" style="object-position: 50% 28%"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>04 Medição e ajuste</h3>
+            <p>O que performa, escala. O que não performa, a gente corrige ou para.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/numeros-janela-1600.jpg" srcset="assets/img/numeros-janela-800.jpg 644w, assets/img/numeros-janela-1600.jpg 1288w" sizes="(min-width: 640px) 50vw, 320px" alt="De moletom da Vyral, uma pessoa acompanha gráficos no monitor ao lado da janela, com a caneca da marca na mesa, enquanto um colega passa ao fundo" width="1288" height="1600" loading="lazy"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section g2" id="por-que" aria-labelledby="por-que-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="grid porque__head">
+          <h2 class="span-6" id="por-que-h">Do conteúdo ao <em>checkout.</em></h2>
+          <p class="t-lead span-6 start-7">A gente entra no seu negócio, faz o trabalho circular e acompanha cada entrega até o resultado.</p>
+        </div>
+        <div class="film fill">
+          <video data-video="01" data-ambient data-fit="auto" muted loop playsinline preload="none" poster="assets/video/vyral-colagem-01-16x9-poster.jpg" aria-hidden="true"></video>
+          <button class="loop-pause" type="button" aria-label="Pausar o vídeo"></button>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-4">
+          <h3>Squad dedicado</h3>
+          <p>Estratégia, criação e performance no mesmo time. Você sabe com quem está falando, e o trabalho não muda de mão no meio do caminho.</p>
+          <div class="panel"><div class="dg" data-diagram><script type="application/json">{"layout":"hub","alt":"O squad da Vyral junta estratégia, criação e performance no mesmo time.","ground":"none","motion":{"pulse":"none"},"center":{"label":"Squad","icon":"ui:users"},"spokes":[{"label":"Estratégia","icon":"ui:compass"},{"label":"Criação","icon":"ui:pen-tool"},{"label":"Performance","icon":"ui:chart-line"}]}</script></div></div>
+        </article>
+        <article class="card card--row span-4">
+          <h3>Do conteúdo ao checkout</h3>
+          <p>A gente não entrega a peça e some. O conteúdo circula, a venda acontece e o acompanhamento continua.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/pedido-mesa-1600.jpg" srcset="assets/img/pedido-mesa-800.jpg 598w, assets/img/pedido-mesa-1600.jpg 1194w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) 45vw, 30vw" alt="Uma pessoa confere o pedido confirmado no celular diante do notebook com o funil de vendas, da caneca e da agenda da Vyral, enquanto dois colegas passam borrados" width="1194" height="1600" loading="lazy"></div>
+        </article>
+        <article class="card card--row span-4">
+          <h3>Decisão por dados</h3>
+          <p>Acompanhamos o que circula e o que vende. O que performa, escala. O que não performa, a gente corrige ou para. A Vyral cuida da própria marca com o mesmo rigor que leva ao cliente.</p>
+                    <div class="panel"><img class="frame__img" src="assets/img/resultados-sala-1600.jpg" srcset="assets/img/resultados-sala-800.jpg 598w, assets/img/resultados-sala-1600.jpg 1194w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) 45vw, 30vw" alt="Na sala do letreiro da Vyral, o time acompanha os gráficos subindo no telão e uma pessoa ergue o braço para comemorar, enquanto um colega passa em primeiro plano" width="1194" height="1600" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="section" id="conversa" aria-labelledby="conversa-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="conversa-h">Vamos criar o que a sua marca precisa <em>vender.</em></h2>
+            <p>Fala o que a sua marca precisa resolver. A gente retorna com atenção e com um próximo passo claro.</p>
+          </div>
+          <div class="conversa__photo"><img src="assets/img/cafe-sofa-800.jpg" srcset="assets/img/cafe-sofa-800.jpg 800w, assets/img/cafe-sofa-1600.jpg 1600w" sizes="(min-width: 1024px) 40vw, 100vw" alt="Duas pessoas conversam e riem no sofá do lounge da Vyral, sob o letreiro aceso da marca, enquanto alguém passa borrado em primeiro plano" width="1600" height="1600" loading="lazy"></div>
+        </div>
+        <div class="form-card span-6 start-7">
+          <h3 id="form-h">Conte sobre o projeto.</h3>
+                    <form class="form" action="mailto:contato@vyral.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Recebemos. Em breve a gente retorna." data-sending="Enviando" data-failed="Não foi enviado: a conexão falhou. O que você escreveu continua aqui; tente de novo." data-fix="{n} campos para corrigir." aria-labelledby="form-h" novalidate>
+            <div class="field"><label for="f-name">Nome</label>
+              <input id="f-name" name="nome" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden>Escreva o seu nome.</p></div>
+            <div class="field"><label for="f-org">Empresa</label>
+              <input id="f-org" name="empresa" type="text" autocomplete="organization" required aria-describedby="f-org-err">
+              <p class="field__error" id="f-org-err" hidden>Escreva o nome da empresa ou da marca.</p></div>
+            <div class="field"><label for="f-whats">WhatsApp</label>
+              <input id="f-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-whats-err">
+              <p class="field__error" id="f-whats-err" hidden>Escreva o número com DDD.</p></div>
+            <div class="field"><label for="f-email">E-mail</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" hidden>Escreva um e-mail com @, como nome@suaempresa.com.br.</p></div>
+            <div class="field field--full"><label for="f-about">Sobre o projeto</label>
+              <textarea id="f-about" name="projeto" rows="3" required aria-describedby="f-about-err"></textarea>
+              <p class="field__error" id="f-about-err" hidden>Conte em uma frase o que a sua marca precisa resolver.</p></div>
+            <fieldset class="field field--full">
+              <legend>Como prefere o retorno?</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="retorno" value="WhatsApp" checked> WhatsApp</label>
+                <label class="choice"><input type="radio" name="retorno" value="E-mail"> E-mail</label>
+              </div>
+            </fieldset>
+            <div class="field field--full">
+              <label class="consent"><input class="consent__box" id="f-consent" name="aceite" type="checkbox" required aria-describedby="f-consent-err"> <span>Li e aceito a <a href="privacidade.html">Política de Privacidade</a>.</span></label>
+              <p class="field__error" id="f-consent-err" hidden>Marque o aceite da Política de Privacidade para enviar.</p></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Enviar mensagem</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contato" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Criatividade que <em>viraliza</em> resultados.</h2>
+        <p>Agência de marketing estratégico e criativo.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#conversa">Vamos conversar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img src="brand/logo_horizontal_branca-252.png" alt="Vyral" width="132" height="30" loading="lazy"></a>
+          <p class="footer__lede">Vyral · Criatividade que viraliza resultados.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3>A agência</h3><ul><li><a href="#agencia">Manifesto</a></li><li><a href="#como">Como trabalhamos</a></li><li><a href="#por-que">Por que a Vyral</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Serviços</h3><ul><li><a href="#social-selling">Social selling</a></li><li><a href="#tiktok-shop">TikTok Shop</a></li><li><a href="#influencia">Influência</a></li><li><a href="#performance">Conversão e performance</a></li><li><a href="#retencao">Retenção e recompra</a></li><li><a href="#pos-venda">Pós-venda</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contato</h3><ul><li><a href="mailto:contato@vyral.example">contato@vyral.example</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Vyral. Todos os direitos reservados.</span>
+        <span><a href="privacidade.html">Política de privacidade</a> · <a href="termos.html">Termos de uso</a> · Comunicação publicitária conforme o CONAR.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Ações rápidas">
+  <a class="btn btn--primary" href="#conversa">Vamos conversar</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module" src="js/colagem.js"></script>
+<script type="module" src="js/vyral-motion.js"></script>
+</body>
+</html>
