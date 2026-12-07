@@ -266,12 +266,56 @@
   .consent { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; font-weight: 400; cursor: pointer; }
   .consent a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color var(--dur, .2s) var(--ease, ease), text-decoration-thickness var(--dur, .2s) var(--ease, ease); }
   .consent a:hover { color: var(--accent); text-decoration-thickness: 2px; }
+  /* o formulário de lead (07/12): as frentes em pílulas que marcam e desmarcam (um checkbox de verdade em cada uma),
+     os selects no escuro com a seta do site, a dica em cinza e a armadilha de robô fora da tela */
+  #conversa { color-scheme: dark; }
+  .field__hint { font-weight: 400; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .chip { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 var(--s-4) 0 var(--s-3);
+    border: 1px solid var(--line-strong); border-radius: 999px; font: 400 var(--t-small)/1.2 var(--font-text); color: var(--ink); cursor: pointer;
+    user-select: none; -webkit-tap-highlight-color: transparent;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .15s ease; }
+  .chip::before { content: "+"; display: inline-grid; place-items: center; width: 16px; font-weight: 500; color: var(--accent); transition: color .2s ease; }
+  .field .chip > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: inherit; opacity: 0; cursor: pointer; }
+  .chip:has(> input:checked) { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 500; }
+  .chip:has(> input:checked)::before { content: "✓"; color: var(--accent-ink); }
+  .chip:has(> input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chip:active { transform: scale(.97); }
+  @media (hover: hover) and (pointer: fine) { .chip:not(:has(> input:checked)):hover { border-color: var(--ink); } }
+  .chips:has(input[aria-invalid="true"]) .chip:not(:has(> input:checked)) { border-color: var(--error); }
+  .field select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer; text-overflow: ellipsis;
+    background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23ff007a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 14px center / 12px; }
+  .field select:has(option[value=""]:checked) { color: var(--muted); }
+  .field select option { color: var(--ink); background: var(--surface); }
+  .field :is(input, select)::placeholder { color: color-mix(in oklab, var(--muted) 80%, transparent); }
+  .field :is(input, select):hover { border-color: color-mix(in oklab, var(--ink) 40%, transparent); }
+  .field :is(input, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  #f-niche-other { margin-top: var(--s-2); }
+  .form__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .form--lead { gap: var(--s-4) var(--s-4); }
+  .form--lead .field { align-content: start; }
+  /* tablet e celular: o formulário logo depois do título (o botão "Vamos conversar" cai direto nele) e a foto depois */
+  @media (max-width: 1023px) {
+    #conversa:not(.conversa--sem-form) .span-5 { display: contents; }
+    #conversa:not(.conversa--sem-form) :is(.section-head, .form-card, .conversa__photo) { grid-column: 1 / -1; }
+    #conversa:not(.conversa--sem-form) .form-card { order: 2; margin-top: var(--s-6); }
+    #conversa:not(.conversa--sem-form) .conversa__photo { order: 3; aspect-ratio: auto; height: auto; min-height: 200px; margin-top: var(--s-6); }
+    /* a seção tem duas telas: o título e o formulário em cima, a foto enche o que sobra (sem vão entre o título e o formulário) */
+    #conversa:not(.conversa--sem-form) .wrap > .grid { grid-template-rows: auto auto minmax(0, 1fr); align-content: stretch; }
+  }
+  /* 1024-1279: o cartão do formulário ganha uma coluna e perde respiro, para as pílulas e os selects caberem sem cortar */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #conversa .form-card { grid-column: 6 / span 7; padding: var(--s-6); }
+    #conversa .chip { padding: 0 var(--s-3) 0 var(--s-2); }
+  }
+  .form--lead .btn-row { margin-top: var(--s-1); }
+  .form__status:not(:empty) { font-weight: 500; }
   .conversa__photo { position: relative; overflow: hidden; border-radius: var(--r-lg); flex: 1 1 0; min-height: 200px; margin-top: var(--s-6); }
   .conversa__photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   #conversa .wrap > .grid { flex: 1 1 auto; align-items: stretch; }
   #conversa .span-5 { display: flex; flex-direction: column; }
-  /* sem formulário (04/12/2026, a pedido do Caê, até a Vyral ter um e-mail de contato): o título à esquerda e a foto à direita.
-     Para voltar o formulário: tirar a classe conversa--sem-form da seção e o hidden do .form-card e da coluna Contato do rodapé, e voltar a coluna "A agência" para start-7 */
+  /* sem formulário (de 04/12 a 07/12/2026, até a Vyral ter o e-mail contato@vyralmedia.com.br): o título à esquerda e a foto à direita.
+     Desde 07/12 o formulário voltou. Para escondê-lo de novo: pôr a classe conversa--sem-form na seção e o hidden no .form-card */
   @media (min-width: 1024px) {
     #conversa.conversa--sem-form .span-5 { display: contents; }
     #conversa.conversa--sem-form .section-head { grid-column: 1 / span 5; grid-row: 1; align-self: start; }
@@ -339,6 +383,7 @@
   "description": "Agência de marketing estratégico e criativo. Social selling, TikTok Shop, influência e performance, do conteúdo ao checkout.",
   "url": "https://vyralmedia.com.br/",
   "logo": "https://vyralmedia.com.br/brand/logo_horizontal_branca.png",
+  "email": "contato@vyralmedia.com.br",
   "knowsAbout": ["Social selling", "TikTok Shop", "Marketing de influência", "Conversão e performance", "Retenção e recompra", "Pós-venda"]
 }
 </script>
@@ -529,7 +574,7 @@
   </section>
 
   
-  <section class="section conversa--sem-form" id="conversa" aria-labelledby="conversa-h">
+  <section class="section" id="conversa" aria-labelledby="conversa-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5">
@@ -539,35 +584,67 @@
           </div>
           <div class="conversa__photo"><img src="assets/img/cafe-sofa-800.jpg" srcset="assets/img/cafe-sofa-800.jpg 800w, assets/img/cafe-sofa-1600.jpg 1600w" sizes="(min-width: 1024px) 40vw, 100vw" alt="Duas pessoas conversam e riem no sofá do lounge da Vyral, sob o letreiro aceso da marca, enquanto alguém passa borrado em primeiro plano" width="1600" height="1600" loading="lazy"></div>
         </div>
-        <div class="form-card span-6 start-7" hidden>
-          <h3 id="form-h">Conte sobre o projeto.</h3>
-                    <form class="form" action="" method="post" enctype="text/plain" data-endpoint="" data-sent="Recebemos. Em breve a gente retorna." data-sending="Enviando" data-failed="Não foi enviado: a conexão falhou. O que você escreveu continua aqui; tente de novo." data-fix="{n} campos para corrigir." aria-labelledby="form-h" novalidate>
-            <div class="field"><label for="f-name">Nome</label>
-              <input id="f-name" name="nome" type="text" autocomplete="name" required aria-describedby="f-name-err">
-              <p class="field__error" id="f-name-err" hidden>Escreva o seu nome.</p></div>
-            <div class="field"><label for="f-org">Empresa</label>
-              <input id="f-org" name="empresa" type="text" autocomplete="organization" required aria-describedby="f-org-err">
-              <p class="field__error" id="f-org-err" hidden>Escreva o nome da empresa ou da marca.</p></div>
-            <div class="field"><label for="f-whats">WhatsApp</label>
-              <input id="f-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-whats-err">
-              <p class="field__error" id="f-whats-err" hidden>Escreva o número com DDD.</p></div>
-            <div class="field"><label for="f-email">E-mail</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-              <p class="field__error" id="f-email-err" hidden>Escreva um e-mail com @, como nome@suaempresa.com.br.</p></div>
-            <div class="field field--full"><label for="f-about">Sobre o projeto</label>
-              <textarea id="f-about" name="projeto" rows="3" required aria-describedby="f-about-err"></textarea>
-              <p class="field__error" id="f-about-err" hidden>Conte em uma frase o que a sua marca precisa resolver.</p></div>
+        <div class="form-card span-6 start-7">
+          <h3 id="form-h">Conte sobre a sua marca.</h3>
+                    <form class="form form--lead" action="" method="post" data-endpoint="https://script.google.com/macros/s/AKfycbyoXq_dFIGYNLZxo-WXRZ4gH6xXjYySlExtSSODxpJJG5Qf-0VFvX4Og86XrzAQwEvx9w/exec" data-sent="Recebemos! A gente retorna em breve pelo WhatsApp ou pelo e-mail." data-sending="Enviando" data-failed="Não foi dessa vez: a conexão falhou. O que você preencheu continua aqui. Tente de novo ou escreva para contato@vyralmedia.com.br." data-fix="{n} campos para corrigir." data-fix-one="1 campo para corrigir." aria-labelledby="form-h" novalidate>
             <fieldset class="field field--full">
-              <legend>Como prefere o retorno?</legend>
-              <div class="choices">
-                <label class="choice"><input type="radio" name="retorno" value="WhatsApp" checked> WhatsApp</label>
-                <label class="choice"><input type="radio" name="retorno" value="E-mail"> E-mail</label>
+              <legend>O que você procura? <span class="field__hint">Pode marcar mais de um.</span></legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" value="Social selling" data-want aria-describedby="f-want-err"><span>Social selling</span></label>
+                <label class="chip"><input type="checkbox" value="TikTok Shop" data-want><span>TikTok Shop</span></label>
+                <label class="chip"><input type="checkbox" value="Influência" data-want><span>Influência</span></label>
+                <label class="chip"><input type="checkbox" value="Conversão e performance" data-want><span>Conversão e performance</span></label>
+                <label class="chip"><input type="checkbox" value="Retenção e recompra" data-want><span>Retenção e recompra</span></label>
+                <label class="chip"><input type="checkbox" value="Pós-venda" data-want><span>Pós-venda</span></label>
+                <label class="chip"><input type="checkbox" value="Ainda não sei" data-want><span>Ainda não sei</span></label>
               </div>
+              <input type="hidden" name="Interesse" id="f-want">
+              <p class="field__error" id="f-want-err" hidden>Marque pelo menos uma opção. Se ainda não sabe, marque “Ainda não sei”.</p>
             </fieldset>
+            <div class="field"><label for="f-niche">Nicho da marca</label>
+              <select id="f-niche" name="Nicho" required aria-describedby="f-niche-err">
+                <option value="" selected disabled>Escolha</option>
+                <option>Moda e acessórios</option>
+                <option>Beleza e cuidados pessoais</option>
+                <option>Saúde e bem-estar</option>
+                <option>Alimentos e bebidas</option>
+                <option>Casa e decoração</option>
+                <option>Tecnologia e eletrônicos</option>
+                <option>Educação e infoprodutos</option>
+                <option>Serviços</option>
+                <option>Outro</option>
+              </select>
+              <input id="f-niche-other" name="Outro nicho" type="text" placeholder="Qual nicho?" aria-label="Qual nicho?" required disabled hidden aria-describedby="f-niche-other-err">
+              <p class="field__error" id="f-niche-err" hidden>Escolha o nicho da marca.</p>
+              <p class="field__error" id="f-niche-other-err" hidden>Escreva o nicho da marca.</p></div>
+            <div class="field"><label for="f-rev">Faturamento por mês</label>
+              <select id="f-rev" name="Faturamento" required aria-describedby="f-rev-err">
+                <option value="" selected disabled>Escolha</option>
+                <option>Ainda não fatura</option>
+                <option>Até R$ 50 mil</option>
+                <option>De R$ 50 mil a R$ 200 mil</option>
+                <option>De R$ 200 mil a R$ 1 milhão</option>
+                <option>Acima de R$ 1 milhão</option>
+                <option>Prefiro não dizer</option>
+              </select>
+              <p class="field__error" id="f-rev-err" hidden>Escolha uma faixa, ou “Prefiro não dizer”.</p></div>
+            <div class="field"><label for="f-name">Nome</label>
+              <input id="f-name" name="Nome" type="text" autocomplete="name" maxlength="120" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden>Escreva o seu nome.</p></div>
+            <div class="field"><label for="f-brand">@ ou site da marca <span class="field__hint">(opcional)</span></label>
+              <input id="f-brand" name="Marca" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="@suamarca"></div>
+            <div class="field"><label for="f-whats">WhatsApp</label>
+              <input id="f-whats" name="WhatsApp" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" placeholder="(21) 00000-0000" required aria-describedby="f-whats-err">
+              <p class="field__error" id="f-whats-err" hidden>Escreva o WhatsApp com DDD, como (21) 00000-0000.</p></div>
+            <div class="field"><label for="f-email">E-mail</label>
+              <input id="f-email" name="E-mail" type="email" autocomplete="email" inputmode="email" maxlength="160" placeholder="nome@suamarca.com.br" required aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" hidden>Escreva um e-mail com @, como nome@suamarca.com.br.</p></div>
+            <input type="hidden" name="Origem" id="f-origin">
+                        <div class="form__trap" aria-hidden="true"><label>Não preencha este campo <input name="site" type="text" tabindex="-1" autocomplete="off"></label></div>
             <div class="field field--full">
-              <label class="consent"><input class="consent__box" id="f-consent" name="aceite" type="checkbox" required aria-describedby="f-consent-err"> <span>Li e aceito a <a href="privacidade.html">Política de Privacidade</a>.</span></label>
+              <label class="consent"><input class="consent__box" id="f-consent" name="Aceite" value="Sim" type="checkbox" required aria-describedby="f-consent-err"> <span>Li e aceito a <a href="privacidade.html">Política de Privacidade</a>.</span></label>
               <p class="field__error" id="f-consent-err" hidden>Marque o aceite da Política de Privacidade para enviar.</p></div>
-            <div class="btn-row"><button class="btn btn--primary" type="submit">Enviar mensagem</button></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Quero conversar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button></div>
             <p class="form__status" role="status" data-form-status></p>
           </form>
         </div>
@@ -591,9 +668,9 @@
           <a class="nav__logo" href="#top"><img src="brand/logo_horizontal_branca-252.png" alt="Vyral" width="132" height="30" loading="lazy"></a>
           <p class="footer__lede">Vyral · Criatividade que viraliza resultados.</p>
         </div>
-        <div class="span-2 start-9 footer__col"><h3>A agência</h3><ul><li><a href="#agencia">Manifesto</a></li><li><a href="#como">Como trabalhamos</a></li><li><a href="#por-que">Por que a Vyral</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>A agência</h3><ul><li><a href="#agencia">Manifesto</a></li><li><a href="#como">Como trabalhamos</a></li><li><a href="#por-que">Por que a Vyral</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Serviços</h3><ul><li><a href="#social-selling">Social selling</a></li><li><a href="#tiktok-shop">TikTok Shop</a></li><li><a href="#influencia">Influência</a></li><li><a href="#performance">Conversão e performance</a></li><li><a href="#retencao">Retenção e recompra</a></li><li><a href="#pos-venda">Pós-venda</a></li></ul></div>
-        <div class="span-2 footer__col" hidden><h3>Contato</h3><ul></ul></div>
+        <div class="span-2 footer__col"><h3>Contato</h3><ul><li><a href="mailto:contato@vyralmedia.com.br">contato@vyralmedia.com.br</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Vyral. Todos os direitos reservados.</span>

@@ -110,15 +110,64 @@ function hover() {
   });
 }
 
-/* clicar numa frente leva ao formulário com a frente já anotada em "Sobre o projeto", se o campo estiver vazio */
+/* clicar numa frente leva ao formulário com a pílula dessa frente já marcada em "O que você procura?" */
 function fronts() {
-  const box = document.querySelector('#f-about');
-  if (!box) return;
   document.querySelectorAll('[data-front]').forEach((a) => {
     a.addEventListener('click', () => {
-      if (box.value.trim() === '') box.value = `Frente: ${a.dataset.front}. `;
+      const box = [...document.querySelectorAll('[data-want]')].find((c) => c.value === a.dataset.front);
+      if (box && !box.checked) { box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true })); }
     });
   });
+}
+
+/* o formulário de lead (07/12/2026). A checagem no envio e o envio em si são do system.js (form.form);
+   aqui só o que é deste formulário, sempre na fase de captura, antes da checagem do system.js:
+   - as pílulas de "O que você procura?" viram um campo só (Interesse), com as frentes separadas por vírgula;
+     pelo menos uma é obrigatória (o aviso fica na primeira pílula, que é onde o foco cai);
+   - "Outro" no nicho abre o campo "Qual nicho?";
+   - o WhatsApp precisa de 10 a 13 números (DDD + número, com ou sem o 55);
+   - Origem: de onde a pessoa veio (utm_* do link ou o site anterior), para saber qual canal trouxe o lead. */
+function leadForm() {
+  const form = document.querySelector('form.form--lead');
+  if (!form) return;
+  const wants = [...form.querySelectorAll('[data-want]')];
+  const want = form.querySelector('#f-want');
+  const niche = form.querySelector('#f-niche');
+  const other = form.querySelector('#f-niche-other');
+  const whats = form.querySelector('#f-whats');
+  const origin = form.querySelector('#f-origin');
+
+  const syncWants = () => {
+    const on = wants.filter((c) => c.checked).map((c) => c.value);
+    want.value = on.join(', ');
+    wants[0].setCustomValidity(on.length ? '' : 'Marque pelo menos uma opção.');
+    // o system.js só limpa o aviso do campo que mudou; se outra pílula resolveu, limpa o da primeira também
+    if (on.length && wants[0].getAttribute('aria-invalid') === 'true') wants[0].dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  const syncNiche = () => {
+    const open = niche.value === 'Outro';
+    other.hidden = !open; other.disabled = !open;
+    if (!open) { other.removeAttribute('aria-invalid'); document.getElementById('f-niche-other-err').hidden = true; }
+  };
+  const syncWhats = () => {
+    const n = whats.value.replace(/\D/g, '').length;
+    whats.setCustomValidity(n === 0 || (n >= 10 && n <= 13) ? '' : 'DDD + número');
+  };
+  form.addEventListener('change', (e) => {
+    if (e.target.matches('[data-want]')) syncWants();
+    if (e.target === niche) { syncNiche(); if (niche.value === 'Outro') other.focus(); }
+  }, true);
+  form.addEventListener('input', (e) => { if (e.target === whats) syncWhats(); }, true);
+  form.addEventListener('submit', () => { syncWants(); syncWhats(); }, true);
+  form.addEventListener('reset', () => setTimeout(() => { syncWants(); syncNiche(); wants[0].removeAttribute('aria-invalid'); }), true);
+
+  const q = new URLSearchParams(location.search);
+  const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].filter((k) => q.get(k)).map((k) => `${k.slice(4)}=${q.get(k)}`);
+  let ref = '';
+  try { ref = document.referrer && new URL(document.referrer).host !== location.host ? new URL(document.referrer).host : ''; } catch (e) {}
+  origin.value = (utm.length ? utm.join(' · ') : ref ? `veio de ${ref}` : 'direto ou sem rastreio').slice(0, 300);
+
+  syncWants(); syncNiche();
 }
 
 /* o menu marca a seção em que a pessoa está: o link fica neon, com um traço embaixo.
@@ -148,4 +197,5 @@ function spy() {
 ambient();
 hover();
 fronts();
+leadForm();
 spy();

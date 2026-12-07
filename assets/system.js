@@ -282,7 +282,7 @@ function forms() {
       const bad = fields.filter(el => !check(el));
       if (bad.length) {
         e.preventDefault();
-        say(form.dataset.fix ? form.dataset.fix.replace('{n}', bad.length) : bad.length === 1 ? '1 field to fix.' : `${bad.length} fields to fix.`);
+        say(bad.length === 1 && form.dataset.fixOne ? form.dataset.fixOne : form.dataset.fix ? form.dataset.fix.replace('{n}', bad.length) : bad.length === 1 ? '1 field to fix.' : `${bad.length} fields to fix.`);
         bad[0].focus();
         return;
       }
@@ -296,6 +296,9 @@ function forms() {
       try {
         const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(String(res.status));
+        // Vyral (07/12/2026): o script do Google responde 200 mesmo quando falha, com {"success": false} no corpo
+        const body = await res.clone().json().catch(() => null);
+        if (body && (body.success === false || body.success === 'false')) throw new Error('refused');
         clearTimeout(wait); form.reset(); say(form.dataset.sent || 'Sent.');
       } catch {
         clearTimeout(wait); say(form.dataset.failed || 'Not sent: the connection failed. Your words are still here; try again.');
