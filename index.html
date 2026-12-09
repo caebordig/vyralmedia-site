@@ -252,8 +252,28 @@
     /* o texto de cada frente ocupa quatro linhas: os vídeos da mesma linha têm a mesma altura e os títulos ficam alinhados */
     #servicos .tile > p { min-height: 4lh; }
   }
-  /* o diagrama do squad no chão escuro da página */
+  /* os três diagramas de "Por que" (squad, ciclo do checkout, decisão por dados) no chão escuro da página.
+     Os cards 2 e 3 têm dois desenhos do mesmo fluxo: o alto nos cards lado a lado (1024+) e o largo no card deitado (tablet e celular) */
   #por-que .panel { --ground-bg: #1a1a1a; }
+  #por-que .dg--largo { display: none; }
+  @media (max-width: 1023px) { #por-que .dg--alto { display: none; } #por-que .dg--largo { display: block; } }
+  /* o nome embaixo de cada ícone: a largura do próprio texto (no máximo duas linhas), não a do ícone de 36px */
+  #por-que .dg[data-tier="c"] .dg-cap { width: max-content; }
+  #por-que .dg--largo[data-tier="c"] .dg-cap { max-width: 72px; }
+  /* os três parados, com o caminho inteiro aceso (só a saída "Não escala" fica apagada);
+     nos cards 2 e 3 o passo principal (Checkout, Decisão tomada) é o ladrilho branco com o anel e o brilho do "Squad" */
+  #por-que .dg .dg-e:not(.is-faint, .is-idle) > .dg-lit { opacity: 1 !important; stroke-dasharray: none !important; }
+  #por-que .dg .dg-node--tile:not(.is-ink, [data-id="nao"]) {
+    border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 14%, transparent);
+  }
+  #por-que .dg .dg-node:not([data-id="nao"]) > .dg-cap { color: var(--ink); }
+  #por-que .dg .dg-node > .dg-check { opacity: 1; scale: 1; }
+  #por-que .dg[data-layout="free"] .dg-node--tile.is-ink {
+    width: 46px; height: 46px; border-radius: 14px;
+    box-shadow: 0 0 0 3px #1a1a1a, 0 0 0 4.5px color-mix(in oklab, var(--accent) 75%, transparent), 0 0 56px 16px color-mix(in oklab, var(--accent) 16%, transparent);
+  }
+  #por-que .dg[data-layout="free"] .dg-node--tile.is-ink .dg-ic { width: 22px; height: 22px; }
   /* o formulário */
   .form-card { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-7); }
   .form-card > h3 { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; margin-bottom: var(--s-5); }
@@ -368,7 +388,9 @@
     /* o método: cada foto numa faixa larga (21:9) embaixo do passo, para os quatro passos fecharem duas telas */
     #como:not(.is-live) .mo-pc__visual > img { aspect-ratio: 21 / 9; max-height: none; object-position: 50% 38%; }
     /* Por que: o filme em 16:9 e os painéis mais baixos, para a seção caber em duas telas */
-    #por-que .film { flex: none; height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+    /* (09/12) com os três diagramas: o filme em 21:9 e os respiros um degrau menores, para a seção seguir em duas telas */
+    #por-que .film { flex: none; height: auto; min-height: 0; aspect-ratio: 21 / 9; margin-top: var(--s-5); }
+    #por-que .card > .panel { margin-top: var(--s-5); }
     #por-que .card > .panel { --p-h: 136px; }
     #por-que .card:has(.dg) > .panel { --p-h: 200px; } /* o diagrama precisa de altura para as linhas aparecerem */
     .conversa__photo { aspect-ratio: 4 / 5; }
@@ -557,17 +579,17 @@
         <article class="card card--row span-4">
           <h3>Squad dedicado</h3>
           <p>Estratégia, criação e performance no mesmo time. Você sabe com quem está falando, e o trabalho não muda de mão no meio do caminho.</p>
-          <div class="panel"><div class="dg" data-diagram><script type="application/json">{"layout":"hub","alt":"O squad da Vyral junta estratégia, criação e performance no mesmo time.","ground":"none","motion":{"pulse":"none"},"center":{"label":"Squad","icon":"ui:users"},"spokes":[{"label":"Estratégia","icon":"ui:compass"},{"label":"Criação","icon":"ui:pen-tool"},{"label":"Performance","icon":"ui:chart-line"}]}</script></div></div>
+          <div class="panel"><div class="dg" data-diagram><script type="application/json">{"layout":"hub","alt":"O squad da Vyral junta estratégia, criação e performance no mesmo time.","ground":"none","motion":{"pulse":"none"},"center":{"label":"Squad","icon":"ui:users"},"spokes":[{"label":"Estratégia","icon":"ui:compass","cap":true},{"label":"Criação","icon":"ui:pen-tool","cap":true},{"label":"Performance","icon":"ui:chart-line","cap":true}]}</script></div></div>
         </article>
         <article class="card card--row span-4">
           <h3>Do conteúdo ao checkout</h3>
           <p>A gente não entrega a peça e some. O conteúdo circula, a venda acontece e o acompanhamento continua.</p>
-          <div class="panel"><img class="frame__img" src="assets/img/pedido-mesa-1600.jpg" srcset="assets/img/pedido-mesa-800.jpg 598w, assets/img/pedido-mesa-1600.jpg 1194w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) 45vw, 30vw" alt="Uma pessoa confere o pedido confirmado no celular diante do notebook com o funil de vendas, da caneca e da agenda da Vyral, enquanto dois colegas passam borrados" width="1194" height="1600" loading="lazy"></div>
+          <div class="panel panel--checkout"><div class="dg dg--alto" data-diagram><script type="application/json">{"layout":"free","ground":"none","motion":{"pulse":"none"},"alt":"O lead gerado entra no CRM, passa pelo checkout e vira compra; a recompra volta para o CRM e o ciclo recomeça.","nodes":[{"id":"lead","label":"Lead gerado","icon":"ui:user-plus","kind":"tile","at":[0.5,0.08]},{"id":"crm","label":"Entrada no CRM","icon":"ui:contact","kind":"tile","at":[0.5,0.29]},{"id":"checkout","label":"Checkout","icon":"ui:shopping-cart","kind":"tile","tone":"ink","at":[0.24,0.52]},{"id":"recompra","label":"Recompra","icon":"ui:repeat","kind":"tile","at":[0.76,0.52]},{"id":"compra","label":"Compra realizada","icon":"ui:shopping-bag","kind":"tile","done":true,"at":[0.5,0.76]}],"edges":[{"from":"lead","to":"crm"},{"from":"crm","to":"checkout","curve":"elbow"},{"from":"checkout","to":"compra","curve":"elbow"},{"from":"compra","to":"recompra","curve":"elbow"},{"from":"recompra","to":"crm","curve":"elbow"}],"shots":[[["lead>crm","crm>checkout","checkout>compra","compra>recompra","recompra>crm"]]]}</script></div><div class="dg dg--largo" data-diagram><script type="application/json">{"layout":"free","ground":"none","motion":{"pulse":"none"},"alt":"O lead gerado entra no CRM, passa pelo checkout e vira compra; a recompra volta para o CRM e o ciclo recomeça.","nodes":[{"id":"lead","label":"Lead gerado","icon":"ui:user-plus","kind":"tile","at":[0.14,0.5]},{"id":"crm","label":"Entrada no CRM","icon":"ui:contact","kind":"tile","at":[0.38,0.5]},{"id":"checkout","label":"Checkout","icon":"ui:shopping-cart","kind":"tile","tone":"ink","at":[0.62,0.2]},{"id":"recompra","label":"Recompra","icon":"ui:repeat","kind":"tile","at":[0.62,0.8]},{"id":"compra","label":"Compra realizada","icon":"ui:shopping-bag","kind":"tile","done":true,"at":[0.86,0.5]}],"edges":[{"from":"lead","to":"crm"},{"from":"crm","to":"checkout","curve":"elbow"},{"from":"checkout","to":"compra","curve":"elbow"},{"from":"compra","to":"recompra","curve":"elbow"},{"from":"recompra","to":"crm","curve":"elbow"}],"shots":[[["lead>crm","crm>checkout","checkout>compra","compra>recompra","recompra>crm"]]]}</script></div></div>
         </article>
         <article class="card card--row span-4">
           <h3>Decisão por dados</h3>
           <p>Acompanhamos o que circula e o que vende. O que performa, escala. O que não performa, a gente corrige ou para. A Vyral cuida da própria marca com o mesmo rigor que leva ao cliente.</p>
-                    <div class="panel"><img class="frame__img" src="assets/img/resultados-sala-1600.jpg" srcset="assets/img/resultados-sala-800.jpg 598w, assets/img/resultados-sala-1600.jpg 1194w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) 45vw, 30vw" alt="Na sala do letreiro da Vyral, o time acompanha os gráficos subindo no telão e uma pessoa ergue o braço para comemorar, enquanto um colega passa em primeiro plano" width="1194" height="1600" loading="lazy"></div>
+          <div class="panel panel--dados"><div class="dg dg--alto" data-diagram><script type="application/json">{"layout":"free","ground":"none","motion":{"pulse":"none"},"alt":"Os dados se dividem em venda recebida e perfil do cliente; a venda mostra a recompra, o perfil vira segmentação, e os dois levam à decisão: escala ou não escala.","nodes":[{"id":"dados","label":"Dados","icon":"ui:database","kind":"tile","at":[0.5,0.07]},{"id":"venda","label":"Venda recebida","icon":"ui:receipt","kind":"tile","at":[0.26,0.25]},{"id":"perfil","label":"Perfil do cliente","icon":"ui:user-round","kind":"tile","at":[0.74,0.25]},{"id":"recompra","label":"Recompra","icon":"ui:repeat","kind":"tile","at":[0.26,0.44]},{"id":"segm","label":"Segmentação","icon":"ui:layers","kind":"tile","at":[0.74,0.44]},{"id":"decisao","label":"Decisão tomada","icon":"ui:git-fork","kind":"tile","tone":"ink","at":[0.5,0.63]},{"id":"escala","label":"Escala","icon":"ui:trending-up","kind":"tile","done":true,"at":[0.26,0.83]},{"id":"nao","label":"Não escala","icon":"ui:trending-down","kind":"tile","at":[0.74,0.83]}],"edges":[{"from":"dados","to":"venda","curve":"elbow"},{"from":"dados","to":"perfil","curve":"elbow"},{"from":"venda","to":"recompra"},{"from":"perfil","to":"segm"},{"from":"recompra","to":"decisao","curve":"elbow"},{"from":"segm","to":"decisao","curve":"elbow"},{"from":"decisao","to":"escala","curve":"elbow"},{"from":"decisao","to":"nao","curve":"elbow","faint":true}],"shots":[[["dados>venda","dados>perfil","venda>recompra","perfil>segm","recompra>decisao","segm>decisao","decisao>escala"]]]}</script></div><div class="dg dg--largo" data-diagram><script type="application/json">{"layout":"free","ground":"none","motion":{"pulse":"none"},"alt":"Os dados se dividem em venda recebida e perfil do cliente; a venda mostra a recompra, o perfil vira segmentação, e os dois levam à decisão: escala ou não escala.","nodes":[{"id":"dados","label":"Dados","icon":"ui:database","kind":"tile","at":[0.08,0.46]},{"id":"venda","label":"Venda recebida","icon":"ui:receipt","kind":"tile","at":[0.28,0.2]},{"id":"perfil","label":"Perfil do cliente","icon":"ui:user-round","kind":"tile","at":[0.28,0.72]},{"id":"recompra","label":"Recompra","icon":"ui:repeat","kind":"tile","at":[0.48,0.2]},{"id":"segm","label":"Segmentação","icon":"ui:layers","kind":"tile","at":[0.48,0.72]},{"id":"decisao","label":"Decisão tomada","icon":"ui:git-fork","kind":"tile","tone":"ink","at":[0.68,0.46]},{"id":"escala","label":"Escala","icon":"ui:trending-up","kind":"tile","done":true,"at":[0.88,0.2]},{"id":"nao","label":"Não escala","icon":"ui:trending-down","kind":"tile","at":[0.88,0.72]}],"edges":[{"from":"dados","to":"venda","curve":"elbow","axis":"x"},{"from":"dados","to":"perfil","curve":"elbow","axis":"x"},{"from":"venda","to":"recompra"},{"from":"perfil","to":"segm"},{"from":"recompra","to":"decisao","curve":"elbow","axis":"x"},{"from":"segm","to":"decisao","curve":"elbow","axis":"x"},{"from":"decisao","to":"escala","curve":"elbow","axis":"x"},{"from":"decisao","to":"nao","curve":"elbow","axis":"x","faint":true}],"shots":[[["dados>venda","dados>perfil","venda>recompra","perfil>segm","recompra>decisao","segm>decisao","decisao>escala"]]]}</script></div></div>
         </article>
       </div>
     </div>
