@@ -345,6 +345,22 @@
   @media (min-width: 640px) and (max-width: 1023px) { .conversa--sem-form .conversa__photo { aspect-ratio: 4 / 3; } }
   @media (max-width: 639px) { .conversa--sem-form .conversa__photo { aspect-ratio: 1; } }
   .closing .nav__logo img { height: 30px; }
+  /* (10/12) o rodapé no desktop. O kit fixa a altura dele em uma tela a partir de 1280 px: numa janela mais baixa que o
+     conteúdo (um notebook com as barras do navegador), o título e o botão eram espremidos e o botão caía em cima das
+     colunas. Agora ele cresce com o conteúdo, como o kit já faz no tablet (a seção do formulário, logo antes, também); e as seis frentes vão em duas colunas de três,
+     para o rodapé caber numa tela de 1440x900. As colunas em 3 + 2 + 4 + 3: em 1280 o e-mail passava da margem direita */
+  @media (min-width: 1280px) {
+    footer.closing, main > #conversa { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+    footer.closing > .wrap, main > #conversa > .wrap { flex: 1 0 auto; height: auto; }
+    /* o formulário tinha 721 px para 708 de tela em 1440x900: o respiro de cima e de baixo do cartão cai de 48 para 40 */
+    #conversa .form-card { padding-block: calc(var(--s-6) + var(--s-2)); }
+    .closing__links .grid > .span-4.stack-4 { grid-column: auto / span 3; }
+    .closing__links .grid > .footer__col.start-7 { grid-column-start: 4; }
+    .closing__links .grid > .footer__col--frentes { grid-column: auto / span 4; }
+    .closing__links .grid > .footer__col:last-child { grid-column: auto / span 3; }
+    .footer__col--frentes ul { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: var(--s-4); }
+    .footer__col--frentes a { white-space: nowrap; }
+  }
   /* o método no desktop: a moldura das fotos ocupa a tela como as outras seções (o kit centraliza um bloco mais baixo e abre um vão maior antes e depois) */
   main #como.is-live .mo-pc__visuals { aspect-ratio: auto; height: calc(100svh - 192px); }
   /* de 640 a 1279 o kit estica o .wrap até a altura da seção (flex 1 0 auto); a moldura fixa do método precisa ficar com uma tela */
@@ -691,7 +707,7 @@
           <p class="footer__lede">Vyral · Criatividade que viraliza resultados.</p>
         </div>
         <div class="span-2 start-7 footer__col"><h3>A agência</h3><ul><li><a href="#agencia">Manifesto</a></li><li><a href="#como">Como trabalhamos</a></li><li><a href="#por-que">Por que a Vyral</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Serviços</h3><ul><li><a href="#social-selling">Social selling</a></li><li><a href="#tiktok-shop">TikTok Shop</a></li><li><a href="#influencia">Influência</a></li><li><a href="#performance">Conversão e performance</a></li><li><a href="#retencao">Retenção e recompra</a></li><li><a href="#pos-venda">Pós-venda</a></li></ul></div>
+        <div class="span-2 footer__col footer__col--frentes"><h3>Serviços</h3><ul><li><a href="#social-selling">Social selling</a></li><li><a href="#tiktok-shop">TikTok Shop</a></li><li><a href="#influencia">Influência</a></li><li><a href="#performance">Conversão e performance</a></li><li><a href="#retencao">Retenção e recompra</a></li><li><a href="#pos-venda">Pós-venda</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contato</h3><ul><li><a href="mailto:contato@vyralmedia.com.br">contato@vyralmedia.com.br</a></li></ul></div>
       </div>
       <div class="footer__legal">
