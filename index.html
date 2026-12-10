@@ -214,7 +214,8 @@
 
   /* ---------- as dobras entram como na Sinnu (js/vyral-motion.js): títulos palavra a palavra, textos subindo, fotos e vídeos abrindo de cortina ---------- */
   @media screen and (prefers-reduced-motion: no-preference) {
-    html.rv-on:not(.rv-done) :is(main > section:not(.hero) h2, .closing h2):not(.rv-in) { opacity: 0; }
+    /* (10/12) o script deixa de fora os títulos dentro de um momento do kit (o do método): eles não esperam a entrada, senão ficavam escondidos */
+    html.rv-on:not(.rv-done) :is(main > section:not(.hero) h2, .closing h2):not(.rv-in):not([data-moment] h2) { opacity: 0; }
     html.rv-on:not(.rv-done) :is(.rv-up, .rv-card):not(.rv-in) { opacity: 0; transform: translateY(40px); filter: blur(6px); }
     html.rv-on .rv-up, html.rv-on .rv-card { transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform 1.1s cubic-bezier(.16, 1, .3, 1), filter .9s ease; transition-delay: var(--rv-d, 0ms); }
     html.rv-on:not(.rv-done) .rv-curtain:not(.rv-in) { clip-path: inset(22% 6% 22% 6% round var(--r-lg)); }
@@ -365,6 +366,20 @@
   main #como.is-live .mo-pc__visuals { aspect-ratio: auto; height: calc(100svh - 192px); }
   /* de 640 a 1279 o kit estica o .wrap até a altura da seção (flex 1 0 auto); a moldura fixa do método precisa ficar com uma tela */
   main > #como.is-live > .mo-pc__grid { flex: none; }
+  /* (10/12) o método numa janela baixa: a coluna do texto tinha mais altura que a tela (em 1024x700, 724 px de texto para 628
+     de tela) e, centralizada, o título ia para baixo do menu e o fim dos passos saía embaixo. O bloco nunca sobe para baixo do
+     menu (safe center); até 840 px de altura os respiros entre título, texto e passos ficam menores e o texto de abertura
+     desce de 20 para 18 px; de 1024 a 1279 a coluna do texto fica mais larga que a das fotos (7 + 5) */
+  main > #como.is-live > .mo-pc__grid { align-content: safe center; }
+  @media (min-width: 1024px) and (max-height: 840px) {
+    #como.is-live .section-head { margin-bottom: 0; gap: var(--s-3); }
+    #como.is-live .mo-pc__text { gap: var(--s-5); }
+    #como.is-live .mo-pc__steps { gap: var(--s-4); }
+    #como.is-live .section-head p { font-size: 18px; line-height: 1.45; }
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) and (max-height: 840px) {
+    main > #como.is-live > .mo-pc__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  }
   /* o link da seção na tela: neon, com o traço de 2px do kit */
   .nav__link[aria-current="true"] { color: var(--accent); }
   .nav__link[aria-current="true"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
