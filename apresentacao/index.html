@@ -24,7 +24,7 @@
 <style>
 :root {
   --bg: #0b0b0b; --bg2: #151515; --ink: #f5f5f5; --muted: #a6a6a6; --line: rgba(245, 245, 245, .16);
-  --pink: #ff007a; --orange: #ff8a1f; --paper: #f3f2ef; --paper2: #e7e5e0;
+  --pink: #ff007a; --orange: #ff8a1f; --paper: #f3f2ef;
   --pad: clamp(20px, 5vw, 72px); --gap: clamp(20px, 3vw, 48px);
   --f-text: "Inter", system-ui, -apple-system, sans-serif; --f-num: "Big Shoulders Display", "Inter", sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; --f-serif: "Playfair Display", Georgia, serif;
@@ -33,13 +33,16 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--bg); color: var(--ink); font-family: var(--f-text); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   scroll-snap-type: y proximity; -webkit-text-size-adjust: 100%; }
+html.sheet-open { overflow: hidden; }
 body { overflow-x: hidden; font-size: 16px; line-height: 1.5; }
 img, video { display: block; max-width: 100%; }
 a { color: inherit; }
+button { font: inherit; color: inherit; }
 em { font-style: normal; color: var(--pink); }
 ::selection { background: var(--pink); color: #0b0b0b; }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
 
-/* ---------- a barra de cima, o progresso e o botão de avançar ---------- */
+/* ---------- barra de cima, progresso, botão de avançar e o "Falar conosco" ---------- */
 .prog { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none; }
 .prog i { display: block; height: 100%; background: var(--pink); box-shadow: 0 0 12px var(--pink); transform: scaleX(0); transform-origin: 0 50%; }
 .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -52,8 +55,12 @@ em { font-style: normal; color: var(--pink); }
 .bar__n { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; }
 .bar__n b { color: var(--pink); font-weight: 500; }
 .bar__pdf { font-size: 13px; font-weight: 600; transition: background .2s, color .2s; }
-.bar__pdf:hover { background: var(--pink); color: #0b0b0b; }
+.bar__pdf:hover { background: var(--ink); color: #0b0b0b; }
 .bar__pdf svg { width: 16px; height: 16px; }
+.bar__cta { display: none; background: var(--pink); color: #0b0b0b; border-color: transparent; font-size: 14px; font-weight: 800; cursor: pointer; transition: transform .2s var(--ease), background .2s; }
+.bar__cta:hover { transform: translateY(1px); background: #ff2b90; }
+.bar__cta svg, .cta-fixed svg { width: 16px; height: 16px; }
+@media (min-width: 1024px) { .bar__cta { display: inline-flex; } }
 @media (max-width: 520px) { .bar__pdf span { display: none; } .bar__pdf { padding: 0 12px; } }
 .next { position: fixed; right: var(--pad); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 50; width: 52px; height: 52px; border-radius: 50%; border: 0;
   background: #0b0b0b; color: var(--pink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 28px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(255, 255, 255, .16);
@@ -62,344 +69,384 @@ em { font-style: normal; color: var(--pink); }
 .next:active { transform: scale(.94); }
 .next svg { width: 22px; height: 22px; }
 body[data-last="true"] .next { opacity: 0; pointer-events: none; }
-body[data-first="true"] .next { bottom: calc(max(20px, env(safe-area-inset-bottom)) + 56px); }
+body[data-mq="true"] .next { bottom: calc(max(20px, env(safe-area-inset-bottom)) + 56px); }
 @media (max-width: 1023px) { .next { display: none; } }
+/* no celular, o "Falar conosco" fica embaixo, no alcance do polegar */
+.cta-fixed { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 55; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px;
+  height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--pink); color: #0b0b0b; font-weight: 800; font-size: 16px; text-decoration: none; white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .4); cursor: pointer; transition: bottom .35s var(--ease); }
+.cta-fixed:active { transform: translateX(-50%) scale(.97); }
+body[data-mq="true"] .cta-fixed { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 54px); }
+@media (min-width: 1024px) { .cta-fixed { display: none; } }
+/* nas telas rosa, o botão rosa vira preto para não sumir no fundo */
+body[data-tone="pink"] .bar__cta, body[data-tone="pink"] .cta-fixed { background: #0b0b0b; color: var(--pink); }
 
 /* ---------- a tela ---------- */
 .s { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
   padding: calc(64px + max(12px, env(safe-area-inset-top))) var(--pad) clamp(40px, 6vh, 64px); scroll-snap-align: start; overflow: hidden; }
 .s__in { position: relative; width: 100%; max-width: 1296px; margin: 0 auto; }
-.s--light { background: var(--paper); color: #0b0b0b; }
-.s--pink { background: var(--pink); color: #0b0b0b; }
+.s--light { background: var(--paper); color: #0b0b0b; --line: rgba(11, 11, 11, .12); --muted: #5e5e5e; --bg2: #fff; }
+.s--pink { background: var(--pink); color: #0b0b0b; --line: rgba(11, 11, 11, .2); --muted: rgba(11, 11, 11, .74); }
 .s--pink em { color: #fff; }
-.s--light .muted, .s--light .src { color: #5e5e5e; }
-.s--pink .muted, .s--pink .src { color: rgba(11, 11, 11, .72); }
+@media (max-width: 1023px) { .s { justify-content: flex-start; padding-bottom: calc(clamp(40px, 6vh, 64px) + 66px); } }
 
-/* tipografia: o título grosso dos posts do Instagram, o número fino e alto do site, o rótulo mono com o traço neon */
 .lbl { display: flex; align-items: center; gap: 12px; font-family: var(--f-mono); font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
 .lbl::before { content: ""; width: 28px; height: 3px; border-radius: 2px; background: var(--pink); flex: none; }
 .s--pink .lbl::before { background: #0b0b0b; }
 .h1 { font-size: clamp(46px, 10.4vw, 118px); font-weight: 900; line-height: .95; letter-spacing: -.045em; }
-.h2 { font-size: clamp(34px, 6.6vw, 72px); font-weight: 800; line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
-.h3 { font-size: clamp(20px, 2.1vw, 26px); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
-.lead { font-size: clamp(17px, 1.1vw + 12px, 22px); line-height: 1.45; max-width: 46ch; }
+.h2 { font-size: clamp(34px, 6.2vw, 68px); font-weight: 800; line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+.h3 { font-size: clamp(19px, 1.8vw, 23px); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+.lead { font-size: clamp(17px, 1vw + 12px, 21px); line-height: 1.45; max-width: 48ch; }
 .muted { color: var(--muted); }
-.serif { font-family: var(--f-serif); font-style: italic; font-weight: 600; letter-spacing: -.01em; }
 .src { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .02em; line-height: 1.5; color: var(--muted); }
 .num-o { font-family: var(--f-num); font-weight: 800; line-height: .8; color: transparent; -webkit-text-stroke: 2px var(--pink); letter-spacing: -.01em; }
 .s--pink .num-o { -webkit-text-stroke-color: #0b0b0b; }
 .stack > * + * { margin-top: var(--sp, 20px); }
+.head2 { display: grid; gap: 16px; }
+@media (min-width: 1024px) { .head2 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); align-items: end; } }
+.mini { margin-top: 22px; font-family: var(--f-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--pink); }
+.s--pink .mini { color: #0b0b0b; }
 
-/* ---------- entrada: cada tela entra uma vez quando chega à tela (o título palavra a palavra, o resto subindo em fila) ---------- */
+/* ---------- entrada: cada tela entra uma vez (o título palavra a palavra, o resto subindo em fila) ---------- */
 html.anim [data-r] { opacity: 0; transform: translateY(26px); filter: blur(6px);
-  transition: opacity .8s var(--ease), transform 1s var(--ease), filter .8s ease; transition-delay: calc(var(--d, 0) * 80ms + 120ms); }
+  transition: opacity .8s var(--ease), transform 1s var(--ease), filter .8s ease; transition-delay: calc(var(--d, 0) * 70ms + 120ms); }
 html.anim .s.in [data-r] { opacity: 1; transform: none; filter: none; }
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
 .w > span { display: inline-block; }
 html.anim .w > span { transform: translateY(105%); transition: transform .9s var(--ease); transition-delay: calc(var(--wd, 0) * 55ms); }
 html.anim .s.in .w > span { transform: none; }
 
-/* ---------- 01 · capa ---------- */
-.cover { justify-content: flex-end; padding-bottom: calc(clamp(40px, 6vh, 64px) + 56px); background: #000; }
-.cover__media { position: absolute; inset: 0; }
-.cover__media img, .cover__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.cover__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 11, 11, .55) 0%, rgba(11, 11, 11, .15) 35%, rgba(11, 11, 11, .82) 72%, #0b0b0b 100%); }
-.cover .s__in { z-index: 1; }
-.cover .h1 { max-width: 11ch; margin-top: 18px; }
-.cover .lead { margin-top: 22px; }
-.cover__hint { margin-top: 28px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
-.cover__hint i { width: 22px; height: 34px; border: 2px solid var(--muted); border-radius: 12px; position: relative; }
-.cover__hint i::after { content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: var(--pink);
-  animation: hint 1.6s var(--ease) infinite; }
-@keyframes hint { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { opacity: 0; } }
-.marquee { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; overflow: hidden; border-top: 1px solid var(--line); background: rgba(11, 11, 11, .6);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+/* ---------- 01 · capa: o texto e a colagem (post, live, curtidas, comentários e pedidos subindo) ---------- */
+.cover { background: radial-gradient(70% 60% at 78% 40%, rgba(255, 0, 122, .2), transparent 70%), var(--bg); padding-bottom: calc(clamp(40px, 6vh, 64px) + 52px); }
+.cover__grid { display: grid; gap: 22px; align-items: center; }
+.cover .h1 { margin-top: 16px; font-size: clamp(44px, 11vw, 96px); }
+.cover .lead { margin-top: 18px; }
+.collage { position: relative; width: min(86%, 420px); margin: 0 auto; aspect-ratio: 1 / 1.04; container-type: inline-size; }
+@media (max-width: 1023px) { .cover { padding-bottom: calc(clamp(40px, 6vh, 64px) + 52px + 66px); } .cover__text { order: 2; } }
+@media (min-width: 1024px) {
+  .cover__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap); }
+  .cover .h1 { font-size: clamp(56px, 6vw, 96px); }
+  .collage { width: min(100%, calc((100vh - 200px) / 1.04)); }
+}
+.marquee { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; overflow: hidden; border-top: 1px solid var(--line); background: rgba(11, 11, 11, .6); }
 .marquee > div { display: flex; width: max-content; animation: marquee 38s linear infinite; }
 .marquee span { padding: 15px 0; font-weight: 800; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; }
 .marquee span::after { content: "✦"; color: var(--pink); margin: 0 22px; font-size: 12px; }
 @keyframes marquee { to { transform: translateX(-50%); } }
-@media (min-width: 1024px) {
-  .cover { justify-content: center; background: radial-gradient(60% 70% at 82% 50%, rgba(255, 0, 122, .22), transparent 70%), var(--bg); }
-  .cover__media { inset: auto; right: max(var(--pad), calc((100vw - 1296px) / 2)); top: calc(50% - 24px); transform: translateY(-50%); height: min(720px, calc(100vh - 210px)); aspect-ratio: 9 / 16;
-    border-radius: 24px; overflow: hidden; box-shadow: 0 40px 90px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .1); }
-  .cover__media::after { background: linear-gradient(180deg, transparent 70%, rgba(11, 11, 11, .35)); }
-  .cover .s__in > * { max-width: min(760px, calc(100% - (100vh - 210px) * 9 / 16 - 64px)); }
-  .cover .h1 { font-size: clamp(64px, 6.8vw, 104px); }
-  html.anim .cover__media { opacity: 0; transform: translateY(calc(-50% + 40px)) scale(.96); transition: opacity 1s var(--ease) .5s, transform 1.2s var(--ease) .5s; }
-  html.anim .cover.in .cover__media { opacity: 1; transform: translateY(-50%); }
+
+/* as peças da colagem medem em cqw (por cento da largura da colagem), para a composição inteira crescer e encolher junto */
+.cl { position: absolute; }
+.cl-post { left: 0; top: 7%; width: 46%; z-index: 2; transform: rotate(-6deg); background: #fff; color: #0b0b0b; border-radius: 2.4cqw; padding: 1.8cqw 1.8cqw 2.2cqw;
+  font-size: 2.2cqw; line-height: 1.35; box-shadow: 0 3cqw 7cqw rgba(0, 0, 0, .5); }
+.cl-post::before { content: ""; position: absolute; top: -1.8cqw; left: 50%; width: 15cqw; height: 4cqw; margin-left: -7.5cqw; background: rgba(255, 0, 122, .8); transform: rotate(4deg); }
+.cl-post__head { display: flex; align-items: center; gap: 1.4cqw; margin-bottom: 1.4cqw; }
+.cl-av { flex: none; width: 5.2cqw; height: 5.2cqw; border-radius: 50%; padding: .45cqw; background: linear-gradient(45deg, var(--orange), var(--pink)); }
+.cl-av i { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #0b0b0b; }
+.cl-av img { width: 60%; }
+.cl-post__head b { display: block; font-size: 2.3cqw; }
+.cl-post__head span { display: block; font-size: 1.8cqw; color: #6b6b6b; }
+.cl-post__head .dots { margin-left: auto; font-size: 2.6cqw; letter-spacing: .1em; color: #0b0b0b; }
+.cl-post__img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 40% 50%; border-radius: 1cqw; filter: grayscale(1) contrast(1.05); }
+.cl-post__act { display: flex; gap: 2.4cqw; margin: 1.6cqw 0 1cqw; }
+.cl-post__act svg { width: 4.2cqw; height: 4.2cqw; }
+.cl-post__act svg:first-child { color: var(--pink); }
+.cl-post__act svg:last-child { margin-left: auto; }
+.cl-post__likes { font-weight: 800; font-size: 2.4cqw; }
+.cl-post__cap { margin-top: .5cqw; max-width: 31cqw; }
+.cl-phone { left: 35%; top: 1%; width: 37%; aspect-ratio: 9 / 19; z-index: 3; transform: rotate(3deg); background: #0b0b0b; border-radius: 6cqw; padding: 1.1cqw;
+  box-shadow: 0 4cqw 9cqw rgba(0, 0, 0, .6), inset 0 0 0 .3cqw #2a2a2a; }
+.cl-screen { position: relative; height: 100%; border-radius: 5cqw; overflow: hidden; background: #222; color: #fff; }
+.cl-screen > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: grayscale(1) contrast(1.05); }
+.cl-screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .45), transparent 22%, transparent 45%, rgba(0, 0, 0, .78)); }
+.cl-live { position: absolute; z-index: 1; top: 3.4cqw; left: 2cqw; right: 2cqw; display: flex; align-items: center; gap: 1cqw; font-size: 1.8cqw; font-weight: 700; }
+.cl-live .cl-av { width: 4.2cqw; height: 4.2cqw; padding: .35cqw; }
+.cl-badge { padding: .3cqw 1cqw; border-radius: .8cqw; background: var(--pink); color: #fff; font-size: 1.5cqw; font-weight: 800; letter-spacing: .06em; }
+.cl-eye { margin-left: auto; padding: .3cqw 1cqw; border-radius: .8cqw; background: rgba(0, 0, 0, .5); font-size: 1.6cqw; }
+.cl-comments { position: absolute; z-index: 1; left: 2cqw; right: 6cqw; bottom: 12.5cqw; height: 22cqw; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%); mask-image: linear-gradient(180deg, transparent, #000 40%); }
+.cl-comments ul { list-style: none; }
+.cl-comments li { display: flex; align-items: center; gap: 1cqw; height: 5.5cqw; font-size: 1.75cqw; line-height: 1.2; }
+.cl-comments li i { flex: none; display: grid; place-items: center; width: 3.2cqw; height: 3.2cqw; border-radius: 50%; background: rgba(255, 255, 255, .25); font-style: normal; font-size: 1.5cqw; font-weight: 800; }
+.cl-comments b { margin-right: .5cqw; }
+.cl-buy { position: absolute; z-index: 1; left: 2cqw; right: 2cqw; bottom: 2.6cqw; display: flex; align-items: center; gap: 1.2cqw; padding: 1.1cqw; border-radius: 2.2cqw;
+  background: rgba(255, 255, 255, .96); color: #0b0b0b; font-size: 1.65cqw; line-height: 1.25; }
+.cl-buy > i { flex: none; display: grid; place-items: center; width: 5.6cqw; height: 5.6cqw; border-radius: 1.4cqw; background: #0b0b0b; color: var(--pink); }
+.cl-buy > i svg { width: 3cqw; height: 3cqw; }
+.cl-buy b { display: block; font-size: 1.75cqw; }
+.cl-buy span { margin-left: auto; padding: .9cqw 1.4cqw; border-radius: 1.2cqw; background: var(--pink); color: #fff; font-weight: 800; }
+.cl-hearts { left: 63%; top: 8%; width: 17%; height: 66%; z-index: 4; pointer-events: none; }
+.cl-heart { position: absolute; bottom: 0; left: var(--x); width: var(--w, 4.6cqw); color: var(--c, var(--pink)); transform: translate(0, var(--sy)) scale(var(--s, 1)); opacity: var(--o, 1); }
+.cl-heart svg { width: 100%; height: auto; filter: drop-shadow(0 .4cqw .8cqw rgba(0, 0, 0, .35)); }
+.cl-cut { right: 0; bottom: 7%; width: 31%; z-index: 1; transform: rotate(6deg); background: var(--paper); padding: 1.2cqw 1.2cqw 4.4cqw;
+  clip-path: polygon(0 2%, 9% 0, 18% 2.5%, 30% .5%, 44% 2%, 58% 0, 71% 2.2%, 84% .4%, 100% 1.8%, 99% 30%, 100% 62%, 98.5% 100%, 84% 98%, 70% 100%, 55% 97.8%, 41% 99.6%, 27% 97.6%, 13% 99.8%, 0 98%, 1.2% 66%, 0 33%); }
+.cl-cut img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.1); }
+.cl-cut p { position: absolute; left: 1.2cqw; right: 1.2cqw; bottom: 1cqw; font-family: var(--f-mono); font-size: 1.6cqw; letter-spacing: .1em; color: #0b0b0b; text-transform: uppercase; }
+.cl-say { right: 18%; bottom: 33%; z-index: 4; transform: rotate(-8deg); padding: .6cqw 1.8cqw .9cqw; border-radius: 2cqw; background: var(--orange); color: #0b0b0b;
+  font-family: var(--f-serif); font-style: italic; font-weight: 600; font-size: 3.6cqw; line-height: 1.1; }
+.cl-notes { left: 0; bottom: 0; width: 46%; height: 35%; z-index: 5; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 26%, #000 82%, transparent); mask-image: linear-gradient(180deg, transparent, #000 26%, #000 82%, transparent); }
+.cl-notes ul { list-style: none; }
+.cl-notes li { display: flex; align-items: center; gap: 1.4cqw; height: 8.4cqw; margin-bottom: 1.3cqw; padding: 0 1.6cqw; border-radius: 2cqw; background: rgba(255, 255, 255, .97); color: #0b0b0b;
+  font-size: 1.85cqw; line-height: 1.25; box-shadow: 0 1.2cqw 3cqw rgba(0, 0, 0, .35); }
+.cl-notes li > i { flex: none; display: grid; place-items: center; width: 5cqw; height: 5cqw; border-radius: 1.4cqw; background: var(--pink); color: #0b0b0b; }
+.cl-notes li > i svg { width: 2.8cqw; height: 2.8cqw; }
+.cl-notes b { display: block; font-size: 2.1cqw; }
+.cl-notes small { margin-left: auto; align-self: flex-start; margin-top: 1.5cqw; font-size: 1.5cqw; color: #8a8a8a; }
+/* o movimento: curtidas sobem, comentários e pedidos rolam para cima, o post flutua */
+html.anim .cl-heart { animation: heart-rise var(--t, 3.6s) linear var(--dl, 0s) infinite; opacity: 0; }
+@keyframes heart-rise {
+  0% { transform: translate(0, 0) scale(.4); opacity: 0; }
+  12% { opacity: 1; }
+  50% { transform: translate(var(--dx, 2cqw), -24cqw) scale(var(--s, 1)); }
+  100% { transform: translate(calc(var(--dx, 2cqw) * -1), -52cqw) scale(calc(var(--s, 1) * 1.1)); opacity: 0; }
 }
+html.anim .cl-comments ul { animation: list-up 13s linear infinite; }
+html.anim .cl-notes ul { animation: list-up 15s linear infinite; }
+@keyframes list-up { to { transform: translateY(-50%); } }
+html.anim .cl-post { animation: float-a 6s ease-in-out infinite; }
+html.anim .cl-cut { animation: float-b 7s ease-in-out infinite; }
+html.anim .cl-badge { animation: blink 1.6s steps(1) infinite; }
+@keyframes float-a { 50% { transform: rotate(-5deg) translateY(-1.6cqw); } }
+@keyframes float-b { 50% { transform: rotate(7deg) translateY(1.4cqw); } }
+@keyframes blink { 50% { opacity: .55; } }
 
-/* ---------- 02 · o cenário ---------- */
-.pain { display: grid; gap: var(--gap); }
-.pain__list { list-style: none; display: grid; gap: 10px; counter-reset: p; }
-.pain__list li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 10px; background: #fff;
-  font-weight: 600; font-size: clamp(15px, .5vw + 13px, 18px); line-height: 1.35; box-shadow: 0 1px 0 rgba(0, 0, 0, .04); }
-.pain__list li::before { counter-increment: p; content: counter(p, upper-alpha); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px;
-  background: #0b0b0b; color: var(--pink); font-family: var(--f-mono); font-size: 13px; }
-.pain__close { font-size: clamp(22px, 2.2vw, 30px); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
-@media (min-width: 1024px) { .pain { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; } }
-
-/* ---------- 03 e 04 · o mercado ---------- */
-.mkt__head, .measure__head { display: grid; gap: 16px; }
-.mkt__grid { display: grid; gap: clamp(14px, 2vw, 24px); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(24px, 4vh, 44px); }
-.stat { padding: clamp(16px, 2vw, 26px); border-radius: 14px; background: rgba(11, 11, 11, .08); display: flex; flex-direction: column; gap: 10px; }
-.s--light .stat { background: #fff; }
-.s:not(.s--pink):not(.s--light) .stat { background: var(--bg2); border: 1px solid var(--line); }
-.stat__n { font-family: var(--f-num); font-weight: 800; font-size: clamp(54px, 8vw, 112px); line-height: .82; letter-spacing: -.01em; }
-.s:not(.s--pink) .stat__n { color: var(--pink); }
-.stat__t { font-weight: 600; font-size: clamp(14px, .5vw + 12px, 18px); line-height: 1.3; }
-.stat .src { margin-top: auto; padding-top: 4px; }
-@media (min-width: 1024px) { .mkt__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .mkt__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); align-items: end; } }
-
-/* ---------- 05 · quem somos ---------- */
-.who { display: grid; gap: var(--gap); }
-.who__media { border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 11; }
-.who__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-.who__nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-top: 1px solid var(--line); padding-top: 20px; }
-.who__nums b { display: block; font-family: var(--f-num); font-weight: 800; font-size: clamp(44px, 5vw, 68px); line-height: .85; color: var(--pink); }
-.who__nums span { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.3; color: var(--muted); }
-.sign { font-family: var(--f-serif); font-style: italic; font-weight: 600; font-size: clamp(20px, 1.8vw, 26px); color: var(--orange); }
-@media (min-width: 1024px) { .who { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; } .who__media { aspect-ratio: 4 / 5; max-height: 640px; } }
-
-/* ---------- 06 · do conteúdo ao checkout ---------- */
-.flow { list-style: none; display: grid; gap: 0; margin-top: clamp(24px, 4vh, 40px); position: relative; }
-.flow li { position: relative; padding: 0 0 22px 46px; }
-.flow li::before { content: attr(data-n); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: #0b0b0b; color: var(--pink);
-  display: grid; place-items: center; font-family: var(--f-mono); font-size: 12px; z-index: 1; }
-.flow li::after { content: ""; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: #0b0b0b; transform-origin: 50% 0; }
-.flow li:last-child::after { display: none; }
-html.anim .flow li::after { transform: scaleY(0); transition: transform .7s var(--ease); transition-delay: calc(var(--d, 0) * 80ms + 400ms); }
-html.anim .s.in .flow li::after { transform: none; }
-.flow h3 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
-.flow p { margin-top: 6px; font-size: 15.5px; line-height: 1.4; color: #3d3d3d; max-width: 30ch; }
-.flow__loop { font-family: var(--f-serif); font-style: italic; font-weight: 600; font-size: 18px; color: var(--pink); }
-.pillars { display: grid; gap: 12px; margin-top: clamp(20px, 3vh, 32px); }
-.pillars div { padding: 18px; border-radius: 12px; background: #0b0b0b; color: var(--ink); }
-.pillars b { display: block; font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
-.pillars span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--muted); }
-@media (min-width: 1024px) {
-  .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-  .flow li { padding: 52px 0 0; }
-  .flow li::after { left: 40px; right: -24px; top: 15px; bottom: auto; width: auto; height: 2px; transform-origin: 0 50%; }
-  html.anim .flow li::after { transform: scaleX(0); }
-  .flow li:last-child::after { display: block; right: 0; background: repeating-linear-gradient(90deg, #0b0b0b 0 6px, transparent 6px 12px); }
-  .pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-/* o pulso que corre a linha */
-.flow__pulse { display: none; }
-@media (min-width: 1024px) {
-  .flow__pulse { display: block; position: absolute; top: 12px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 10px var(--pink); opacity: 0; }
-  html.anim .s.in .flow__pulse { animation: pulse-run 3.2s linear 1.4s infinite; }
-}
-@keyframes pulse-run { 0% { left: 0; opacity: 0; } 6% { opacity: 1; } 94% { opacity: 1; } 100% { left: calc(100% - 8px); opacity: 0; } }
-
-/* ---------- 07 · seis áreas ---------- */
-.areas { list-style: none; display: grid; gap: 0; margin-top: clamp(20px, 3vh, 36px); border-top: 1px solid var(--line); }
-.areas li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 14px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-.areas .n { font-family: var(--f-num); font-weight: 800; font-size: 30px; color: var(--pink); line-height: 1; grid-row: span 2; }
-.areas b { font-size: clamp(18px, 1.5vw, 22px); font-weight: 800; letter-spacing: -.02em; }
+/* ---------- 02 · o que fazemos ---------- */
+.areas { list-style: none; display: grid; gap: 0; margin-top: clamp(20px, 3vh, 34px); border-top: 1px solid var(--line); }
+.areas li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 2px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.areas .n { font-family: var(--f-num); font-weight: 800; font-size: 28px; color: var(--pink); line-height: 1; grid-row: span 2; }
+.areas b { font-size: clamp(17px, 1.4vw, 21px); font-weight: 800; letter-spacing: -.02em; }
 .areas span { font-size: 14.5px; color: var(--muted); line-height: 1.4; }
+.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: clamp(18px, 3vh, 30px); }
+.nums b { display: block; font-family: var(--f-num); font-weight: 800; font-size: clamp(42px, 4.6vw, 64px); line-height: .85; color: var(--pink); }
+.nums span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.3; color: var(--muted); }
 @media (min-width: 1024px) {
   .areas { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; border-top: 0; }
-  .areas li { border-top: 1px solid var(--line); border-bottom: 0; padding: 22px 0 26px; }
+  .areas li { border-top: 1px solid var(--line); border-bottom: 0; padding: 18px 0 20px; }
+  .nums { grid-template-columns: repeat(3, max-content); gap: 56px; }
 }
 
-/* ---------- 08 a 14 · cada área ---------- */
-.area__grid { display: grid; gap: var(--gap); }
+/* ---------- 03 · estratégia e o squad ---------- */
 .area__head { display: flex; align-items: flex-end; gap: 16px; }
-.area__head .num-o { font-size: clamp(84px, 10vw, 128px); }
-.area .h2 { margin-top: 18px; font-size: clamp(32px, 5.2vw, 60px); }
-.area .lead { margin-top: 16px; font-size: clamp(16px, .8vw + 12px, 19px); max-width: 52ch; }
-.mini { margin-top: 22px; font-family: var(--f-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--pink); }
-.s--pink .mini { color: #0b0b0b; }
+.area__head .num-o { font-size: clamp(80px, 9vw, 120px); }
+.area .h2 { margin-top: 16px; font-size: clamp(32px, 5vw, 58px); }
+.area .lead { margin-top: 14px; font-size: clamp(16px, .8vw + 12px, 19px); max-width: 54ch; }
 .how { list-style: none; display: grid; gap: 10px; margin-top: 12px; }
-.how li { padding: 14px 16px; border-radius: 10px; background: rgba(11, 11, 11, .06); }
-.s:not(.s--light):not(.s--pink) .how li { background: var(--bg2); border: 1px solid var(--line); }
-.s--pink .how li { background: rgba(255, 255, 255, .22); }
+.how li { padding: 13px 16px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--line); }
+.s--pink .how li { background: rgba(255, 255, 255, .22); border: 0; }
 .how b { display: block; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; }
-.how span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; opacity: .78; }
-.area__media { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; position: relative; }
-.area__media img { width: 100%; height: 100%; object-fit: cover; }
-.quote { font-family: var(--f-serif); font-style: italic; font-weight: 600; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.2; letter-spacing: -.01em; }
-.s:not(.s--pink) .quote { color: var(--pink); }
+.how span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; opacity: .8; }
 @media (min-width: 640px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) {
-  .area__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
-  .area--flip .area__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .area--flip .area__media, .area--flip .phone { order: -1; }
-  .area__media { aspect-ratio: 4 / 5; max-height: min(640px, calc(100vh - 170px)); }
-}
-/* o celular com o vídeo vertical (conteúdo e creators) */
-.phone { position: relative; width: min(64vw, 300px); margin: 0 auto; border-radius: 40px; padding: 10px; background: #0b0b0b;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, .35), inset 0 0 0 2px #2a2a2a; }
-.phone__screen { position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 31px; overflow: hidden; background: #222; }
-.phone__screen img, .phone__screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.phone::before { content: ""; position: absolute; top: 18px; left: 50%; width: 76px; height: 20px; margin-left: -38px; border-radius: 12px; background: #0b0b0b; z-index: 2; }
-.phone__tag { position: absolute; left: 22px; right: 22px; bottom: 26px; z-index: 2; padding: 10px 12px; border-radius: 12px; background: rgba(11, 11, 11, .7);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--ink); font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
-.phone__tag i { flex: none; width: 30px; height: 30px; border-radius: 8px; background: var(--pink); display: grid; place-items: center; color: #0b0b0b; font-style: normal; font-weight: 900; }
-@media (min-width: 1024px) { .phone { width: min(340px, calc((100vh - 200px) * 9 / 16 + 20px)); } }
-
-/* ---------- 09 · o squad ---------- */
-.squad { display: grid; gap: var(--gap); }
+.split { display: grid; gap: var(--gap); }
+@media (min-width: 1024px) { .split { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; } }
 .hub { position: relative; }
+.hub__title { margin-bottom: 12px; }
 .hub__core { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 999px; background: var(--pink); color: #0b0b0b; font-weight: 800; }
-.hub__core img { width: 22px; height: 22px; }
+.hub__core img { width: 22px; height: 22px; filter: brightness(0); }
 .hub__nodes { list-style: none; display: grid; gap: 10px; margin-top: 14px; padding-left: 18px; border-left: 2px solid var(--pink); }
-.hub__nodes li { padding: 14px 16px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--line); }
-.hub__nodes b { display: block; font-size: 16px; font-weight: 800; }
-.hub__nodes span { display: block; margin-top: 4px; font-size: 13.5px; color: var(--muted); line-height: 1.35; }
+.hub__nodes li { padding: 13px 16px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--line); }
+.hub__nodes b { display: block; font-size: 15.5px; font-weight: 800; }
+.hub__nodes span { display: block; margin-top: 3px; font-size: 13.5px; color: var(--muted); line-height: 1.35; }
 .hub svg { display: none; }
+.hub__note { margin-top: 14px; font-size: 14.5px; color: var(--muted); }
 @media (min-width: 1024px) {
-  .squad { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
-  .hub { height: min(560px, calc(100vh - 190px)); min-height: 470px; }
+  .hub { height: min(540px, calc(100vh - 230px)); min-height: 400px; }
+  .hub__title { position: absolute; top: 0; left: 0; margin: 0; z-index: 2; }
+  .hub__note { display: none; }
   .hub svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .hub line { stroke: rgba(245, 245, 245, .22); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
   .hub line.p { stroke: var(--pink); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 3 97; stroke-dashoffset: 100; opacity: 0; }
   html.anim .s.in .hub line.p { opacity: 1; animation: line-run 2.6s linear infinite; animation-delay: calc(var(--k) * .35s + 1s); }
-  .hub__core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; padding: 16px 22px; font-size: 18px; box-shadow: 0 0 0 10px rgba(255, 0, 122, .15), 0 0 40px rgba(255, 0, 122, .4); }
+  .hub__core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; padding: 14px 20px; font-size: 17px; box-shadow: 0 0 0 10px rgba(255, 0, 122, .15), 0 0 40px rgba(255, 0, 122, .4); }
   .hub__nodes { display: block; margin: 0; padding: 0; border: 0; }
-  .hub__nodes li { position: absolute; left: var(--x); top: var(--y); width: 200px; transform: translate(-50%, -50%); z-index: 1; }
+  .hub__nodes li { position: absolute; left: var(--x); top: var(--y); width: 180px; transform: translate(-50%, -50%); z-index: 1; padding: 12px 14px; }
+  .hub__nodes b { font-size: 14.5px; } .hub__nodes span { font-size: 12.5px; }
 }
 @keyframes line-run { to { stroke-dashoffset: 0; } }
 
-/* ---------- 15 · o funil ---------- */
-.funnel { list-style: none; display: grid; gap: 12px; margin-top: clamp(22px, 3.5vh, 40px); }
-.funnel li { display: grid; gap: 8px; }
-.funnel__bar { position: relative; height: 54px; border-radius: 10px; width: var(--w); background: linear-gradient(90deg, var(--pink), #ff3d96); display: flex; align-items: center;
-  padding: 0 18px; color: #0b0b0b; font-weight: 900; font-size: clamp(17px, 1.6vw, 22px); letter-spacing: -.02em; transform-origin: 0 50%; }
-html.anim .funnel__bar { transform: scaleX(.08); transition: transform 1.1s var(--ease); transition-delay: calc(var(--d, 0) * 80ms + 300ms); }
-html.anim .s.in .funnel__bar { transform: none; }
-.funnel__bar small { margin-left: auto; font-family: var(--f-mono); font-weight: 500; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
-.funnel p { font-size: 15px; line-height: 1.4; color: var(--muted); }
-.funnel p b { color: var(--ink); font-weight: 700; }
-@media (max-width: 639px) { .funnel__bar small { display: none; } .funnel__bar { width: max(var(--w), 62%); } }
-@media (min-width: 1024px) { .funnel li { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px; align-items: center; } .funnel__bar { height: 76px; } }
+/* ---------- 04 · conteúdo e creators: o celular com o vídeo vertical ---------- */
+.phone { position: relative; width: min(62vw, 290px); margin: 0 auto; border-radius: 40px; padding: 10px; background: #0b0b0b; box-shadow: 0 30px 60px rgba(0, 0, 0, .35), inset 0 0 0 2px #2a2a2a; }
+.phone__screen { position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 31px; overflow: hidden; background: #222; }
+.phone__screen img, .phone__screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.phone__tag { position: absolute; left: 22px; right: 22px; bottom: 26px; z-index: 2; padding: 10px 12px; border-radius: 12px; background: rgba(11, 11, 11, .72);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--ink); font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.phone__tag i { flex: none; width: 30px; height: 30px; border-radius: 8px; background: var(--pink); display: grid; place-items: center; color: #0b0b0b; font-style: normal; font-weight: 900; }
+@media (min-width: 1024px) { .split--flip .phone { order: -1; } .phone { width: min(330px, calc((100vh - 200px) * 9 / 16 + 20px)); } }
 
-/* ---------- 16 · da dor à solução ---------- */
+/* ---------- 05 · mais quatro frentes ---------- */
+.more { list-style: none; display: grid; gap: 12px; margin-top: clamp(20px, 3vh, 32px); }
+.more li { display: grid; grid-template-columns: 108px minmax(0, 1fr); border-radius: 14px; overflow: hidden; background: #fff; }
+.more figure { position: relative; }
+.more figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.more__b { padding: 14px 16px 16px; }
+.more__n { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .14em; color: var(--pink); }
+.more h3 { margin-top: 4px; font-size: 17px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+.more p { margin-top: 5px; font-size: 14px; line-height: 1.4; color: #4a4a4a; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tags span { padding: 4px 9px; border-radius: 999px; background: var(--paper); font-size: 12px; font-weight: 600; }
+@media (min-width: 1024px) {
+  .more { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .more li { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .more figure { aspect-ratio: 16 / 11; }
+  .more__b { padding: 18px 18px 20px; }
+  .more h3 { font-size: 19px; }
+}
+
+/* ---------- 06 · o problema ---------- */
+.pain { list-style: none; display: grid; gap: 10px; counter-reset: p; }
+.pain li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: center; padding: 13px 16px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--line);
+  font-weight: 600; font-size: clamp(15px, .5vw + 13px, 17.5px); line-height: 1.35; }
+.pain li::before { counter-increment: p; content: counter(p, upper-alpha); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px;
+  background: var(--pink); color: #0b0b0b; font-family: var(--f-mono); font-size: 13px; }
+.stats2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stat { padding: clamp(16px, 1.8vw, 24px); border-radius: 14px; background: var(--bg2); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.s--pink .stat { background: rgba(11, 11, 11, .08); border: 0; }
+.stat__n { font-family: var(--f-num); font-weight: 800; font-size: clamp(50px, 6.4vw, 92px); line-height: .82; letter-spacing: -.01em; color: var(--pink); }
+.s--pink .stat__n { color: #0b0b0b; }
+.stat__t { font-weight: 600; font-size: clamp(14px, .4vw + 12px, 17px); line-height: 1.3; }
+.stat .src { margin-top: auto; padding-top: 4px; }
+.closing { font-size: clamp(22px, 2.2vw, 30px); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+.closing .q { font-family: var(--f-serif); font-style: italic; font-weight: 600; color: var(--pink); letter-spacing: -.01em; }
+
+/* ---------- 07 · a solução ---------- */
 .fix { list-style: none; display: grid; gap: 10px; margin-top: clamp(20px, 3vh, 34px); }
-.fix li { display: grid; gap: 10px; padding: 16px; border-radius: 12px; background: #fff; }
+.fix li { display: grid; gap: 8px; padding: 16px; border-radius: 12px; background: #fff; }
 .fix__p { font-size: 15px; line-height: 1.35; color: #5e5e5e; font-weight: 500; }
 .fix__p::before { content: "“"; color: var(--pink); font-weight: 900; margin-right: 2px; }
 .fix__p::after { content: "”"; color: var(--pink); font-weight: 900; }
 .fix__s { display: flex; gap: 10px; font-size: 15.5px; line-height: 1.35; font-weight: 700; }
 .fix__s::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; background: var(--pink)
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0b' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 11px no-repeat; }
-.fix__head { display: none; }
+@media (min-width: 1024px) { .fix { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; } .fix li { padding: 18px 20px; } }
+
+/* ---------- 08 · a prova ---------- */
+.proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: clamp(20px, 3vh, 32px); }
+@media (min-width: 1024px) { .proof { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .proof .stat__n { font-size: clamp(56px, 5.6vw, 84px); } }
+
+/* ---------- 09 · como trabalhamos e como acompanhamos ---------- */
+.steps { list-style: none; display: grid; gap: 12px; margin-top: clamp(20px, 3vh, 34px); }
+.steps li { padding: 18px 20px 20px; border-radius: 14px; background: var(--bg2); border: 1px solid var(--line); }
+.steps .num-o { font-size: 64px; display: block; }
+.steps h3 { margin-top: 12px; }
+.steps p { margin-top: 6px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.track { display: grid; gap: 10px; margin-top: 14px; }
+.track__t { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--pink); }
+.track ul { list-style: none; display: grid; gap: 8px; }
+.track li { display: flex; align-items: center; gap: 12px; font-size: 14.5px; line-height: 1.35; }
+.track li svg { flex: none; width: 34px; height: 34px; padding: 8px; border-radius: 9px; background: var(--pink); color: #0b0b0b; }
+.track li b { font-weight: 700; }
+@media (min-width: 640px) { .track ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) {
-  .fix { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
-  .fix li { grid-template-columns: minmax(0, 1fr); padding: 18px 20px; }
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } .steps .num-o { font-size: 88px; } .steps li { padding: 22px 22px 24px; }
+  .track { margin-top: 22px; grid-template-columns: max-content 1fr; align-items: center; gap: 24px; } .track ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 }
 
-/* ---------- 17 · como trabalhamos ---------- */
-.steps { list-style: none; display: grid; gap: 14px; margin-top: clamp(22px, 3.5vh, 40px); counter-reset: st; }
-.steps li { position: relative; padding: 20px; border-radius: 14px; background: var(--bg2); border: 1px solid var(--line); }
-.steps .num-o { font-size: 76px; display: block; }
-.steps h3 { margin-top: 14px; }
-.steps p { margin-top: 8px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
-@media (min-width: 1024px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } .steps li { padding: 26px 24px 28px; } .steps .num-o { font-size: 104px; } }
-
-/* ---------- 18 · como medimos ---------- */
-.rules { list-style: none; display: grid; gap: 10px; margin-top: clamp(20px, 3vh, 34px); }
-.rules li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 14px; padding: 16px; border-radius: 12px; background: rgba(255, 255, 255, .2); }
-.rules .n { grid-row: span 2; font-family: var(--f-num); font-weight: 800; font-size: 36px; line-height: .9; }
-.rules b { font-size: 17px; font-weight: 800; letter-spacing: -.015em; }
-.rules span { font-size: 14.5px; line-height: 1.4; color: rgba(11, 11, 11, .78); }
-.rules li.big { background: #0b0b0b; color: var(--ink); }
-.rules li.big span { color: var(--muted); }
-.rules li.big .n { color: var(--pink); }
-@media (min-width: 1024px) { .rules { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rules li { padding: 20px; } .measure__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); align-items: end; } }
-
-/* ---------- 19 · como acompanhamos ---------- */
-.track { list-style: none; display: grid; gap: 12px; margin-top: clamp(22px, 3.5vh, 40px); }
-.track li { padding: 20px; border-radius: 14px; background: #fff; display: grid; gap: 10px; }
-.track svg { width: 40px; height: 40px; padding: 9px; border-radius: 10px; background: #0b0b0b; color: var(--pink); }
-.track b { font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
-.track span { font-size: 14.5px; line-height: 1.4; color: #5e5e5e; }
-@media (min-width: 640px) { .track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .track { grid-template-columns: repeat(4, minmax(0, 1fr)); } .track li { padding: 26px 22px 28px; min-height: 250px; align-content: start; } }
-
-/* ---------- 20 · próximos passos ---------- */
+/* ---------- 10 · próximos passos ---------- */
 .end { background: radial-gradient(120% 80% at 85% 0%, rgba(255, 0, 122, .28), transparent 60%), var(--bg); }
-.go { list-style: none; display: grid; gap: 10px; margin-top: clamp(20px, 3vh, 34px); }
+.go { list-style: none; display: grid; gap: 0; margin-top: clamp(20px, 3vh, 34px); }
 .go li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 12px; padding: 14px 0; border-top: 1px solid var(--line); }
 .go .n { grid-row: span 2; font-family: var(--f-mono); font-size: 12px; color: var(--pink); padding-top: 4px; }
 .go b { font-size: 17px; font-weight: 800; }
 .go span { font-size: 14.5px; color: var(--muted); line-height: 1.4; }
-.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(22px, 3.5vh, 36px); }
-.btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 24px; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none;
-  transition: transform .2s var(--ease), background .2s, color .2s; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(20px, 3vh, 32px); }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 24px; border-radius: 10px; border: 0; font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer;
+  transition: transform .2s var(--ease), background .2s, color .2s, border-color .2s; }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(0) scale(.98); }
 .btn--pink { background: var(--pink); color: #0b0b0b; }
-.btn--line { border: 1.5px solid rgba(245, 245, 245, .35); color: var(--ink); }
+.btn--line { background: transparent; border: 1.5px solid rgba(245, 245, 245, .35); color: var(--ink); }
 .btn--line:hover { border-color: var(--ink); }
 .btn svg { width: 18px; height: 18px; }
-.contacts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 14.5px; color: var(--muted); }
+.contacts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 20px; font-size: 14.5px; color: var(--muted); }
 .contacts a { text-decoration: none; }
 .contacts a:hover { color: var(--ink); }
-.end__foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: clamp(28px, 5vh, 56px); padding-top: 20px; border-top: 1px solid var(--line); }
+.end__foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: clamp(24px, 4vh, 48px); padding-top: 18px; border-top: 1px solid var(--line); }
 .end__foot img { height: 22px; width: auto; }
+.sign { font-family: var(--f-serif); font-style: italic; font-weight: 600; font-size: clamp(19px, 1.7vw, 24px); color: var(--orange); }
 @media (min-width: 1024px) { .end__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap); align-items: start; } .go { margin-top: 0; } }
 
-/* ---------- computador com janela baixa (notebook de 768 px, tablet deitado): tudo um pouco mais justo para cada tela caber inteira ---------- */
+/* ---------- o painel "Falar conosco": sobe de baixo, com o contato e as perguntas frequentes ---------- */
+.sheet { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; }
+.sheet[hidden] { display: none; }
+.sheet__back { position: absolute; inset: 0; background: rgba(0, 0, 0, .6); opacity: 0; transition: opacity .35s ease; }
+.sheet__panel { position: relative; width: 100%; max-width: 760px; max-height: min(88vh, 88svh); overflow: auto; overscroll-behavior: contain; background: var(--paper); color: #0b0b0b;
+  border-radius: 22px 22px 0 0; padding: 12px var(--pad) calc(28px + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform .5s var(--ease); }
+@media (min-width: 760px) { .sheet__panel { padding-left: 44px; padding-right: 44px; } }
+.sheet.open .sheet__back { opacity: 1; }
+.sheet.open .sheet__panel { transform: none; }
+.sheet__grip { width: 44px; height: 5px; margin: 0 auto 14px; border-radius: 3px; background: rgba(11, 11, 11, .2); }
+.sheet__x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #0b0b0b; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.sheet__x svg { width: 18px; height: 18px; }
+.sheet h2 { margin-top: 12px; font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; max-width: 16ch; }
+.sheet__lead { margin-top: 10px; font-size: 16px; line-height: 1.45; color: #4a4a4a; max-width: 52ch; }
+.sheet__acts { display: grid; gap: 10px; margin-top: 18px; }
+.sheet__acts .btn--line { border-color: rgba(11, 11, 11, .25); color: #0b0b0b; }
+.sheet__acts .btn--line:hover { border-color: #0b0b0b; }
+.sheet__acts .btn { justify-content: space-between; }
+@media (min-width: 640px) { .sheet__acts { grid-template-columns: 1.3fr 1fr 1fr; } .sheet__acts .btn { justify-content: center; padding: 0 16px; font-size: 15px; } }
+.faq { margin-top: 26px; border-top: 1px solid rgba(11, 11, 11, .12); }
+.faq h3 { margin: 18px 0 6px; font-family: var(--f-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--pink); }
+.faq details { border-bottom: 1px solid rgba(11, 11, 11, .12); }
+.faq summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; font-weight: 700; font-size: 16.5px; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #0b0b0b; color: var(--pink); font-weight: 700; transition: transform .3s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 16px; font-size: 15px; line-height: 1.5; color: #3d3d3d; max-width: 62ch; }
+
+/* ---------- computador com janela baixa (notebook, tablet deitado): tudo um pouco mais justo para cada tela caber inteira ---------- */
 @media (min-width: 1024px) and (max-height: 820px) {
   .s { padding-top: 74px; padding-bottom: 26px; }
-  .h2 { font-size: clamp(30px, 4.2vw, 54px); }
-  .area .h2 { font-size: clamp(28px, 3.6vw, 46px); margin-top: 10px; }
-  .area__head .num-o { font-size: 72px; }
-  .lead, .area .lead { font-size: 16px; margin-top: 12px; }
+  .h2 { font-size: clamp(30px, 4vw, 52px); }
+  .area .h2 { font-size: clamp(28px, 3.6vw, 44px); margin-top: 10px; }
+  .area__head .num-o { font-size: 70px; }
+  .lead, .area .lead { font-size: 16px; }
+  .area .lead { margin-top: 10px; }
   .stack > * + * { margin-top: 14px; }
   .mini { margin-top: 14px; }
   .how { gap: 8px; margin-top: 8px; }
   .how li { padding: 10px 14px; }
   .how span { font-size: 13px; }
-  .quote { font-size: 19px; margin-top: 12px !important; }
-  .area__media, .who__media { max-height: calc(100vh - 120px); }
-  .phone { width: min(300px, calc((100vh - 130px) * 9 / 16 + 20px)); }
-  .who__nums { padding-top: 14px; }
-  .who__nums b { font-size: 48px; }
-  .funnel { gap: 8px; margin-top: 18px; }
-  .funnel__bar { height: 56px; }
+  .areas li { padding: 12px 0 14px; }
+  .nums { margin-top: 14px; }
+  .nums b { font-size: 46px; }
+  .phone { width: min(290px, calc((100vh - 130px) * 9 / 16 + 20px)); }
+  .more { margin-top: 16px; }
+  .more figure { aspect-ratio: 16 / 8; }
+  .more__b { padding: 14px 16px 16px; }
+  .pain li { padding: 10px 14px; }
+  .stat { padding: 14px 16px; }
+  .stat__n { font-size: clamp(48px, 5vw, 72px); }
+  .proof { margin-top: 16px; gap: 12px; }
+  .proof .stat__n { font-size: clamp(48px, 4.6vw, 68px); }
   .fix { margin-top: 16px; gap: 8px 14px; }
   .fix li { padding: 12px 16px; gap: 6px; }
-  .steps li { padding: 18px 20px 20px; }
-  .steps .num-o { font-size: 80px; }
+  .steps { margin-top: 16px; }
+  .steps li { padding: 16px 18px 18px; }
+  .steps .num-o { font-size: 68px; }
+  .track { margin-top: 14px; }
   .go li { padding: 10px 0; }
   .cta { margin-top: 16px; }
   .end__foot { margin-top: 18px; padding-top: 14px; }
-  .mkt__grid { margin-top: 18px; }
-  .stat__n { font-size: clamp(54px, 6.4vw, 92px); }
-  .flow { margin-top: 18px; }
-  .pillars { margin-top: 16px; }
-  .track { margin-top: 18px; }
-  .track li { min-height: 0; }
-  .rules { margin-top: 16px; }
-  .rules li { padding: 14px 16px; }
 }
 
-/* ---------- celular baixo ---------- */
-@media (max-width: 1023px) { .s { justify-content: flex-start; } .cover { justify-content: flex-end; } }
-
 /* ---------- movimento reduzido ---------- */
-@media (prefers-reduced-motion: reduce) { .marquee > div, .cover__hint i::after { animation: none; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .marquee > div { animation: none; } }
 
-/* ---------- PDF (?pdf): uma tela por página de 1440x810, tudo já à mostra, a foto no lugar do vídeo ---------- */
-@page { size: 1440px 810px; margin: 0; }
+/* ---------- PDF (?pdf): uma tela por página de 1440x810, tudo já à mostra, a colagem parada ---------- */
 html.pdf { scroll-snap-type: none; }
-html.pdf .bar, html.pdf .prog, html.pdf .next, html.pdf .cover__hint, html.pdf video, html.pdf .btn[download] { display: none !important; }
+html.pdf .bar, html.pdf .prog, html.pdf .next, html.pdf .cta-fixed, html.pdf .sheet, html.pdf video, html.pdf .btn[download] { display: none !important; }
 html.pdf .s { height: 810px; min-height: 0; padding: 92px 72px 44px; break-after: page; page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-html.pdf .cover { padding-bottom: 104px; }
-html.pdf .marquee { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(11, 11, 11, .85); }
+html.pdf .cover { padding-bottom: 96px; }
 html.pdf .marquee > div { animation: none; }
-/* no PDF a sombra com desfoque vira um retângulo: sai a sombra, o centro do squad ganha um anel sólido */
 html.pdf *, html.pdf *::before, html.pdf *::after { box-shadow: none !important; text-shadow: none !important; }
+html.pdf .cl-heart svg, html.pdf .cl-post__img, html.pdf .cl-screen > img, html.pdf .cl-cut img { filter: none; } /* as fotos já são P&B; o filtro só pesava o PDF */
 html.pdf .hub__core { outline: 8px solid rgba(255, 0, 122, .22); }
-html.pdf .cover__media, html.pdf .phone { outline: 1px solid rgba(255, 255, 255, .12); }
+html.pdf .phone, html.pdf .cl-phone { outline: 1px solid rgba(255, 255, 255, .14); }
+html.pdf .cl-post, html.pdf .cl-notes li { outline: 1px solid rgba(0, 0, 0, .06); }
 html.pdf .pdfmark { display: flex; }
 .pdfmark { display: none; position: absolute; top: 30px; left: 72px; right: 72px; align-items: center; justify-content: space-between; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; color: var(--muted); z-index: 3; }
 .pdfmark img { height: 18px; width: auto; }
-.s--light .pdfmark, .s--pink .pdfmark { color: rgba(11, 11, 11, .6); }
+.s--light .pdfmark img { filter: invert(1) hue-rotate(180deg); }
+.s--pink .pdfmark img { filter: brightness(0); }
 </style>
 </head>
 <body>
@@ -407,25 +454,75 @@ html.pdf .pdfmark { display: flex; }
 <header class="bar">
   <a class="pill" href="https://vyralmedia.com.br/" aria-label="Vyral Media, ir para o site"><img src="/brand/logo_horizontal_branca-252.png" alt="Vyral Media" width="252" height="51"></a>
   <div class="bar__r">
-    <span class="pill bar__n" aria-hidden="true"><b class="bar__c">01</b>&nbsp;/&nbsp;<span class="bar__t">20</span></span>
+    <span class="pill bar__n" aria-hidden="true"><b class="bar__c">01</b>&nbsp;/&nbsp;<span class="bar__t">10</span></span>
     <a class="pill bar__pdf" href="vyral-media-apresentacao.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>PDF</span></a>
+    <a class="pill bar__cta" href="https://vyralmedia.com.br/#conversa" data-sheet>Falar conosco <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </header>
+<a class="cta-fixed" href="https://vyralmedia.com.br/#conversa" data-sheet>Falar conosco <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
 <button class="next" type="button" aria-label="Próxima tela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
 
 <main>
 
 <section class="s cover" id="capa" aria-label="Capa">
-  <div class="cover__media" aria-hidden="true">
-    <img src="/assets/video/vyral-colagem-08-9x16-poster-800.jpg" alt="">
-    <video muted loop playsinline preload="none" data-src="/assets/video/vyral-colagem-08-9x16-leve.mp4"></video>
-  </div>
   <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>APRESENTAÇÃO INSTITUCIONAL</span></div>
-  <div class="s__in">
-    <p class="lbl" data-r>Vyral Media · apresentação</p>
-    <h1 class="h1" data-words>Criatividade que <em>viraliza</em> resultados.</h1>
-    <p class="lead" data-r>Agência de marketing estratégico e criativo. Do conteúdo ao checkout, com um squad dedicado à sua marca.</p>
-    <p class="cover__hint" data-r><i></i>Role para conhecer a Vyral</p>
+  <div class="s__in cover__grid">
+    <div class="cover__text">
+      <p class="lbl" data-r>Vyral Media · agência de marketing</p>
+      <h1 class="h1" data-words>Criatividade que <em>viraliza</em> resultados.</h1>
+      <p class="lead" data-r>Do conteúdo ao checkout: estratégia, creators, mídia e social commerce, com um squad dedicado à sua marca.</p>
+    </div>
+    <div class="collage" data-r aria-hidden="true">
+      <figure class="cl cl-cut"><img src="img/reacao-celular.jpg" alt="" width="564" height="700"><p>Quero!</p></figure>
+      <figure class="cl cl-post">
+        <div class="cl-post__head"><span class="cl-av"><i><img src="/brand/simbolo_Y_colorido.png" alt=""></i></span><div><b>suamarca</b><span>ao vivo hoje, 20h</span></div><span class="dots">•••</span></div>
+        <img class="cl-post__img" src="img/post-live-vendedora.jpg" alt="" width="900" height="502">
+        <div class="cl-post__act">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 3 11 13M22 3l-7 18-4-8-8-4z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
+        </div>
+        <p class="cl-post__likes"><span data-likes>48.213</span> curtidas</p>
+        <p class="cl-post__cap"><b>suamarca</b> Hoje tem live da coleção nova. Corre!</p>
+      </figure>
+      <div class="cl cl-phone">
+        <div class="cl-screen">
+          <img src="img/live-produto.jpg" alt="" width="805" height="1000">
+          <div class="cl-live"><span class="cl-av"><i><img src="/brand/simbolo_Y_colorido.png" alt=""></i></span>suamarca<span class="cl-badge">AO VIVO</span><span class="cl-eye">3,2 mil</span></div>
+          <div class="cl-comments"><ul>
+            <li><i>A</i><span><b>ana</b>quero!!</span></li><li><i>L</i><span><b>leo</b>manda o link</span></li><li><i>B</i><span><b>bia</b>chegou hoje, amei</span></li>
+            <li><i>C</i><span><b>caio</b>tem pra pele oleosa?</span></li><li><i>J</i><span><b>ju</b>comprei 2 🔥</span></li><li><i>M</i><span><b>mari</b>onde compra?</span></li>
+            <li><i>A</i><span><b>ana</b>quero!!</span></li><li><i>L</i><span><b>leo</b>manda o link</span></li><li><i>B</i><span><b>bia</b>chegou hoje, amei</span></li>
+            <li><i>C</i><span><b>caio</b>tem pra pele oleosa?</span></li><li><i>J</i><span><b>ju</b>comprei 2 🔥</span></li><li><i>M</i><span><b>mari</b>onde compra?</span></li>
+          </ul></div>
+          <div class="cl-buy"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></i><div><b>Sérum facial</b>R$ 89,90</div><span>Comprar</span></div>
+        </div>
+      </div>
+      <div class="cl cl-hearts">
+        <i class="cl-heart" style="--x: 10%; --t: 3.4s; --dl: 0s; --dx: 3cqw; --s: 1; --sy: -6cqw; --o: .95"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></i>
+        <i class="cl-heart" style="--x: 50%; --t: 4.1s; --dl: .5s; --dx: -2cqw; --s: .8; --sy: -15cqw; --o: .9; --c: var(--orange)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></i>
+        <i class="cl-heart" style="--x: 25%; --t: 3.8s; --dl: 1s; --dx: 2.4cqw; --s: 1.2; --sy: -24cqw; --o: .85"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></i>
+        <i class="cl-heart" style="--x: 62%; --t: 3.2s; --dl: 1.4s; --dx: -3cqw; --s: .9; --sy: -32cqw; --o: .75; --c: #fff"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></i>
+        <i class="cl-heart" style="--x: 15%; --t: 4.4s; --dl: 1.9s; --dx: 3.4cqw; --s: .7; --sy: -40cqw; --o: .6"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></i>
+        <i class="cl-heart" style="--x: 45%; --t: 3.6s; --dl: 2.3s; --dx: -2.6cqw; --s: 1.1; --sy: -47cqw; --o: .45; --c: var(--orange)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></i>
+        <i class="cl-heart" style="--x: 30%; --t: 3.9s; --dl: 2.8s; --dx: 2cqw; --s: .85; --sy: -10cqw; --o: .9; --c: #fff"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></i>
+        <i class="cl-heart" style="--x: 70%; --t: 4.2s; --dl: 3.2s; --dx: -3.4cqw; --s: 1; --sy: -20cqw; --o: .8"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></i>
+        <i class="cl-heart" style="--x: 5%; --t: 3.5s; --dl: 3.6s; --dx: 2.8cqw; --s: .95; --sy: -29cqw; --o: .7; --c: var(--orange)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></i>
+        <i class="cl-heart" style="--x: 55%; --t: 3.7s; --dl: 2s; --dx: -2cqw; --s: 1.15; --sy: -36cqw; --o: .65"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></i>
+      </div>
+      <p class="cl cl-say">onde compra?</p>
+      <div class="cl cl-notes"><ul>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></i><div><b>Novo pedido</b>R$ 189,90 na live</div><small>agora</small></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i><div><b>Pagamento aprovado</b>R$ 89,90 · Pix</div><small>agora</small></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></i><div><b>Carrinho fechado</b>3 itens na live</div><small>1 min</small></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></i><div><b>Pedido enviado</b>chega amanhã</div><small>2 min</small></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></i><div><b>Novo pedido</b>R$ 249,80 na live</div><small>agora</small></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i><div><b>Pagamento aprovado</b>R$ 89,90 · Pix</div><small>agora</small></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></i><div><b>Carrinho fechado</b>3 itens na live</div><small>1 min</small></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></i><div><b>Pedido enviado</b>chega amanhã</div><small>2 min</small></li>
+      </ul></div>
+    </div>
   </div>
   <div class="marquee" aria-hidden="true"><div>
     <span>Estratégia e inteligência</span><span>Conteúdo e creators</span><span>Mídia, dados e conversão</span><span>Social commerce</span><span>Vendas e relacionamento</span><span>Marca e experiência</span>
@@ -433,184 +530,80 @@ html.pdf .pdfmark { display: flex; }
   </div></div>
 </section>
 
-<section class="s s--light" id="cenario" aria-labelledby="cenario-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt="" style="filter: invert(1) hue-rotate(180deg)"><span>02 · O CENÁRIO</span></div>
-  <div class="s__in pain">
-    <div class="stack" style="--sp: 20px">
-      <p class="lbl" data-r>O cenário</p>
-      <h2 class="h2" id="cenario-h" data-words>Sua marca aparece. Mas ela <em>vende</em>?</h2>
-      <p class="lead" data-r>Nunca foi tão fácil ser visto e tão difícil ser escolhido. O feed acelera, a mídia encarece e a atenção dura segundos. Quem ainda mede marketing por volume de post paga cada vez mais caro por um resultado que não fica.</p>
-      <p class="pain__close" data-r>Toda marca aparece. <span class="serif" style="color: var(--pink)">Poucas fazem falta.</span></p>
-    </div>
-    <ul class="pain__list">
-      <li data-r>A mídia sobe de preço e o retorno não acompanha.</li>
-      <li data-r>O conteúdo engaja, mas não vira venda.</li>
-      <li data-r>O creator foi escolhido pelo alcance. Quanto ele vendeu, ninguém sabe.</li>
-      <li data-r>Marca, mídia e influência ficam com fornecedores que não se falam.</li>
-      <li data-r>O crescimento depende do próximo desconto.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="s s--pink mkt" id="mercado" aria-labelledby="mercado-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt="" style="filter: brightness(0)"><span>03 · O MERCADO</span></div>
+<section class="s s--light" id="o-que-fazemos" aria-labelledby="fazemos-h">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>02 · O QUE FAZEMOS</span></div>
   <div class="s__in">
-    <div class="mkt__head">
-      <div class="stack">
-        <p class="lbl" data-r>O mercado</p>
-        <h2 class="h2" id="mercado-h" data-words>A venda mudou <em>de lugar</em>.</h2>
-      </div>
-      <p class="lead" data-r>O cliente descobre, compara e compra sem sair do feed. Quem ainda separa conteúdo de venda deixa dinheiro no meio do caminho.</p>
-    </div>
-    <div class="mkt__grid">
-      <div class="stat" data-r><p class="stat__n" data-count="150" data-suf=" mi">150 mi</p><p class="stat__t">perfis ativos em redes sociais no Brasil: 70,4% da população.</p><p class="src">DataReportal, Digital 2026: Brazil (out/2025)</p></div>
-      <div class="stat" data-r><p class="stat__n" data-count="55" data-suf="%">55%</p><p class="stat__t">dos consumidores brasileiros já usam as redes sociais para comprar.</p><p class="src">Adyen, Relatório do Varejo 2025, 2 mil entrevistados (jun/2025)</p></div>
-      <div class="stat" data-r><p class="stat__n" data-count="81" data-suf="%">81%</p><p class="stat__t">dos brasileiros já compraram algo recomendado por um influenciador.</p><p class="src">YouPix e Nielsen, Consumo e Influência 2026, via Meio &amp; Mensagem (jul/2026)</p></div>
-      <div class="stat" data-r><p class="stat__n" data-count="102" data-suf="x">102x</p><p class="stat__t">foi o crescimento do valor médio vendido por dia no TikTok Shop, em um ano.</p><p class="src">TikTok, dados da plataforma, mai/2025 a mai/2026</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="s mkt" id="mercado-2" aria-labelledby="mercado2-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>04 · O MERCADO</span></div>
-  <div class="s__in">
-    <div class="mkt__head">
-      <div class="stack">
-        <p class="lbl" data-r>O mercado</p>
-        <h2 class="h2" id="mercado2-h" data-words>Quem liga conteúdo e venda <em>cresce primeiro</em>.</h2>
-      </div>
-      <p class="lead muted" data-r>A mídia está mais cara. O que faz o mesmo real render mais é o criativo certo, com o creator certo, levando direto para a compra.</p>
-    </div>
-    <div class="mkt__grid">
-      <div class="stat" data-r><p class="stat__n" data-count="14" data-pre="+" data-suf="%">+14%</p><p class="stat__t">no preço médio por anúncio na Meta em um ano. A mídia sozinha rende menos.</p><p class="src">Meta, resultados do 3º trimestre de 2026 (dado global)</p></div>
-      <div class="stat" data-r><p class="stat__n" data-count="49" data-suf="%">49%</p><p class="stat__t">das vendas que a publicidade gera a mais vêm da qualidade do criativo.</p><p class="src">Circana e NCSolutions, estudo com cerca de 450 campanhas (ago/2023)</p></div>
-      <div class="stat" data-r><p class="stat__n" data-count="70" data-pre="+" data-suf="%">+70%</p><p class="stat__t">de taxa de clique em anúncios feitos com creators, pelo mesmo CPM.</p><p class="src">TikTok for Business, The Creator Advantage (nov/2025, dado global)</p></div>
-      <div class="stat" data-r><p class="stat__n" data-count="161" data-suf="x">161x</p><p class="stat__t">foi o crescimento do valor vendido em lives no TikTok Shop, em um ano.</p><p class="src">TikTok, dados da plataforma, mai/2025 a mai/2026</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="quem-somos" aria-labelledby="quem-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>05 · QUEM SOMOS</span></div>
-  <div class="s__in who">
-    <div class="stack" style="--sp: 22px">
-      <p class="lbl" data-r>Quem somos</p>
-      <h2 class="h2" id="quem-h" data-words>Somos a <em>Vyral Media</em>.</h2>
-      <p class="lead" data-r>Uma agência de marketing estratégico e criativo. Do digital ao offline, unimos estratégia, criação e performance para transformar atenção em venda.</p>
-      <p class="muted" data-r style="max-width: 54ch">Marca, mídia e influência costumam ficar com fornecedores diferentes, e o cliente decide a compra justamente no meio dos três. Por isso a Vyral trabalha como um só time, com um só plano e um só painel.</p>
-      <div class="who__nums" data-r>
-        <div><b>+40</b><span>serviços, online e offline</span></div>
-        <div><b>1</b><span>squad dedicado por cliente</span></div>
-        <div><b>6</b><span>áreas no mesmo plano</span></div>
-      </div>
-      <p class="sign" data-r>Criatividade que viraliza resultados.</p>
-    </div>
-    <figure class="who__media" data-r><img src="/assets/img/reuniao-letreiro-1600.jpg" srcset="/assets/img/reuniao-letreiro-800.jpg 800w, /assets/img/reuniao-letreiro-1600.jpg 1194w" sizes="(min-width: 1024px) 40vw, 90vw" alt="Na sala de reunião da Vyral, uma pessoa apresenta ao time diante do letreiro aceso da marca" loading="lazy"></figure>
-  </div>
-</section>
-
-<section class="s s--light" id="diferencial" aria-labelledby="dif-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt="" style="filter: invert(1) hue-rotate(180deg)"><span>06 · NOSSO DIFERENCIAL</span></div>
-  <div class="s__in">
-    <p class="lbl" data-r>Nosso diferencial</p>
-    <h2 class="h2" id="dif-h" data-words style="margin-top: 18px">Do conteúdo ao <em>checkout</em>.</h2>
-    <p class="lead" data-r style="margin-top: 16px; max-width: 60ch">Um squad dedicado que cria, distribui e vende. O mesmo time que pensa a campanha acompanha a venda e traz o cliente de volta.</p>
-    <ol class="flow">
-      <li data-r data-n="01"><h3>Conteúdo</h3><p>Vídeo, creators e campanha pensados para vender.</p></li>
-      <li data-r data-n="02"><h3>Distribuição</h3><p>Mídia paga e mídia influenciada levam o conteúdo a quem compra.</p></li>
-      <li data-r data-n="03"><h3>Checkout</h3><p>TikTok Shop, lives, afiliados, site e vendedores.</p></li>
-      <li data-r data-n="04"><h3>Recompra</h3><p>CRM e comunidade trazem o cliente de volta. <span class="flow__loop">E o dado da venda vira o próximo conteúdo.</span></p></li>
-      <span class="flow__pulse" aria-hidden="true"></span>
-    </ol>
-    <div class="pillars">
-      <div data-r><b>Social commerce</b><span>Creators, lives e TikTok Shop conectados à mídia: do vídeo à venda.</span></div>
-      <div data-r><b>Planejamento estratégico</b><span>Pesquisa e plano feitos a partir do que a marca precisa, sem pacote pronto.</span></div>
-      <div data-r><b>Decisão por dados</b><span>Painel semanal e metas claras para escalar só o que dá resultado.</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="o-que-fazemos" aria-labelledby="fazemos-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>07 · O QUE FAZEMOS</span></div>
-  <div class="s__in">
-    <div class="mkt__head">
+    <div class="head2">
       <div class="stack">
         <p class="lbl" data-r>O que fazemos</p>
-        <h2 class="h2" id="fazemos-h" data-words>Seis áreas. <em>Um só sistema.</em></h2>
+        <h2 class="h2" id="fazemos-h" data-words>Do conteúdo ao <em>checkout</em>.</h2>
       </div>
-      <p class="lead muted" data-r>Mais de 40 serviços, online e offline, em seis áreas que trabalham juntas, no mesmo plano e com o mesmo time.</p>
+      <p class="lead muted" data-r>A Vyral Media é uma agência de marketing estratégico e criativo. Um squad dedicado cria, distribui e vende pela sua marca, do digital ao offline.</p>
     </div>
     <ol class="areas">
-      <li data-r><span class="n">01</span><b>Estratégia e inteligência</b><span>Diagnóstico, planejamento, pesquisa de público, posicionamento e tom de voz.</span></li>
-      <li data-r><span class="n">02</span><b>Conteúdo e creators</b><span>Redes sociais, vídeo vertical, UGC, influenciadores, embaixadores e mídia influenciada.</span></li>
-      <li data-r><span class="n">03</span><b>Mídia, dados e conversão</b><span>Mídia paga, mensuração, painéis, CRM, otimização de conversão, SEO e busca por IA.</span></li>
-      <li data-r><span class="n">04</span><b>Social commerce</b><span>TikTok Shop, live commerce, programa de afiliados e marketplaces.</span></li>
+      <li data-r><span class="n">01</span><b>Estratégia e inteligência</b><span>Diagnóstico, pesquisa de público, posicionamento e plano.</span></li>
+      <li data-r><span class="n">02</span><b>Conteúdo e creators</b><span>Redes, vídeo vertical, UGC, influência e mídia influenciada.</span></li>
+      <li data-r><span class="n">03</span><b>Mídia, dados e conversão</b><span>Mídia paga, mensuração, CRM, otimização, SEO e busca por IA.</span></li>
+      <li data-r><span class="n">04</span><b>Social commerce</b><span>TikTok Shop, lives, afiliados e marketplaces.</span></li>
       <li data-r><span class="n">05</span><b>Vendas e relacionamento</b><span>Programa de vendedores, clubes, assinatura e comunidade.</span></li>
       <li data-r><span class="n">06</span><b>Marca e experiência</b><span>Campanhas, eventos e collabs.</span></li>
     </ol>
+    <div class="nums" data-r>
+      <div><b>+40</b><span>serviços, online e offline</span></div>
+      <div><b>1</b><span>squad dedicado por cliente</span></div>
+      <div><b>6</b><span>áreas no mesmo plano</span></div>
+    </div>
   </div>
 </section>
 
-<section class="s s--light area" id="estrategia" aria-labelledby="estrategia-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt="" style="filter: invert(1) hue-rotate(180deg)"><span>08 · ESTRATÉGIA E INTELIGÊNCIA</span></div>
-  <div class="s__in area__grid">
+<section class="s area" id="estrategia" aria-labelledby="estrategia-h">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>03 · ESTRATÉGIA E SQUAD</span></div>
+  <div class="s__in split">
     <div>
       <div class="area__head"><span class="num-o" data-r>01</span><p class="lbl" data-r>Estratégia e inteligência</p></div>
       <h2 class="h2" id="estrategia-h" data-words>Antes da ideia, <em>a decisão</em>.</h2>
       <p class="lead" data-r>É o trabalho que vem antes de qualquer peça: entender o negócio, o público e onde está o teto do crescimento. É ele que diz onde investir, o que testar primeiro e o que deixar de fazer.</p>
       <p class="mini" data-r>Como fazemos</p>
       <ul class="how">
-        <li data-r><b>Diagnóstico</b><span>A linha de base de cada canal, do funil à concorrência, antes de mexer na verba.</span></li>
+        <li data-r><b>Diagnóstico</b><span>A linha de base de cada canal, antes de mexer na verba.</span></li>
         <li data-r><b>Pesquisa de público</b><span>Quem compra, por que compra e onde decide.</span></li>
-        <li data-r><b>Posicionamento e tom de voz</b><span>O que a marca defende e como ela fala em cada canal.</span></li>
-        <li data-r><b>Plano com dono</b><span>Frentes, metas, prazos e um responsável para cada uma.</span></li>
+        <li data-r><b>Posicionamento e tom de voz</b><span>O que a marca defende e como fala em cada canal.</span></li>
+        <li data-r><b>Plano com dono</b><span>Metas, prazos e um responsável por frente.</span></li>
       </ul>
-      <p class="quote" data-r style="margin-top: 20px">Verba sem diagnóstico é achismo.</p>
-    </div>
-    <figure class="area__media" data-r><img src="/assets/img/mural-ideias-1600.jpg" srcset="/assets/img/mural-ideias-800.jpg 644w, /assets/img/mural-ideias-1600.jpg 1288w" sizes="(min-width: 1024px) 40vw, 90vw" alt="Numa sala clara, duas pessoas organizam post-its e fotos de referência na parede branca" loading="lazy"></figure>
-  </div>
-</section>
-
-<section class="s" id="squad" aria-labelledby="squad-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>09 · SQUAD DEDICADO</span></div>
-  <div class="s__in squad">
-    <div class="stack" style="--sp: 20px">
-      <p class="lbl" data-r>Squad dedicado</p>
-      <h2 class="h2" id="squad-h" data-words>Um time inteiro <em>olhando para a sua marca</em>.</h2>
-      <p class="lead" data-r>Cada cliente tem um squad próprio. Cada frente tem um dono, e você sabe exatamente com quem falar.</p>
-      <p class="muted" data-r style="max-width: 46ch">O squad pensa, cria, distribui e mede junto. Sem repasse entre fornecedores e sem briefing perdido no caminho.</p>
     </div>
     <div class="hub" data-r>
+      <p class="mini hub__title">Seu squad dedicado</p>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <line x1="50" y1="50" x2="50" y2="9"/><line x1="50" y1="50" x2="88" y2="36"/><line x1="50" y1="50" x2="76" y2="88"/><line x1="50" y1="50" x2="24" y2="88"/><line x1="50" y1="50" x2="12" y2="36"/>
-        <line class="p" style="--k: 0" pathLength="100" x1="50" y1="50" x2="50" y2="9"/><line class="p" style="--k: 1" pathLength="100" x1="50" y1="50" x2="88" y2="36"/>
-        <line class="p" style="--k: 2" pathLength="100" x1="50" y1="50" x2="76" y2="88"/><line class="p" style="--k: 3" pathLength="100" x1="50" y1="50" x2="24" y2="88"/>
-        <line class="p" style="--k: 4" pathLength="100" x1="50" y1="50" x2="12" y2="36"/>
+        <line x1="50" y1="50" x2="50" y2="17"/><line x1="50" y1="50" x2="86" y2="38"/><line x1="50" y1="50" x2="74" y2="88"/><line x1="50" y1="50" x2="26" y2="88"/><line x1="50" y1="50" x2="14" y2="38"/>
+        <line class="p" style="--k: 0" pathLength="100" x1="50" y1="50" x2="50" y2="17"/><line class="p" style="--k: 1" pathLength="100" x1="50" y1="50" x2="86" y2="38"/>
+        <line class="p" style="--k: 2" pathLength="100" x1="50" y1="50" x2="74" y2="88"/><line class="p" style="--k: 3" pathLength="100" x1="50" y1="50" x2="26" y2="88"/>
+        <line class="p" style="--k: 4" pathLength="100" x1="50" y1="50" x2="14" y2="38"/>
       </svg>
-      <p class="hub__core"><img src="/brand/simbolo_Y_colorido.png" alt="" width="22" height="22" style="filter: brightness(0)">Sua marca</p>
+      <p class="hub__core"><img src="/brand/simbolo_Y_colorido.png" alt="" width="22" height="22">Sua marca</p>
       <ul class="hub__nodes">
-        <li style="--x: 50%; --y: 9%"><b>Liderança de marketing</b><span>Plano, verba e relação com a diretoria.</span></li>
-        <li style="--x: 85%; --y: 36%"><b>Estratégia e CRM</b><span>Posicionamento, briefings, calendário e leitura dos resultados.</span></li>
-        <li style="--x: 76%; --y: 88%"><b>Mídia e performance</b><span>Mídia paga, testes e operação do TikTok Shop.</span></li>
-        <li style="--x: 24%; --y: 88%"><b>Creators e UGC</b><span>Curadoria, contratação e acompanhamento de creators e afiliados.</span></li>
-        <li style="--x: 15%; --y: 36%"><b>Criação e design</b><span>Peças, conteúdos e campanhas.</span></li>
+        <li style="--x: 50%; --y: 17%"><b>Liderança de marketing</b><span>Plano, verba e relação com a diretoria.</span></li>
+        <li style="--x: 82%; --y: 38%"><b>Estratégia e CRM</b><span>Posicionamento, briefings e leitura dos resultados.</span></li>
+        <li style="--x: 74%; --y: 88%"><b>Mídia e performance</b><span>Mídia paga, testes e TikTok Shop.</span></li>
+        <li style="--x: 26%; --y: 88%"><b>Creators e UGC</b><span>Curadoria e acompanhamento de creators.</span></li>
+        <li style="--x: 18%; --y: 38%"><b>Criação e design</b><span>Peças, conteúdos e campanhas.</span></li>
       </ul>
+      <p class="hub__note">Cada frente tem um dono, e você sabe com quem falar.</p>
     </div>
   </div>
 </section>
 
-<section class="s s--pink area area--flip" id="conteudo" aria-labelledby="conteudo-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt="" style="filter: brightness(0)"><span>10 · CONTEÚDO E CREATORS</span></div>
-  <div class="s__in area__grid">
+<section class="s s--pink area" id="conteudo" aria-labelledby="conteudo-h">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>04 · CONTEÚDO E CREATORS</span></div>
+  <div class="s__in split split--flip">
     <div>
       <div class="area__head"><span class="num-o" data-r>02</span><p class="lbl" data-r>Conteúdo e creators</p></div>
       <h2 class="h2" id="conteudo-h" data-words>Conteúdo que as pessoas assistem. <em>E compram.</em></h2>
       <p class="lead" data-r>Criamos estratégias de conteúdo e de audiência: redes sociais, vídeo vertical, UGC, influenciadores e embaixadores. E compramos mídia influenciada: o vídeo do creator vira anúncio e chega a quem ainda não conhece a marca.</p>
       <p class="mini" data-r>Como fazemos</p>
       <ul class="how">
-        <li data-r><b>Curadoria de creators</b><span>Escolhidos pelo perfil, pelo público e pelo histórico de venda, e não só pelo tamanho.</span></li>
-        <li data-r><b>Briefing que vende</b><span>Vertical, de 15 a 30 segundos, o problema nos 3 primeiros e uma promessa por vídeo.</span></li>
-        <li data-r><b>O que vende vira anúncio</b><span>Os vídeos que mais vendem ganham verba, com direito de uso previsto em contrato.</span></li>
+        <li data-r><b>Curadoria de creators</b><span>Pelo perfil, pelo público e pelo histórico de venda, e não só pelo tamanho.</span></li>
+        <li data-r><b>Briefing que vende</b><span>Vertical, de 15 a 30 segundos, com o problema nos 3 primeiros.</span></li>
+        <li data-r><b>O que vende vira anúncio</b><span>Os vídeos que mais vendem ganham verba, com direito de uso em contrato.</span></li>
         <li data-r><b>Publicidade identificada</b><span>Sempre, seguindo o guia do CONAR.</span></li>
       </ul>
     </div>
@@ -624,106 +617,59 @@ html.pdf .pdfmark { display: flex; }
   </div>
 </section>
 
-<section class="s area" id="midia" aria-labelledby="midia-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>11 · MÍDIA, DADOS E CONVERSÃO</span></div>
-  <div class="s__in area__grid">
-    <div>
-      <div class="area__head"><span class="num-o" data-r>03</span><p class="lbl" data-r>Mídia, dados e conversão</p></div>
-      <h2 class="h2" id="midia-h" data-words>Cada real <em>com uma função</em>.</h2>
-      <p class="lead" data-r>Mídia paga em Meta, TikTok e Google, medida do clique à venda. Painéis, CRM, otimização de conversão, SEO e presença nas buscas feitas por inteligência artificial.</p>
-      <p class="mini" data-r>Como fazemos</p>
-      <ul class="how">
-        <li data-r><b>Medição antes da escala</b><span>Rastreamento e atribuição prontos antes de aumentar a verba.</span></li>
-        <li data-r><b>Criativo em teste contínuo</b><span>Novas versões toda semana. O que fica abaixo do corte sai do ar.</span></li>
-        <li data-r><b>Verba por etapas</b><span>O investimento sobe aos poucos, só onde o resultado se confirmou.</span></li>
-        <li data-r><b>Conversão</b><span>Página, checkout e atendimento ajustados para não perder quem já chegou.</span></li>
-      </ul>
-    </div>
-    <figure class="area__media" data-r><img src="/assets/img/numeros-janela-1600.jpg" srcset="/assets/img/numeros-janela-800.jpg 644w, /assets/img/numeros-janela-1600.jpg 1288w" sizes="(min-width: 1024px) 40vw, 90vw" alt="Uma pessoa acompanha gráficos no monitor ao lado da janela, com a caneca da marca na mesa" loading="lazy"></figure>
-  </div>
-</section>
-
-<section class="s s--light area area--flip" id="social-commerce" aria-labelledby="sc-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt="" style="filter: invert(1) hue-rotate(180deg)"><span>12 · SOCIAL COMMERCE</span></div>
-  <div class="s__in area__grid">
-    <div>
-      <div class="area__head"><span class="num-o" data-r>04</span><p class="lbl" data-r>Social commerce</p></div>
-      <h2 class="h2" id="sc-h" data-words>Do vídeo à venda, <em>sem sair do feed</em>.</h2>
-      <p class="lead" data-r>TikTok Shop, live commerce, programa de afiliados e marketplaces. O conteúdo deixa de apontar para a loja e passa a ser a própria loja.</p>
-      <p class="mini" data-r>Como fazemos</p>
-      <ul class="how">
-        <li data-r><b>Catálogo por margem</b><span>Entram no canal os produtos que vendem bem e deixam resultado.</span></li>
-        <li data-r><b>Lives com roteiro</b><span>Apresentador, oferta e ritmo pensados para converter.</span></li>
-        <li data-r><b>Afiliados por desempenho</b><span>Comissão que premia quem vende, com regra clara.</span></li>
-        <li data-r><b>Operação do canal</b><span>Cadastro, estoque, reposição e atendimento acompanhados de perto.</span></li>
-      </ul>
-    </div>
-    <figure class="area__media" data-r><img src="/assets/img/parede-conteudo-1600.jpg" srcset="/assets/img/parede-conteudo-800.jpg 644w, /assets/img/parede-conteudo-1600.jpg 1288w" sizes="(min-width: 1024px) 40vw, 90vw" alt="Diante da parede com o slogan da Vyral, duas pessoas riem de um vídeo vertical no celular" loading="lazy" style="object-position: 50% 28%"></figure>
-  </div>
-</section>
-
-<section class="s area" id="relacionamento" aria-labelledby="rel-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>13 · VENDAS E RELACIONAMENTO</span></div>
-  <div class="s__in area__grid">
-    <div>
-      <div class="area__head"><span class="num-o" data-r>05</span><p class="lbl" data-r>Vendas e relacionamento</p></div>
-      <h2 class="h2" id="rel-h" data-words>Alcance é audiência emprestada. <em>Relação é patrimônio.</em></h2>
-      <p class="lead" data-r>Programa de vendedores, clubes, assinatura e comunidade. Um CRM que transforma a primeira compra em recompra, e o cliente em quem indica a marca.</p>
-      <p class="mini" data-r>Como fazemos</p>
-      <ul class="how">
-        <li data-r><b>CRM e régua de relacionamento</b><span>E-mail e WhatsApp com consentimento, dentro da LGPD.</span></li>
-        <li data-r><b>Programa de vendedores</b><span>Quem já vende a marca ganha conteúdo, metas e ferramentas para vender no digital.</span></li>
-        <li data-r><b>Clubes e assinatura</b><span>Motivos de verdade para o cliente voltar.</span></li>
-        <li data-r><b>Comunidade e pós-venda</b><span>Atendimento que resolve e transforma cliente em indicação.</span></li>
-      </ul>
-    </div>
-    <figure class="area__media" data-r><img src="/assets/img/cafe-sofa-1600.jpg" srcset="/assets/img/cafe-sofa-800.jpg 800w, /assets/img/cafe-sofa-1600.jpg 1600w" sizes="(min-width: 1024px) 40vw, 90vw" alt="Duas pessoas conversam e riem no sofá do lounge da Vyral, sob o letreiro aceso da marca" loading="lazy"></figure>
-  </div>
-</section>
-
-<section class="s s--light area area--flip" id="marca" aria-labelledby="marca-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt="" style="filter: invert(1) hue-rotate(180deg)"><span>14 · MARCA E EXPERIÊNCIA</span></div>
-  <div class="s__in area__grid">
-    <div>
-      <div class="area__head"><span class="num-o" data-r>06</span><p class="lbl" data-r>Marca e experiência</p></div>
-      <h2 class="h2" id="marca-h" data-words>Patrocinar é aparecer. <em>Fazer sentido é posicionar.</em></h2>
-      <p class="lead" data-r>Campanhas, eventos e collabs que dão à marca um motivo para ser lembrada e escolhida, dentro e fora da tela.</p>
-      <p class="mini" data-r>Como fazemos</p>
-      <ul class="how">
-        <li data-r><b>Plataforma de marca</b><span>O que a marca defende, traduzido em campanha.</span></li>
-        <li data-r><b>Eventos e ativações</b><span>Experiências que viram conteúdo, e conteúdo que vira venda.</span></li>
-        <li data-r><b>Collabs</b><span>Parcerias com quem já fala com o seu público.</span></li>
-        <li data-r><b>Do online ao offline</b><span>A mesma história na loja, no evento e no feed.</span></li>
-      </ul>
-      <p class="quote" data-r style="margin-top: 20px">Atenção se compra. Preferência se constrói.</p>
-    </div>
-    <figure class="area__media" data-r><img src="/assets/img/lounge-cliente-1600.jpg" srcset="/assets/img/lounge-cliente-800.jpg 644w, /assets/img/lounge-cliente-1600.jpg 1288w" sizes="(min-width: 1024px) 40vw, 90vw" alt="No lounge da Vyral, um estrategista ouve uma cliente que explica com as mãos, sob o letreiro da marca" loading="lazy"></figure>
-  </div>
-</section>
-
-<section class="s" id="funil" aria-labelledby="funil-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>15 · O FUNIL INTEIRO</span></div>
+<section class="s s--light" id="frentes" aria-labelledby="frentes-h">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>05 · MAIS QUATRO FRENTES</span></div>
   <div class="s__in">
-    <p class="lbl" data-r>Do awareness à recompra</p>
-    <h2 class="h2" id="funil-h" data-words style="margin-top: 18px; max-width: 18ch">Atuamos no funil inteiro. <em>Você escolhe por onde começar.</em></h2>
-    <ol class="funnel">
-      <li data-r><div class="funnel__bar" style="--w: 100%">Awareness<small>Ser conhecido</small></div><p><b>Posicionamento e conhecimento de marca.</b> Plataforma de marca, campanhas, creators, influenciadores e mídia de alcance.</p></li>
-      <li data-r><div class="funnel__bar" style="--w: 84%">Consideração<small>Ser lembrado</small></div><p><b>Aproximação com o cliente.</b> Conteúdo e redes sociais, comunidade, CRM e experiências.</p></li>
-      <li data-r><div class="funnel__bar" style="--w: 68%">Conversão<small>Ser escolhido</small></div><p><b>Foco em resultado.</b> Mídia de performance, TikTok Shop e lives, afiliados, vendedores e otimização de conversão.</p></li>
-      <li data-r><div class="funnel__bar" style="--w: 52%">Recompra<small>Ser indicado</small></div><p><b>Cliente que volta.</b> CRM, clubes, assinatura e pós-venda.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="s s--light" id="dor-e-solucao" aria-labelledby="fix-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt="" style="filter: invert(1) hue-rotate(180deg)"><span>16 · DA DOR À SOLUÇÃO</span></div>
-  <div class="s__in">
-    <div class="mkt__head">
+    <div class="head2">
       <div class="stack">
-        <p class="lbl" data-r>Da dor à solução</p>
-        <h2 class="h2" id="fix-h" data-words>O que você sente. <em>O que a Vyral faz.</em></h2>
+        <p class="lbl" data-r>Mais quatro frentes</p>
+        <h2 class="h2" id="frentes-h" data-words>Da mídia à recompra, <em>no mesmo plano</em>.</h2>
       </div>
-      <p class="lead muted" data-r>Seis problemas que ouvimos de quase toda marca, e a resposta que o nosso squad leva para cada um.</p>
+      <p class="lead muted" data-r>O mesmo squad leva o conteúdo até a venda e traz o cliente de volta. Sem repasse entre fornecedores.</p>
+    </div>
+    <ul class="more">
+      <li data-r><figure><img src="/assets/img/numeros-janela-800.jpg" alt="" loading="lazy" style="object-position: 50% 40%"></figure><div class="more__b"><p class="more__n">03</p><h3>Mídia, dados e conversão</h3><p>Cada real com uma função: medição antes da escala e criativo em teste contínuo.</p><p class="tags"><span>Meta, TikTok e Google</span><span>CRO</span><span>Busca por IA</span></p></div></li>
+      <li data-r><figure><img src="/assets/img/parede-conteudo-800.jpg" alt="" loading="lazy" style="object-position: 50% 25%"></figure><div class="more__b"><p class="more__n">04</p><h3>Social commerce</h3><p>Do vídeo à venda, sem sair do feed.</p><p class="tags"><span>TikTok Shop</span><span>Lives</span><span>Afiliados</span></p></div></li>
+      <li data-r><figure><img src="/assets/img/cafe-sofa-800.jpg" alt="" loading="lazy"></figure><div class="more__b"><p class="more__n">05</p><h3>Vendas e relacionamento</h3><p>Alcance é audiência emprestada. Relação é patrimônio.</p><p class="tags"><span>CRM e WhatsApp</span><span>Vendedores</span><span>Clubes</span></p></div></li>
+      <li data-r><figure><img src="/assets/img/lounge-cliente-800.jpg" alt="" loading="lazy" style="object-position: 50% 35%"></figure><div class="more__b"><p class="more__n">06</p><h3>Marca e experiência</h3><p>Atenção se compra. Preferência se constrói.</p><p class="tags"><span>Campanhas</span><span>Eventos</span><span>Collabs</span></p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s" id="problema" aria-labelledby="problema-h">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>06 · O PROBLEMA</span></div>
+  <div class="s__in split">
+    <div class="stack" style="--sp: 18px">
+      <p class="lbl" data-r>O problema</p>
+      <h2 class="h2" id="problema-h" data-words>Sua marca aparece. Mas ela <em>vende</em>?</h2>
+      <p class="lead muted" data-r>O feed acelera, a mídia encarece e a atenção dura segundos. Quem mede marketing por volume de post paga cada vez mais caro por um resultado que não fica.</p>
+      <div class="stats2">
+        <div class="stat" data-r><p class="stat__n" data-count="14" data-pre="+" data-suf="%">+14%</p><p class="stat__t">no preço médio por anúncio na Meta, em um ano.</p><p class="src">Meta, resultados do 3º tri de 2026 (dado global)</p></div>
+        <div class="stat" data-r><p class="stat__n" data-count="12.15" data-dec="2" data-pre="+" data-suf="%">+12,15%</p><p class="stat__t">para anunciar na Meta no Brasil desde jan/2026, com PIS/COFINS e ISS.</p><p class="src">Canaltech, com nota da Meta (set/2025)</p></div>
+      </div>
+    </div>
+    <div class="stack" style="--sp: 18px">
+      <ul class="pain">
+        <li data-r>A mídia sobe de preço e o retorno não acompanha.</li>
+        <li data-r>O conteúdo engaja, mas não vira venda.</li>
+        <li data-r>O creator foi escolhido pelo alcance, e ninguém sabe quanto ele vendeu.</li>
+        <li data-r>Marca, mídia e influência ficam com fornecedores que não se falam.</li>
+        <li data-r>O crescimento depende do próximo desconto.</li>
+      </ul>
+      <p class="closing" data-r>Toda marca aparece. <span class="q">Poucas fazem falta.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="s s--light" id="solucao" aria-labelledby="solucao-h">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>07 · A SOLUÇÃO</span></div>
+  <div class="s__in">
+    <div class="head2">
+      <div class="stack">
+        <p class="lbl" data-r>A solução</p>
+        <h2 class="h2" id="solucao-h" data-words>O que você sente. <em>O que a Vyral faz.</em></h2>
+      </div>
+      <p class="lead muted" data-r>Cada dor tem uma frente responsável no squad, e todas respondem ao mesmo painel.</p>
     </div>
     <ul class="fix">
       <li data-r><p class="fix__p">Invisto cada vez mais em mídia e o retorno não acompanha.</p><p class="fix__s">Criativo em teste contínuo, mídia influenciada e verba que só cresce onde o resultado se confirmou.</p></li>
@@ -736,69 +682,64 @@ html.pdf .pdfmark { display: flex; }
   </div>
 </section>
 
-<section class="s" id="como-trabalhamos" aria-labelledby="metodo-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>17 · COMO TRABALHAMOS</span></div>
+<section class="s s--pink" id="prova" aria-labelledby="prova-h">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>08 · A PROVA</span></div>
   <div class="s__in">
-    <div class="mkt__head">
+    <div class="head2">
+      <div class="stack">
+        <p class="lbl" data-r>A prova</p>
+        <h2 class="h2" id="prova-h" data-words>O mercado já mostrou <em>onde a venda está</em>.</h2>
+      </div>
+      <p class="lead" data-r>Conteúdo, creators e social commerce já movem a decisão de compra no Brasil. É nesse caminho que o squad da Vyral trabalha.</p>
+    </div>
+    <div class="proof">
+      <div class="stat" data-r><p class="stat__n" data-count="81" data-suf="%">81%</p><p class="stat__t">dos brasileiros já compraram algo recomendado por um influenciador.</p><p class="src">YouPix e Nielsen, Consumo e Influência 2026, via Meio &amp; Mensagem (jul/2026)</p></div>
+      <div class="stat" data-r><p class="stat__n" data-count="55" data-suf="%">55%</p><p class="stat__t">dos consumidores brasileiros já usam as redes sociais para comprar.</p><p class="src">Adyen, Relatório do Varejo 2025, 2 mil entrevistados (jun/2025)</p></div>
+      <div class="stat" data-r><p class="stat__n" data-count="102" data-suf="x">102x</p><p class="stat__t">foi o crescimento do valor médio vendido por dia no TikTok Shop, em um ano.</p><p class="src">TikTok, dados da plataforma, mai/2025 a mai/2026</p></div>
+      <div class="stat" data-r><p class="stat__n" data-count="161" data-suf="x">161x</p><p class="stat__t">foi o crescimento do valor vendido em lives no TikTok Shop, em um ano.</p><p class="src">TikTok, dados da plataforma, mai/2025 a mai/2026</p></div>
+      <div class="stat" data-r><p class="stat__n" data-count="70" data-pre="+" data-suf="%">+70%</p><p class="stat__t">de taxa de clique em anúncios feitos com creators, pelo mesmo CPM.</p><p class="src">TikTok for Business, The Creator Advantage (nov/2025, dado global)</p></div>
+      <div class="stat" data-r><p class="stat__n" data-count="49" data-suf="%">49%</p><p class="stat__t">das vendas que a publicidade gera a mais vêm da qualidade do criativo.</p><p class="src">Circana e NCSolutions, cerca de 450 campanhas (ago/2023)</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="como-trabalhamos" aria-labelledby="metodo-h">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>09 · COMO TRABALHAMOS</span></div>
+  <div class="s__in">
+    <div class="head2">
       <div class="stack">
         <p class="lbl" data-r>Como trabalhamos</p>
         <h2 class="h2" id="metodo-h" data-words>Quatro etapas. <em>Nenhuma no escuro.</em></h2>
       </div>
-      <p class="lead muted" data-r>A gente planeja as estratégias, cria as peças e acompanha cada entrega até o resultado.</p>
+      <p class="lead muted" data-r>O que performa, escala. O que não performa, a gente corrige ou para.</p>
     </div>
     <ol class="steps">
-      <li data-r><span class="num-o">01</span><h3 class="h3">Escuta e diagnóstico</h3><p>Entendemos o negócio, o público e o ponto de partida. O plano nasce do que precisa acontecer, não de um pacote pronto.</p></li>
-      <li data-r><span class="num-o">02</span><h3 class="h3">Estratégia e criação</h3><p>Desenhamos as frentes, a oferta e as peças no mesmo squad.</p></li>
-      <li data-r><span class="num-o">03</span><h3 class="h3">Distribuição e venda</h3><p>Colocamos o trabalho para circular: conteúdo, creators, mídia, TikTok Shop e social selling.</p></li>
-      <li data-r><span class="num-o">04</span><h3 class="h3">Medição e ajuste</h3><p>O que performa, escala. O que não performa, a gente corrige ou para.</p></li>
+      <li data-r><span class="num-o">01</span><h3 class="h3">Escuta e diagnóstico</h3><p>O negócio, o público e o ponto de partida de cada canal.</p></li>
+      <li data-r><span class="num-o">02</span><h3 class="h3">Estratégia e criação</h3><p>As frentes, a oferta e as peças desenhadas no mesmo squad.</p></li>
+      <li data-r><span class="num-o">03</span><h3 class="h3">Distribuição e venda</h3><p>Conteúdo, creators, mídia, TikTok Shop e social selling.</p></li>
+      <li data-r><span class="num-o">04</span><h3 class="h3">Medição e ajuste</h3><p>Painel semanal com o que escala, o que corrige e o que para.</p></li>
     </ol>
-  </div>
-</section>
-
-<section class="s s--pink" id="como-medimos" aria-labelledby="medimos-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt="" style="filter: brightness(0)"><span>18 · COMO MEDIMOS</span></div>
-  <div class="s__in">
-    <div class="measure__head">
-      <div class="stack">
-        <p class="lbl" data-r>Como medimos</p>
-        <h2 class="h2" id="medimos-h" data-words>Viralizou. <em>E o que mudou no negócio?</em></h2>
-      </div>
-      <p class="lead" data-r>É a pergunta que guia o nosso painel. Performance, para a Vyral, é venda e margem que entraram por causa do trabalho.</p>
+    <div class="track" data-r>
+      <p class="track__t">Você acompanha tudo</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span><b>Dashboard</b> de vendas, mídia e creators</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg><span><b>Sistema próprio</b> de demandas</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Cronograma</b> aprovado com antecedência</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg><span><b>Report</b> semanal e mensal</span></li>
+      </ul>
     </div>
-    <ol class="rules">
-      <li data-r class="big"><span class="n">1</span><b>Sem linha de base, não começa.</b><span>As primeiras semanas medem o ponto de partida de cada canal.</span></li>
-      <li data-r><span class="n">2</span><b>Meta para continuar, limite para parar.</b><span>Toda frente nasce com os dois definidos.</span></li>
-      <li data-r><span class="n">3</span><b>Venda e margem acima de views.</b><span>Views e seguidores servem para diagnóstico. A meta é o que entrou a mais.</span></li>
-      <li data-r><span class="n">4</span><b>Grupo de controle.</b><span>Para separar o efeito do trabalho do que já ia acontecer.</span></li>
-      <li data-r><span class="n">5</span><b>Escala por etapas.</b><span>A verba cresce aos poucos, só no que provou resultado.</span></li>
-      <li data-r class="big"><span class="n">6</span><b>Decisão toda semana.</b><span>Painel semanal: o que escala, o que corrige e o que para.</span></li>
-    </ol>
-  </div>
-</section>
-
-<section class="s s--light" id="acompanhamento" aria-labelledby="acomp-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt="" style="filter: invert(1) hue-rotate(180deg)"><span>19 · COMO ACOMPANHAMOS</span></div>
-  <div class="s__in">
-    <p class="lbl" data-r>Como acompanhamos</p>
-    <h2 class="h2" id="acomp-h" data-words style="margin-top: 18px; max-width: 20ch">Você vê o trabalho e o resultado <em>a qualquer momento</em>.</h2>
-    <ul class="track">
-      <li data-r><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Dashboard de resultados</b><span>Vendas, mídia, creators e social commerce em um só painel.</span></li>
-      <li data-r><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg><b>Sistema próprio de demandas</b><span>Pedidos e entregas em um só lugar, com prazo e status.</span></li>
-      <li data-r><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Cronograma</b><span>Campanhas, conteúdos e lives planejados e aprovados com antecedência.</span></li>
-      <li data-r><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg><b>Reports</b><span>Semanal com o time e mensal com a diretoria.</span></li>
-    </ul>
   </div>
 </section>
 
 <section class="s end" id="proximos-passos" aria-labelledby="fim-h">
-  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>20 · PRÓXIMOS PASSOS</span></div>
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>10 · PRÓXIMOS PASSOS</span></div>
   <div class="s__in end__grid">
-    <div class="stack" style="--sp: 20px">
+    <div class="stack" style="--sp: 18px">
       <p class="lbl" data-r>Próximos passos</p>
       <h2 class="h2" id="fim-h" data-words>O mercado não espera <em>o seu planejamento</em>.</h2>
       <p class="lead" data-r>Enquanto você define o próximo passo, alguém já está executando. Vamos começar pelo diagnóstico.</p>
       <div class="cta" data-r>
-        <a class="btn btn--pink" href="mailto:contato@vyralmedia.com.br?subject=Quero%20conversar%20com%20a%20Vyral">Vamos conversar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--pink" href="https://vyralmedia.com.br/#conversa" data-sheet>Falar conosco <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn--line" href="vyral-media-apresentacao.pdf" download>Baixar em PDF</a>
       </div>
       <div class="contacts" data-r>
@@ -821,6 +762,32 @@ html.pdf .pdfmark { display: flex; }
 </section>
 
 </main>
+
+<div class="sheet" id="falar" role="dialog" aria-modal="true" aria-labelledby="sheet-h" hidden>
+  <div class="sheet__back" data-close></div>
+  <div class="sheet__panel" tabindex="-1">
+    <div class="sheet__grip" aria-hidden="true"></div>
+    <button class="sheet__x" type="button" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <p class="lbl">Falar conosco</p>
+    <h2 id="sheet-h">Vamos falar sobre a sua marca.</h2>
+    <p class="sheet__lead">Conte o que a sua marca precisa resolver. A gente retorna com atenção e com um próximo passo claro.</p>
+    <div class="sheet__acts">
+      <a class="btn btn--pink" href="https://vyralmedia.com.br/#conversa">Preencher o formulário <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--line" href="mailto:contato@vyralmedia.com.br?subject=Quero%20conversar%20com%20a%20Vyral">Mandar e-mail</a>
+      <a class="btn btn--line" href="https://www.instagram.com/vyralmedia.ag/">@vyralmedia.ag</a>
+    </div>
+    <div class="faq">
+      <h3>Perguntas frequentes</h3>
+      <details><summary>Preciso contratar todas as frentes?</summary><p>Não. A marca escolhe por onde começar. O diagnóstico mostra onde está o maior ganho, e o squad começa por ali.</p></details>
+      <details><summary>Como funciona o squad dedicado?</summary><p>Cada cliente tem um time próprio: liderança de marketing, estratégia e CRM, mídia e performance, creators e UGC, criação e design. Cada frente tem um dono, e você sabe com quem falar.</p></details>
+      <details><summary>Como vocês escolhem os creators?</summary><p>Por curadoria: perfil, público e histórico de venda, e não só pelo tamanho. A publicidade é sempre identificada e o direito de uso do vídeo fica previsto em contrato.</p></details>
+      <details><summary>Como eu acompanho o trabalho?</summary><p>Por um painel com vendas, mídia, creators e social commerce, pelo nosso sistema de demandas e pelo cronograma aprovado com antecedência. O report é semanal com o time e mensal com a diretoria.</p></details>
+      <details><summary>Vocês atuam só no digital?</summary><p>Não. Do digital ao offline: campanhas, eventos, ativações e collabs entram no mesmo plano que a mídia e o social commerce.</p></details>
+      <details><summary>Quanto custa?</summary><p>Depende das frentes e do tamanho da operação. Depois da conversa e do diagnóstico, a proposta chega com escopo, metas e investimento.</p></details>
+      <details><summary>Como começamos?</summary><p>Com uma conversa para entender o momento da marca. Depois vêm o diagnóstico do ponto de partida e um plano com metas e squad definidos.</p></details>
+    </div>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -856,11 +823,10 @@ html.pdf .pdfmark { display: flex; }
     walk(el);
   });
 
-  // os números de mercado contam até o valor quando a tela chega
+  // os números contam até o valor quando a tela chega
   const fmt = (v, dec) => v.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
-  const counters = [...document.querySelectorAll('[data-count]')];
   const final = (el) => (el.dataset.pre || '') + fmt(parseFloat(el.dataset.count), +(el.dataset.dec || 0)) + (el.dataset.suf || '');
-  counters.forEach((el) => { el.textContent = final(el); });
+  document.querySelectorAll('[data-count]').forEach((el) => { el.textContent = final(el); });
   const count = (el) => {
     const to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = 1500;
     const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
@@ -868,8 +834,18 @@ html.pdf .pdfmark { display: flex; }
     requestAnimationFrame(step);
   };
 
+  // as curtidas do post não param de subir enquanto a capa está na tela
+  const likes = document.querySelector('[data-likes]');
+  let likeTimer = null, likeN = 48213;
+  const likesOn = (on) => {
+    if (!anim || !likes) return;
+    clearInterval(likeTimer);
+    if (on) likeTimer = setInterval(() => { likeN += 7 + Math.floor(Math.random() * 34); likes.textContent = likeN.toLocaleString('pt-BR'); }, 380);
+  };
+
   if (anim) {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.target.id === 'capa') likesOn(e.isIntersecting);
       if (!e.isIntersecting || e.target.classList.contains('in')) return;
       e.target.classList.add('in');
       e.target.querySelectorAll('[data-count]').forEach(count);
@@ -877,30 +853,53 @@ html.pdf .pdfmark { display: flex; }
     slides.forEach((s) => io.observe(s));
   } else slides.forEach((s) => s.classList.add('in'));
 
-  // os vídeos carregam só quando a tela está perto (a capa logo de cara), e param fora da tela
-  const vids = [...document.querySelectorAll('video')];
-  if (!pdf) {
-    vids.forEach((v) => {
-      const src = v.dataset.src;
-      const vio = new IntersectionObserver((es) => es.forEach((e) => {
-        if (e.isIntersecting) { if (!v.src) { v.src = src; v.load(); } if (!reduce) v.play().catch(() => {}); }
-        else if (v.src) v.pause();
-      }), { rootMargin: '200px 0px' });
-      vio.observe(v);
-    });
-  }
+  // o vídeo carrega só quando a tela está perto, e para fora da tela
+  if (!pdf) document.querySelectorAll('video[data-src]').forEach((v) => {
+    new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { if (!v.src) { v.src = v.dataset.src; v.load(); } if (!reduce) v.play().catch(() => {}); }
+      else if (v.src) v.pause();
+    }), { rootMargin: '200px 0px' }).observe(v);
+  });
+
+  // o painel "Falar conosco": sobe de baixo; fecha no X, no fundo escuro e no Esc; o foco fica dentro dele enquanto está aberto
+  const sheet = document.getElementById('falar'), panel = sheet.querySelector('.sheet__panel');
+  let lastFocus = null;
+  const isOpen = () => !sheet.hidden;
+  const open = () => {
+    lastFocus = document.activeElement; sheet.hidden = false; html.classList.add('sheet-open');
+    requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('open')));
+    panel.scrollTop = 0; setTimeout(() => sheet.querySelector('.sheet__x').focus({ preventScroll: true }), 60);
+  };
+  const close = () => {
+    sheet.classList.remove('open'); html.classList.remove('sheet-open');
+    setTimeout(() => { sheet.hidden = true; }, anim ? 450 : 0);
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  };
+  document.querySelectorAll('[data-sheet]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open(); }));
+  sheet.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', close));
+  sheet.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    const f = [...panel.querySelectorAll('a[href], button, summary')].filter((x) => x.offsetParent !== null);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
 
   // o número da tela, a linha de progresso e as setas do teclado
-  const cur = document.querySelector('.bar__c'), bar = document.querySelector('.prog i');
+  const cur = document.querySelector('.bar__c'), bar = document.querySelector('.prog i'), mq = document.querySelector('.marquee');
   const here = () => { const y = scrollY + innerHeight * 0.5; const i = slides.findIndex((s) => s.offsetTop + s.offsetHeight > y); return i < 0 ? slides.length - 1 : i; };
   const sync = () => {
-    const i = here(); cur.textContent = String(i + 1).padStart(2, '0'); document.body.dataset.last = String(i === slides.length - 1); document.body.dataset.first = String(i === 0);
+    const i = here(); cur.textContent = String(i + 1).padStart(2, '0');
+    document.body.dataset.last = String(i === slides.length - 1); document.body.dataset.first = String(i === 0);
+    const mr = mq.getBoundingClientRect(); document.body.dataset.mq = String(mr.top < innerHeight && mr.bottom > 0); // os botões de baixo sobem só quando a faixa de serviços está na tela
+    document.body.dataset.tone = slides[i].classList.contains('s--pink') ? 'pink' : slides[i].classList.contains('s--light') ? 'light' : 'dark';
     const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
   };
   addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
   const go = (d) => { const i = Math.max(0, Math.min(slides.length - 1, here() + d)); slides[i].scrollIntoView({ behavior: anim ? 'smooth' : 'auto' }); };
   addEventListener('keydown', (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
+    if (isOpen() || e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
     if (['ArrowDown', 'PageDown', 'ArrowRight'].includes(e.key) || (e.key === ' ' && !e.shiftKey)) { e.preventDefault(); go(1); }
     else if (['ArrowUp', 'PageUp', 'ArrowLeft'].includes(e.key) || (e.key === ' ' && e.shiftKey)) { e.preventDefault(); go(-1); }
   });
