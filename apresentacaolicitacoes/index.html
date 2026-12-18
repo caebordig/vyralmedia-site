@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vyral Media · Setor público: prefeituras e governos estaduais</title>
+<meta name="description" content="Comunicação de utilidade pública, portais e serviços digitais, audiovisual, pesquisa e capacitação para prefeituras e governos estaduais.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="canonical" href="https://vyralmedia.com.br/apresentacaolicitacoes/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Vyral Media">
+<meta property="og:title" content="Vyral Media · Apresentação para prefeituras e estados">
+<meta property="og:description" content="Comunicação pública que chega ao cidadão: utilidade pública, portais e sistemas, audiovisual, pesquisa e capacitação.">
+<meta property="og:url" content="https://vyralmedia.com.br/apresentacaolicitacoes/">
+<meta property="og:image" content="https://vyralmedia.com.br/apresentacaolicitacoes/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/simbolo_Y_colorido.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0b0b; --bg2: #151515; --ink: #f5f5f5; --muted: #a6a6a6; --line: rgba(245, 245, 245, .16);
+  --pink: #ff007a; --orange: #ff8a1f; --paper: #f3f2ef;
+  --pad: clamp(20px, 5vw, 72px); --gap: clamp(20px, 3vw, 48px);
+  --f-text: "Inter", system-ui, -apple-system, sans-serif; --f-num: "Big Shoulders Display", "Inter", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; --f-serif: "Playfair Display", Georgia, serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); color: var(--ink); font-family: var(--f-text); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  scroll-snap-type: y proximity; -webkit-text-size-adjust: 100%; }
+html.sheet-open { overflow: hidden; }
+body { overflow-x: hidden; font-size: 16px; line-height: 1.5; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+em { font-style: normal; color: var(--pink); }
+::selection { background: var(--pink); color: #0b0b0b; }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+
+/* ---------- barra de cima, progresso, botão de avançar e o "Falar conosco" ---------- */
+.prog { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none; }
+.prog i { display: block; height: 100%; background: var(--pink); box-shadow: 0 0 12px var(--pink); transform: scaleX(0); transform-origin: 0 50%; }
+.bar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: max(12px, env(safe-area-inset-top)) var(--pad) 0; pointer-events: none; }
+.bar > * { pointer-events: auto; }
+.pill { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px; border-radius: 999px; background: rgba(11, 11, 11, .78);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--ink); text-decoration: none; border: 1px solid rgba(255, 255, 255, .08); }
+.pill img { height: 17px; width: auto; }
+.bar__r { display: flex; gap: 8px; }
+.bar__n { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; }
+.bar__n b { color: var(--pink); font-weight: 500; }
+.bar__pdf { font-size: 13px; font-weight: 600; transition: background .2s, color .2s; }
+.bar__pdf:hover { background: var(--ink); color: #0b0b0b; }
+.bar__pdf svg { width: 16px; height: 16px; }
+.bar__cta { display: none; background: var(--pink); color: #0b0b0b; border-color: transparent; font-size: 14px; font-weight: 800; cursor: pointer; transition: transform .2s var(--ease), background .2s; }
+.bar__cta:hover { transform: translateY(1px); background: #ff2b90; }
+.bar__cta svg, .cta-fixed svg { width: 16px; height: 16px; }
+@media (min-width: 1024px) { .bar__cta { display: inline-flex; } }
+@media (max-width: 520px) { .bar__pdf span { display: none; } .bar__pdf { padding: 0 12px; } }
+.next { position: fixed; right: var(--pad); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 50; width: 52px; height: 52px; border-radius: 50%; border: 0;
+  background: #0b0b0b; color: var(--pink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 28px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(255, 255, 255, .16);
+  transition: transform .25s var(--ease), opacity .3s; }
+.next:hover { transform: translateY(2px); }
+.next:active { transform: scale(.94); }
+.next svg { width: 22px; height: 22px; }
+body[data-last="true"] .next { opacity: 0; pointer-events: none; }
+body[data-mq="true"] .next { bottom: calc(max(20px, env(safe-area-inset-bottom)) + 56px); }
+@media (max-width: 1023px) { .next { display: none; } }
+/* no celular, o "Falar conosco" fica embaixo, no alcance do polegar */
+.cta-fixed { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 55; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px;
+  height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--pink); color: #0b0b0b; font-weight: 800; font-size: 16px; text-decoration: none; white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .4); cursor: pointer; transition: bottom .35s var(--ease); }
+.cta-fixed:active { transform: translateX(-50%) scale(.97); }
+body[data-mq="true"] .cta-fixed { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 54px); }
+@media (min-width: 1024px) { .cta-fixed { display: none; } }
+/* nas telas rosa, o botão rosa vira preto para não sumir no fundo */
+body[data-tone="pink"] .bar__cta, body[data-tone="pink"] .cta-fixed { background: #0b0b0b; color: var(--pink); }
+
+/* ---------- a tela ---------- */
+.s { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+  padding: calc(64px + max(12px, env(safe-area-inset-top))) var(--pad) clamp(40px, 6vh, 64px); scroll-snap-align: start; overflow: hidden; }
+.s__in { position: relative; width: 100%; max-width: 1296px; margin: 0 auto; }
+.s--light { background: var(--paper); color: #0b0b0b; --line: rgba(11, 11, 11, .12); --muted: #5e5e5e; --bg2: #fff; }
+.s--pink { background: var(--pink); color: #0b0b0b; --line: rgba(11, 11, 11, .2); --muted: rgba(11, 11, 11, .74); }
+.s--pink em { color: #fff; }
+@media (max-width: 1023px) { .s { justify-content: flex-start; padding-bottom: calc(clamp(40px, 6vh, 64px) + 66px); } }
+
+.lbl { display: flex; align-items: center; gap: 12px; font-family: var(--f-mono); font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+.lbl::before { content: ""; width: 28px; height: 3px; border-radius: 2px; background: var(--pink); flex: none; }
+.s--pink .lbl::before { background: #0b0b0b; }
+.h1 { font-size: clamp(46px, 10.4vw, 118px); font-weight: 900; line-height: .95; letter-spacing: -.045em; }
+.h2 { font-size: clamp(34px, 6.2vw, 68px); font-weight: 800; line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+.h3 { font-size: clamp(19px, 1.8vw, 23px); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+.lead { font-size: clamp(17px, 1vw + 12px, 21px); line-height: 1.45; max-width: 48ch; }
+.muted { color: var(--muted); }
+.src { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .02em; line-height: 1.5; color: var(--muted); }
+.num-o { font-family: var(--f-num); font-weight: 800; line-height: .8; color: transparent; -webkit-text-stroke: 2px var(--pink); letter-spacing: -.01em; }
+.s--pink .num-o { -webkit-text-stroke-color: #0b0b0b; }
+.stack > * + * { margin-top: var(--sp, 20px); }
+.head2 { display: grid; gap: 16px; }
+@media (min-width: 1024px) { .head2 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); align-items: end; } }
+.mini { margin-top: 22px; font-family: var(--f-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--pink); }
+.s--pink .mini { color: #0b0b0b; }
+
+/* ---------- entrada: cada tela entra uma vez (o título palavra a palavra, o resto subindo em fila) ---------- */
+html.anim [data-r] { opacity: 0; transform: translateY(26px); filter: blur(6px);
+  transition: opacity .8s var(--ease), transform 1s var(--ease), filter .8s ease; transition-delay: calc(var(--d, 0) * 70ms + 120ms); }
+html.anim .s.in [data-r] { opacity: 1; transform: none; filter: none; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.w > span { display: inline-block; }
+html.anim .w > span { transform: translateY(105%); transition: transform .9s var(--ease); transition-delay: calc(var(--wd, 0) * 55ms); }
+html.anim .s.in .w > span { transform: none; }
+
+/* ---------- 01 · capa: o texto e a colagem (post, live, curtidas, comentários e pedidos subindo) ---------- */
+.cover { background: radial-gradient(70% 60% at 78% 40%, rgba(255, 0, 122, .2), transparent 70%), var(--bg); padding-bottom: calc(clamp(40px, 6vh, 64px) + 52px); }
+.cover__grid { display: grid; gap: 22px; align-items: center; }
+.cover .h1 { margin-top: 16px; font-size: clamp(44px, 11vw, 96px); }
+.cover .lead { margin-top: 18px; }
+.collage { position: relative; width: min(86%, 420px); margin: 0 auto; aspect-ratio: 1 / 1.04; container-type: inline-size; }
+@media (max-width: 1023px) { .cover { padding-bottom: calc(clamp(40px, 6vh, 64px) + 52px + 66px); } .cover__text { order: 2; } }
+@media (min-width: 1024px) {
+  .cover__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap); }
+  .cover .h1 { font-size: clamp(56px, 6vw, 96px); }
+  .collage { width: min(100%, calc((100vh - 200px) / 1.04)); }
+}
+.marquee { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; overflow: hidden; border-top: 1px solid var(--line); background: rgba(11, 11, 11, .6); }
+.marquee > div { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee span { padding: 15px 0; font-weight: 800; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; }
+.marquee span::after { content: "✦"; color: var(--pink); margin: 0 22px; font-size: 12px; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* as peças da colagem medem em cqw (por cento da largura da colagem), para a composição inteira crescer e encolher junto */
+.cl { position: absolute; }
+.cl-post { left: 0; top: 7%; width: 46%; z-index: 2; transform: rotate(-6deg); background: #fff; color: #0b0b0b; border-radius: 2.4cqw; padding: 1.8cqw 1.8cqw 2.2cqw;
+  font-size: 2.2cqw; line-height: 1.35; box-shadow: 0 3cqw 7cqw rgba(0, 0, 0, .5); }
+.cl-post::before { content: ""; position: absolute; top: -1.8cqw; left: 50%; width: 15cqw; height: 4cqw; margin-left: -7.5cqw; background: rgba(255, 0, 122, .8); transform: rotate(4deg); }
+.cl-post__head { display: flex; align-items: center; gap: 1.4cqw; margin-bottom: 1.4cqw; }
+.cl-av { flex: none; width: 5.2cqw; height: 5.2cqw; border-radius: 50%; padding: .45cqw; background: linear-gradient(45deg, var(--orange), var(--pink)); }
+.cl-av i { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #0b0b0b; }
+.cl-av img { width: 60%; }
+.cl-post__head b { display: block; font-size: 2.3cqw; }
+.cl-post__head span { display: block; font-size: 1.8cqw; color: #6b6b6b; }
+.cl-post__head .dots { margin-left: auto; font-size: 2.6cqw; letter-spacing: .1em; color: #0b0b0b; }
+.cl-post__img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 40% 50%; border-radius: 1cqw; filter: grayscale(1) contrast(1.05); }
+.cl-post__act { display: flex; gap: 2.4cqw; margin: 1.6cqw 0 1cqw; }
+.cl-post__act svg { width: 4.2cqw; height: 4.2cqw; }
+.cl-post__act svg:first-child { color: var(--pink); }
+.cl-post__act svg:last-child { margin-left: auto; }
+.cl-post__likes { font-weight: 800; font-size: 2.4cqw; }
+.cl-post__cap { margin-top: .5cqw; max-width: 31cqw; }
+.cl-phone { left: 35%; top: 1%; width: 37%; aspect-ratio: 9 / 19; z-index: 3; transform: rotate(3deg); background: #0b0b0b; border-radius: 6cqw; padding: 1.1cqw;
+  box-shadow: 0 4cqw 9cqw rgba(0, 0, 0, .6), inset 0 0 0 .3cqw #2a2a2a; }
+.cl-screen { position: relative; height: 100%; border-radius: 5cqw; overflow: hidden; background: #222; color: #fff; }
+.cl-screen > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: grayscale(1) contrast(1.05); }
+.cl-screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .45), transparent 22%, transparent 45%, rgba(0, 0, 0, .78)); }
+.cl-live { position: absolute; z-index: 1; top: 3.4cqw; left: 2cqw; right: 2cqw; display: flex; align-items: center; gap: 1cqw; font-size: 1.8cqw; font-weight: 700; }
+.cl-live .cl-av { width: 4.2cqw; height: 4.2cqw; padding: .35cqw; }
+.cl-badge { padding: .3cqw 1cqw; border-radius: .8cqw; background: var(--pink); color: #fff; font-size: 1.5cqw; font-weight: 800; letter-spacing: .06em; }
+.cl-eye { margin-left: auto; padding: .3cqw 1cqw; border-radius: .8cqw; background: rgba(0, 0, 0, .5); font-size: 1.6cqw; }
+.cl-comments { position: absolute; z-index: 1; left: 2cqw; right: 6cqw; bottom: 12.5cqw; height: 22cqw; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%); mask-image: linear-gradient(180deg, transparent, #000 40%); }
+.cl-comments ul { list-style: none; }
+.cl-comments li { display: flex; align-items: center; gap: 1cqw; height: 5.5cqw; font-size: 1.75cqw; line-height: 1.2; }
+.cl-comments li i { flex: none; display: grid; place-items: center; width: 3.2cqw; height: 3.2cqw; border-radius: 50%; background: rgba(255, 255, 255, .25); font-style: normal; font-size: 1.5cqw; font-weight: 800; }
+.cl-comments b { margin-right: .5cqw; }
+.cl-buy { position: absolute; z-index: 1; left: 2cqw; right: 2cqw; bottom: 2.6cqw; display: flex; align-items: center; gap: 1.2cqw; padding: 1.1cqw; border-radius: 2.2cqw;
+  background: rgba(255, 255, 255, .96); color: #0b0b0b; font-size: 1.65cqw; line-height: 1.25; }
+.cl-buy > i { flex: none; display: grid; place-items: center; width: 5.6cqw; height: 5.6cqw; border-radius: 1.4cqw; background: #0b0b0b; color: var(--pink); }
+.cl-buy > i svg { width: 3cqw; height: 3cqw; }
+.cl-buy b { display: block; font-size: 1.75cqw; }
+.cl-buy span { margin-left: auto; padding: .9cqw 1.4cqw; border-radius: 1.2cqw; background: var(--pink); color: #fff; font-weight: 800; }
+.cl-hearts { left: 63%; top: 8%; width: 17%; height: 66%; z-index: 4; pointer-events: none; }
+.cl-heart { position: absolute; bottom: 0; left: var(--x); width: var(--w, 4.6cqw); color: var(--c, var(--pink)); transform: translate(0, var(--sy)) scale(var(--s, 1)); opacity: var(--o, 1); }
+.cl-heart svg { width: 100%; height: auto; filter: drop-shadow(0 .4cqw .8cqw rgba(0, 0, 0, .35)); }
+.cl-cut { right: 0; bottom: 7%; width: 31%; z-index: 1; transform: rotate(6deg); background: var(--paper); padding: 1.2cqw 1.2cqw 4.4cqw;
+  clip-path: polygon(0 2%, 9% 0, 18% 2.5%, 30% .5%, 44% 2%, 58% 0, 71% 2.2%, 84% .4%, 100% 1.8%, 99% 30%, 100% 62%, 98.5% 100%, 84% 98%, 70% 100%, 55% 97.8%, 41% 99.6%, 27% 97.6%, 13% 99.8%, 0 98%, 1.2% 66%, 0 33%); }
+.cl-cut img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.1); }
+.cl-cut p { position: absolute; left: 1.2cqw; right: 1.2cqw; bottom: 1cqw; font-family: var(--f-mono); font-size: 1.6cqw; letter-spacing: .1em; color: #0b0b0b; text-transform: uppercase; }
+.cl-say { right: 18%; bottom: 33%; z-index: 4; transform: rotate(-8deg); padding: .6cqw 1.8cqw .9cqw; border-radius: 2cqw; background: var(--orange); color: #0b0b0b;
+  font-family: var(--f-serif); font-style: italic; font-weight: 600; font-size: 3.6cqw; line-height: 1.1; }
+.cl-notes { left: 0; bottom: 0; width: 46%; height: 35%; z-index: 5; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 26%, #000 82%, transparent); mask-image: linear-gradient(180deg, transparent, #000 26%, #000 82%, transparent); }
+.cl-notes ul { list-style: none; }
+.cl-notes li { display: flex; align-items: center; gap: 1.4cqw; height: 8.4cqw; margin-bottom: 1.3cqw; padding: 0 1.6cqw; border-radius: 2cqw; background: rgba(255, 255, 255, .97); color: #0b0b0b;
+  font-size: 1.85cqw; line-height: 1.25; box-shadow: 0 1.2cqw 3cqw rgba(0, 0, 0, .35); }
+.cl-notes li > i { flex: none; display: grid; place-items: center; width: 5cqw; height: 5cqw; border-radius: 1.4cqw; background: var(--pink); color: #0b0b0b; }
+.cl-notes li > i svg { width: 2.8cqw; height: 2.8cqw; }
+.cl-notes b { display: block; font-size: 2.1cqw; }
+.cl-notes small { margin-left: auto; align-self: flex-start; margin-top: 1.5cqw; font-size: 1.5cqw; color: #8a8a8a; }
+/* o movimento: curtidas sobem, comentários e pedidos rolam para cima, o post flutua */
+html.anim .cl-heart { animation: heart-rise var(--t, 3.6s) linear var(--dl, 0s) infinite; opacity: 0; }
+@keyframes heart-rise {
+  0% { transform: translate(0, 0) scale(.4); opacity: 0; }
+  12% { opacity: 1; }
+  50% { transform: translate(var(--dx, 2cqw), -24cqw) scale(var(--s, 1)); }
+  100% { transform: translate(calc(var(--dx, 2cqw) * -1), -52cqw) scale(calc(var(--s, 1) * 1.1)); opacity: 0; }
+}
+html.anim .cl-comments ul { animation: list-up 13s linear infinite; }
+html.anim .cl-notes ul { animation: list-up 15s linear infinite; }
+@keyframes list-up { to { transform: translateY(-50%); } }
+html.anim .cl-post { animation: float-a 6s ease-in-out infinite; }
+html.anim .cl-cut { animation: float-b 7s ease-in-out infinite; }
+html.anim .cl-badge { animation: blink 1.6s steps(1) infinite; }
+@keyframes float-a { 50% { transform: rotate(-5deg) translateY(-1.6cqw); } }
+@keyframes float-b { 50% { transform: rotate(7deg) translateY(1.4cqw); } }
+@keyframes blink { 50% { opacity: .55; } }
+
+/* ---------- 02 · o que fazemos ---------- */
+.areas { list-style: none; display: grid; gap: 0; margin-top: clamp(20px, 3vh, 34px); border-top: 1px solid var(--line); }
+.areas li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 2px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.areas .n { font-family: var(--f-num); font-weight: 800; font-size: 28px; color: var(--pink); line-height: 1; grid-row: span 2; }
+.areas b { font-size: clamp(17px, 1.4vw, 21px); font-weight: 800; letter-spacing: -.02em; }
+.areas span { font-size: 14.5px; color: var(--muted); line-height: 1.4; }
+.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: clamp(18px, 3vh, 30px); }
+.nums b { display: block; font-family: var(--f-num); font-weight: 800; font-size: clamp(42px, 4.6vw, 64px); line-height: .85; color: var(--pink); }
+.nums span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.3; color: var(--muted); }
+@media (min-width: 1024px) {
+  .areas { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; border-top: 0; }
+  .areas li { border-top: 1px solid var(--line); border-bottom: 0; padding: 18px 0 20px; }
+  .nums { grid-template-columns: repeat(3, max-content); gap: 56px; }
+}
+
+/* ---------- 03 · estratégia e o squad ---------- */
+.area__head { display: flex; align-items: flex-end; gap: 16px; }
+.area__head .num-o { font-size: clamp(80px, 9vw, 120px); }
+.area .h2 { margin-top: 16px; font-size: clamp(32px, 5vw, 58px); }
+.area .lead { margin-top: 14px; font-size: clamp(16px, .8vw + 12px, 19px); max-width: 54ch; }
+.how { list-style: none; display: grid; gap: 10px; margin-top: 12px; }
+.how li { padding: 13px 16px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--line); }
+.s--pink .how li { background: rgba(255, 255, 255, .22); border: 0; }
+.how b { display: block; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; }
+.how span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; opacity: .8; }
+@media (min-width: 640px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.split { display: grid; gap: var(--gap); }
+@media (min-width: 1024px) { .split { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; } }
+.hub { position: relative; }
+.hub__title { margin-bottom: 12px; }
+.hub__core { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 999px; background: var(--pink); color: #0b0b0b; font-weight: 800; }
+.hub__core img { width: 22px; height: 22px; filter: brightness(0); }
+.hub__nodes { list-style: none; display: grid; gap: 10px; margin-top: 14px; padding-left: 18px; border-left: 2px solid var(--pink); }
+.hub__nodes li { padding: 13px 16px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--line); }
+.hub__nodes b { display: block; font-size: 15.5px; font-weight: 800; }
+.hub__nodes span { display: block; margin-top: 3px; font-size: 13.5px; color: var(--muted); line-height: 1.35; }
+.hub svg { display: none; }
+.hub__note { margin-top: 14px; font-size: 14.5px; color: var(--muted); }
+@media (min-width: 1024px) {
+  .hub { height: min(540px, calc(100vh - 230px)); min-height: 400px; }
+  .hub__title { position: absolute; top: 0; left: 0; margin: 0; z-index: 2; }
+  .hub__note { display: none; }
+  .hub svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .hub line { stroke: rgba(245, 245, 245, .22); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .hub line.p { stroke: var(--pink); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 3 97; stroke-dashoffset: 100; opacity: 0; }
+  html.anim .s.in .hub line.p { opacity: 1; animation: line-run 2.6s linear infinite; animation-delay: calc(var(--k) * .35s + 1s); }
+  .hub__core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; padding: 14px 20px; font-size: 17px; box-shadow: 0 0 0 10px rgba(255, 0, 122, .15), 0 0 40px rgba(255, 0, 122, .4); }
+  .hub__nodes { display: block; margin: 0; padding: 0; border: 0; }
+  .hub__nodes li { position: absolute; left: var(--x); top: var(--y); width: 180px; transform: translate(-50%, -50%); z-index: 1; padding: 12px 14px; }
+  .hub__nodes b { font-size: 14.5px; } .hub__nodes span { font-size: 12.5px; }
+}
+@keyframes line-run { to { stroke-dashoffset: 0; } }
+
+/* ---------- 04 · conteúdo e creators: o celular com o vídeo vertical ---------- */
+.phone { position: relative; width: min(62vw, 290px); margin: 0 auto; border-radius: 40px; padding: 10px; background: #0b0b0b; box-shadow: 0 30px 60px rgba(0, 0, 0, .35), inset 0 0 0 2px #2a2a2a; }
+.phone__screen { position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 31px; overflow: hidden; background: #222; }
+.phone__screen img, .phone__screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.phone__tag { position: absolute; left: 22px; right: 22px; bottom: 26px; z-index: 2; padding: 10px 12px; border-radius: 12px; background: rgba(11, 11, 11, .72);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--ink); font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.phone__tag i { flex: none; width: 30px; height: 30px; border-radius: 8px; background: var(--pink); display: grid; place-items: center; color: #0b0b0b; font-style: normal; font-weight: 900; }
+@media (min-width: 1024px) { .split--flip .phone { order: -1; } .phone { width: min(330px, calc((100vh - 200px) * 9 / 16 + 20px)); } }
+
+/* ---------- 05 · mais quatro frentes ---------- */
+.more { list-style: none; display: grid; gap: 12px; margin-top: clamp(20px, 3vh, 32px); }
+.more li { display: grid; grid-template-columns: 108px minmax(0, 1fr); border-radius: 14px; overflow: hidden; background: #fff; }
+.more figure { position: relative; }
+.more figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.more__b { padding: 14px 16px 16px; }
+.more__n { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .14em; color: var(--pink); }
+.more h3 { margin-top: 4px; font-size: 17px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+.more p { margin-top: 5px; font-size: 14px; line-height: 1.4; color: #4a4a4a; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tags span { padding: 4px 9px; border-radius: 999px; background: var(--paper); font-size: 12px; font-weight: 600; }
+@media (min-width: 1024px) {
+  .more { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .more li { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .more figure { aspect-ratio: 16 / 11; }
+  .more__b { padding: 18px 18px 20px; }
+  .more h3 { font-size: 19px; }
+}
+
+/* ---------- 06 · o problema ---------- */
+.pain { list-style: none; display: grid; gap: 10px; counter-reset: p; }
+.pain li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: center; padding: 13px 16px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--line);
+  font-weight: 600; font-size: clamp(15px, .5vw + 13px, 17.5px); line-height: 1.35; }
+.pain li::before { counter-increment: p; content: counter(p, upper-alpha); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px;
+  background: var(--pink); color: #0b0b0b; font-family: var(--f-mono); font-size: 13px; }
+.stats2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stat { padding: clamp(16px, 1.8vw, 24px); border-radius: 14px; background: var(--bg2); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.s--pink .stat { background: rgba(11, 11, 11, .08); border: 0; }
+.stat__n { font-family: var(--f-num); font-weight: 800; font-size: clamp(50px, 6.4vw, 92px); line-height: .82; letter-spacing: -.01em; color: var(--pink); }
+.s--pink .stat__n { color: #0b0b0b; }
+.stat__t { font-weight: 600; font-size: clamp(14px, .4vw + 12px, 17px); line-height: 1.3; }
+.stat .src { margin-top: auto; padding-top: 4px; }
+.closing { font-size: clamp(22px, 2.2vw, 30px); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+.closing .q { font-family: var(--f-serif); font-style: italic; font-weight: 600; color: var(--pink); letter-spacing: -.01em; }
+
+/* ---------- 07 · a solução ---------- */
+.fix { list-style: none; display: grid; gap: 10px; margin-top: clamp(20px, 3vh, 34px); }
+.fix li { display: grid; gap: 8px; padding: 16px; border-radius: 12px; background: #fff; }
+.fix__p { font-size: 15px; line-height: 1.35; color: #5e5e5e; font-weight: 500; }
+.fix__p::before { content: "“"; color: var(--pink); font-weight: 900; margin-right: 2px; }
+.fix__p::after { content: "”"; color: var(--pink); font-weight: 900; }
+.fix__s { display: flex; gap: 10px; font-size: 15.5px; line-height: 1.35; font-weight: 700; }
+.fix__s::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; background: var(--pink)
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0b' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 11px no-repeat; }
+@media (min-width: 1024px) { .fix { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; } .fix li { padding: 18px 20px; } }
+
+/* ---------- 08 · a prova ---------- */
+.proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: clamp(20px, 3vh, 32px); }
+@media (min-width: 1024px) { .proof { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .proof .stat__n { font-size: clamp(56px, 5.6vw, 84px); } }
+
+/* ---------- 09 · como trabalhamos e como acompanhamos ---------- */
+.steps { list-style: none; display: grid; gap: 12px; margin-top: clamp(20px, 3vh, 34px); }
+.steps li { padding: 18px 20px 20px; border-radius: 14px; background: var(--bg2); border: 1px solid var(--line); }
+.steps .num-o { font-size: 64px; display: block; }
+.steps h3 { margin-top: 12px; }
+.steps p { margin-top: 6px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.track { display: grid; gap: 10px; margin-top: 14px; }
+.track__t { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--pink); }
+.track ul { list-style: none; display: grid; gap: 8px; }
+.track li { display: flex; align-items: center; gap: 12px; font-size: 14.5px; line-height: 1.35; }
+.track li svg { flex: none; width: 34px; height: 34px; padding: 8px; border-radius: 9px; background: var(--pink); color: #0b0b0b; }
+.track li b { font-weight: 700; }
+@media (min-width: 640px) { .track ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } .steps .num-o { font-size: 88px; } .steps li { padding: 22px 22px 24px; }
+  .track { margin-top: 22px; grid-template-columns: max-content 1fr; align-items: center; gap: 24px; } .track ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+}
+
+/* ---------- 10 · próximos passos ---------- */
+.end { background: radial-gradient(120% 80% at 85% 0%, rgba(255, 0, 122, .28), transparent 60%), var(--bg); }
+.go { list-style: none; display: grid; gap: 0; margin-top: clamp(20px, 3vh, 34px); }
+.go li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.go .n { grid-row: span 2; font-family: var(--f-mono); font-size: 12px; color: var(--pink); padding-top: 4px; }
+.go b { font-size: 17px; font-weight: 800; }
+.go span { font-size: 14.5px; color: var(--muted); line-height: 1.4; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(20px, 3vh, 32px); }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 24px; border-radius: 10px; border: 0; font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer;
+  transition: transform .2s var(--ease), background .2s, color .2s, border-color .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn--pink { background: var(--pink); color: #0b0b0b; }
+.btn--line { background: transparent; border: 1.5px solid rgba(245, 245, 245, .35); color: var(--ink); }
+.btn--line:hover { border-color: var(--ink); }
+.btn svg { width: 18px; height: 18px; }
+.contacts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 20px; font-size: 14.5px; color: var(--muted); }
+.contacts a { text-decoration: none; }
+.contacts a:hover { color: var(--ink); }
+.end__foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: clamp(24px, 4vh, 48px); padding-top: 18px; border-top: 1px solid var(--line); }
+.end__foot img { height: 22px; width: auto; }
+.sign { font-family: var(--f-serif); font-style: italic; font-weight: 600; font-size: clamp(19px, 1.7vw, 24px); color: var(--orange); }
+@media (min-width: 1024px) { .end__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap); align-items: start; } .go { margin-top: 0; } }
+
+/* ---------- o painel "Falar conosco": sobe de baixo, com o contato e as perguntas frequentes ---------- */
+.sheet { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; }
+.sheet[hidden] { display: none; }
+.sheet__back { position: absolute; inset: 0; background: rgba(0, 0, 0, .6); opacity: 0; transition: opacity .35s ease; }
+.sheet__panel { position: relative; width: 100%; max-width: 760px; max-height: min(88vh, 88svh); overflow: auto; overscroll-behavior: contain; background: var(--paper); color: #0b0b0b;
+  border-radius: 22px 22px 0 0; padding: 12px var(--pad) calc(28px + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform .5s var(--ease); }
+@media (min-width: 760px) { .sheet__panel { padding-left: 44px; padding-right: 44px; } }
+.sheet.open .sheet__back { opacity: 1; }
+.sheet.open .sheet__panel { transform: none; }
+.sheet__grip { width: 44px; height: 5px; margin: 0 auto 14px; border-radius: 3px; background: rgba(11, 11, 11, .2); }
+.sheet__x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #0b0b0b; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.sheet__x svg { width: 18px; height: 18px; }
+.sheet h2 { margin-top: 12px; font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; max-width: 16ch; }
+.sheet__lead { margin-top: 10px; font-size: 16px; line-height: 1.45; color: #4a4a4a; max-width: 52ch; }
+.sheet__acts { display: grid; gap: 10px; margin-top: 18px; }
+.sheet__acts .btn--line { border-color: rgba(11, 11, 11, .25); color: #0b0b0b; }
+.sheet__acts .btn--line:hover { border-color: #0b0b0b; }
+.sheet__acts .btn { justify-content: space-between; }
+@media (min-width: 640px) { .sheet__acts { grid-template-columns: 1.3fr 1fr 1fr; } .sheet__acts .btn { justify-content: center; padding: 0 16px; font-size: 15px; } }
+.faq { margin-top: 26px; border-top: 1px solid rgba(11, 11, 11, .12); }
+.faq h3 { margin: 18px 0 6px; font-family: var(--f-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--pink); }
+.faq details { border-bottom: 1px solid rgba(11, 11, 11, .12); }
+.faq summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; font-weight: 700; font-size: 16.5px; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #0b0b0b; color: var(--pink); font-weight: 700; transition: transform .3s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 16px; font-size: 15px; line-height: 1.5; color: #3d3d3d; max-width: 62ch; }
+
+/* ---------- computador com janela baixa (notebook, tablet deitado): tudo um pouco mais justo para cada tela caber inteira ---------- */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .s { padding-top: 74px; padding-bottom: 26px; }
+  .h2 { font-size: clamp(30px, 4vw, 52px); }
+  .area .h2 { font-size: clamp(28px, 3.6vw, 44px); margin-top: 10px; }
+  .area__head .num-o { font-size: 70px; }
+  .lead, .area .lead { font-size: 16px; }
+  .area .lead { margin-top: 10px; }
+  .stack > * + * { margin-top: 14px; }
+  .mini { margin-top: 14px; }
+  .how { gap: 8px; margin-top: 8px; }
+  .how li { padding: 10px 14px; }
+  .how span { font-size: 13px; }
+  .areas li { padding: 12px 0 14px; }
+  .nums { margin-top: 14px; }
+  .nums b { font-size: 46px; }
+  .phone { width: min(290px, calc((100vh - 130px) * 9 / 16 + 20px)); }
+  .more { margin-top: 16px; }
+  .more figure { aspect-ratio: 16 / 8; }
+  .more__b { padding: 14px 16px 16px; }
+  .pain li { padding: 10px 14px; }
+  .stat { padding: 14px 16px; }
+  .stat__n { font-size: clamp(48px, 5vw, 72px); }
+  .proof { margin-top: 16px; gap: 12px; }
+  .proof .stat__n { font-size: clamp(48px, 4.6vw, 68px); }
+  .fix { margin-top: 16px; gap: 8px 14px; }
+  .fix li { padding: 12px 16px; gap: 6px; }
+  .steps { margin-top: 16px; }
+  .steps li { padding: 16px 18px 18px; }
+  .steps .num-o { font-size: 68px; }
+  .track { margin-top: 14px; }
+  .go li { padding: 10px 0; }
+  .cta { margin-top: 16px; }
+  .end__foot { margin-top: 18px; padding-top: 14px; }
+}
+
+/* ---------- movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) { .marquee > div { animation: none; } }
+
+/* ---------- PDF (?pdf): uma tela por página de 1440x810, tudo já à mostra, a colagem parada ---------- */
+html.pdf { scroll-snap-type: none; }
+html.pdf .bar, html.pdf .prog, html.pdf .next, html.pdf .cta-fixed, html.pdf .sheet, html.pdf video, html.pdf .btn[download] { display: none !important; }
+html.pdf .s { height: 810px; min-height: 0; padding: 92px 72px 44px; break-after: page; page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html.pdf .cover { padding-bottom: 96px; }
+html.pdf .marquee > div { animation: none; }
+html.pdf *, html.pdf *::before, html.pdf *::after { box-shadow: none !important; text-shadow: none !important; }
+html.pdf .cl-heart svg, html.pdf .cl-post__img, html.pdf .cl-screen > img, html.pdf .cl-cut img { filter: none; } /* as fotos já são P&B; o filtro só pesava o PDF */
+html.pdf .hub__core { outline: 8px solid rgba(255, 0, 122, .22); }
+html.pdf .phone, html.pdf .cl-phone { outline: 1px solid rgba(255, 255, 255, .14); }
+html.pdf .cl-post, html.pdf .cl-notes li { outline: 1px solid rgba(0, 0, 0, .06); }
+html.pdf .pdfmark { display: flex; }
+.pdfmark { display: none; position: absolute; top: 30px; left: 72px; right: 72px; align-items: center; justify-content: space-between; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; color: var(--muted); z-index: 3; }
+.pdfmark img { height: 18px; width: auto; }
+.s--light .pdfmark img { filter: invert(1) hue-rotate(180deg); }
+.s--pink .pdfmark img { filter: brightness(0); }
+
+/* ===== peças que entraram com o motor (18/12/2026): CNAE, portal, regras e a colagem do setor público ===== */
+
+/* os códigos CNAE embaixo de cada frente */
+.areas p.cnaes { grid-column: 2; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.cnaes i { font-style: normal; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .04em; padding: 3px 7px; border-radius: 6px; background: rgba(11, 11, 11, .06); color: #3d3d3d; }
+.s:not(.s--light):not(.s--pink) .cnaes i { background: rgba(255, 255, 255, .08); color: var(--muted); }
+.nota-rodape { margin-top: 14px; font-size: 13px; line-height: 1.45; color: var(--muted); max-width: 110ch; }
+.nota-rodape b { color: inherit; font-weight: 700; }
+
+/* o portal (janela de navegador desenhada em CSS) */
+.portal { position: relative; width: min(100%, 560px); margin: 0 auto; border-radius: 16px; overflow: hidden; background: #fff; color: #0b0b0b;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .28); font-size: 14px; line-height: 1.35; }
+.portal__top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #efefef; }
+.portal__top i { width: 10px; height: 10px; border-radius: 50%; background: #cfcfcf; }
+.portal__url { flex: 1; margin-left: 6px; padding: 5px 12px; border-radius: 999px; background: #fff; font-family: var(--f-mono); font-size: 11.5px; color: #5e5e5e; }
+.portal__a11y { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 7px 16px; background: #0b0b0b; color: #f5f5f5; font-size: 11.5px; font-weight: 600; }
+.portal__a11y span:first-child { color: var(--pink); font-family: var(--f-mono); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; font-size: 10.5px; }
+.portal__hero { padding: 18px 18px 14px; background: linear-gradient(135deg, #fff1f8, #fff); }
+.portal__hero b { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+.portal__hero b svg { width: 26px; height: 26px; padding: 5px; border-radius: 8px; background: var(--pink); color: #0b0b0b; }
+.portal__busca { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #d9d9d9; background: #fff; color: #7a7a7a; }
+.portal__busca svg { width: 16px; height: 16px; flex: none; }
+.portal__tiles { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 14px 18px 8px; }
+.portal__tiles li { padding: 11px 10px; border-radius: 10px; background: #f3f2ef; }
+.portal__tiles svg { width: 20px; height: 20px; color: var(--pink); }
+.portal__tiles b { display: block; margin-top: 6px; font-size: 13px; font-weight: 800; letter-spacing: -.01em; }
+.portal__tiles span { display: block; margin-top: 2px; font-size: 11.5px; color: #6b6b6b; }
+.portal__selos { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 18px 16px; }
+.portal__selos span { padding: 4px 9px; border-radius: 999px; border: 1px solid #d9d9d9; font-size: 11px; font-weight: 700; }
+@media (max-width: 520px) { .portal__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* "Regras que seguimos": a faixa de baixo da tela de método, em duas colunas */
+.track--regras li { align-items: flex-start; }
+.track--regras li span { line-height: 1.4; }
+@media (min-width: 1024px) { .track--regras { grid-template-columns: 1fr; gap: 12px; } .track--regras ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; } }
+@media (min-width: 1024px) and (max-height: 820px) { .track--regras { margin-top: 12px; } .track--regras li { font-size: 13.5px; } .track--regras li svg { width: 30px; height: 30px; padding: 7px; } }
+
+/* ---------- colagem do setor público: a rua, o app da cidade, o post de campanha, os avisos e o cidadão ---------- */
+.gv-street { left: 0; top: 2%; width: 41%; z-index: 1; transform: rotate(-5deg); background: var(--paper); padding: 1.4cqw 1.4cqw 5cqw; }
+.gv-street img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 40%; filter: grayscale(1) contrast(1.05); }
+.gv-street p { position: absolute; left: 1.4cqw; right: 1.4cqw; bottom: 1.4cqw; font-family: var(--f-mono); font-size: 1.7cqw; letter-spacing: .12em; text-transform: uppercase; color: #0b0b0b; }
+.gv-street::before { content: ""; position: absolute; top: -1.6cqw; left: 30%; width: 14cqw; height: 3.6cqw; background: rgba(255, 138, 31, .85); transform: rotate(-4deg); }
+.gv-phone { left: 33%; top: 1%; width: 36%; aspect-ratio: 9 / 19; z-index: 3; transform: rotate(3deg); background: #0b0b0b; border-radius: 6cqw; padding: 1.1cqw;
+  box-shadow: 0 4cqw 9cqw rgba(0, 0, 0, .6), inset 0 0 0 .3cqw #2a2a2a; }
+.gv-app { position: relative; height: 100%; border-radius: 5cqw; overflow: hidden; background: #f3f2ef; color: #0b0b0b; font-size: 1.75cqw; line-height: 1.3; }
+.gv-app__top { display: flex; align-items: center; gap: 1.2cqw; padding: 4.2cqw 2.4cqw 2cqw; background: #0b0b0b; color: #fff; }
+.gv-app__top i { display: grid; place-items: center; width: 4.6cqw; height: 4.6cqw; border-radius: 1.3cqw; background: var(--pink); color: #0b0b0b; }
+.gv-app__top i svg { width: 2.8cqw; height: 2.8cqw; }
+.gv-app__top b { display: block; font-size: 2.1cqw; }
+.gv-app__top span { display: block; font-size: 1.5cqw; opacity: .7; }
+.gv-alert { margin: 2cqw 2cqw 0; padding: 1.6cqw 1.8cqw; border-radius: 2cqw; background: var(--pink); color: #0b0b0b; }
+.gv-alert b { display: block; font-family: var(--f-mono); font-size: 1.45cqw; letter-spacing: .1em; text-transform: uppercase; }
+.gv-alert span { display: block; margin-top: .5cqw; font-size: 1.75cqw; font-weight: 700; line-height: 1.25; }
+.gv-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cqw; margin: 1.8cqw 2cqw 0; }
+.gv-tiles div { padding: 1.5cqw; border-radius: 1.8cqw; background: #fff; }
+.gv-tiles svg { width: 3cqw; height: 3cqw; color: var(--pink); }
+.gv-tiles b { display: block; margin-top: .6cqw; font-size: 1.7cqw; line-height: 1.15; }
+.gv-ok { display: flex; align-items: center; gap: 1.2cqw; margin: 1.8cqw 2cqw 0; padding: 1.4cqw 1.6cqw; border-radius: 1.8cqw; background: #fff; border: .25cqw solid #0b0b0b; }
+.gv-ok i { flex: none; display: grid; place-items: center; width: 4cqw; height: 4cqw; border-radius: 50%; background: #0b0b0b; color: var(--pink); }
+.gv-ok i svg { width: 2.4cqw; height: 2.4cqw; }
+.gv-ok b { display: block; font-size: 1.75cqw; }
+.gv-ok span { display: block; font-size: 1.5cqw; color: #5e5e5e; }
+.gv-nav { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; padding: 1.6cqw 0 2.6cqw; background: #fff; border-top: .2cqw solid #e2e2e2; }
+.gv-nav i { width: 3.2cqw; height: .6cqw; border-radius: .4cqw; background: #cfcfcf; }
+.gv-nav i:first-child { background: var(--pink); }
+.gv-post { left: 1%; top: 55%; width: 39%; z-index: 2; transform: rotate(-3deg); background: #fff; color: #0b0b0b; border-radius: 2.2cqw; padding: 1.6cqw 1.6cqw 2cqw;
+  font-size: 1.9cqw; line-height: 1.3; box-shadow: 0 3cqw 7cqw rgba(0, 0, 0, .5); }
+.gv-post__head { display: flex; align-items: center; gap: 1.2cqw; margin-bottom: 1.2cqw; }
+.gv-post__head i { flex: none; display: grid; place-items: center; width: 4.6cqw; height: 4.6cqw; border-radius: 50%; background: #0b0b0b; color: var(--pink); }
+.gv-post__head i svg { width: 2.6cqw; height: 2.6cqw; }
+.gv-post__head b { display: block; font-size: 2cqw; }
+.gv-post__head span { display: block; font-size: 1.55cqw; color: #6b6b6b; }
+.gv-art { position: relative; aspect-ratio: 16 / 10; border-radius: 1cqw; overflow: hidden; background: var(--pink); color: #0b0b0b; padding: 2.2cqw; display: flex; flex-direction: column; justify-content: flex-end; }
+.gv-art small { font-family: var(--f-mono); font-size: 1.5cqw; letter-spacing: .12em; text-transform: uppercase; }
+.gv-art strong { position: relative; z-index: 1; display: block; margin-top: .6cqw; font-family: var(--f-num); font-weight: 800; font-size: 5.6cqw; line-height: .95; text-transform: uppercase; }
+.gv-art span { display: block; margin-top: 1cqw; font-size: 1.7cqw; font-weight: 700; }
+.gv-art::after { content: ""; position: absolute; right: -5cqw; top: -6cqw; width: 13cqw; height: 13cqw; border-radius: 50%; border: 1.2cqw solid rgba(11, 11, 11, .9); }
+.gv-post__views { margin-top: 1.2cqw; font-weight: 800; font-size: 2.1cqw; }
+.gv-post__cap { margin-top: .4cqw; max-width: 33cqw; }
+.gv-cut { right: 0; top: 7%; width: 28%; z-index: 2; transform: rotate(6deg); background: var(--paper); padding: 1.2cqw 1.2cqw 4.4cqw;
+  clip-path: polygon(0 2%, 9% 0, 18% 2.5%, 30% .5%, 44% 2%, 58% 0, 71% 2.2%, 84% .4%, 100% 1.8%, 99% 30%, 100% 62%, 98.5% 100%, 84% 98%, 70% 100%, 55% 97.8%, 41% 99.6%, 27% 97.6%, 13% 99.8%, 0 98%, 1.2% 66%, 0 33%); }
+.gv-cut img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.1); }
+.gv-cut p { position: absolute; left: 1.2cqw; right: 1.2cqw; bottom: 1cqw; font-family: var(--f-mono); font-size: 1.6cqw; letter-spacing: .1em; color: #0b0b0b; text-transform: uppercase; }
+.gv-say { right: 3%; top: 47%; z-index: 4; transform: rotate(-7deg); padding: .6cqw 1.8cqw .9cqw; border-radius: 2cqw; background: var(--orange); color: #0b0b0b;
+  font-family: var(--f-serif); font-style: italic; font-weight: 600; font-size: 3.4cqw; line-height: 1.1; }
+.gv-checks { left: 67%; top: 14%; width: 14%; height: 50%; z-index: 4; pointer-events: none; }
+.gv-notes { right: 0; bottom: 0; width: 45%; height: 36%; z-index: 5; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 26%, #000 82%, transparent); mask-image: linear-gradient(180deg, transparent, #000 26%, #000 82%, transparent); }
+.gv-notes ul { list-style: none; }
+.gv-notes li { display: flex; align-items: center; gap: 1.4cqw; height: 8.4cqw; margin-bottom: 1.3cqw; padding: 0 1.6cqw; border-radius: 2cqw; background: rgba(255, 255, 255, .97); color: #0b0b0b;
+  font-size: 1.75cqw; line-height: 1.25; box-shadow: 0 1.2cqw 3cqw rgba(0, 0, 0, .35); }
+.gv-notes li > i { flex: none; display: grid; place-items: center; width: 5cqw; height: 5cqw; border-radius: 1.4cqw; background: var(--pink); color: #0b0b0b; }
+.gv-notes li > i svg { width: 2.8cqw; height: 2.8cqw; }
+.gv-notes b { display: block; font-size: 2cqw; }
+.gv-notes small { margin-left: auto; align-self: flex-start; margin-top: 1.5cqw; font-size: 1.5cqw; color: #8a8a8a; white-space: nowrap; }
+html.anim .gv-notes ul { animation: list-up 16s linear infinite; }
+html.anim .gv-post { animation: float-a 6s ease-in-out infinite; }
+html.anim .gv-cut { animation: float-b 7s ease-in-out infinite; }
+html.anim .gv-alert { animation: blink 2.4s steps(1) infinite; }
+html.pdf .gv-street img, html.pdf .gv-cut img { filter: none; }
+html.pdf .gv-phone { outline: 1px solid rgba(255, 255, 255, .14); }
+html.pdf .gv-post, html.pdf .gv-notes li { outline: 1px solid rgba(0, 0, 0, .06); }
+
+</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"><i></i></div>
+<header class="bar">
+  <a class="pill" href="https://vyralmedia.com.br/" aria-label="Vyral Media, ir para o site"><img src="/brand/logo_horizontal_branca-252.png" alt="Vyral Media" width="252" height="51"></a>
+  <div class="bar__r">
+    <span class="pill bar__n" aria-hidden="true"><b class="bar__c">01</b>&nbsp;/&nbsp;<span class="bar__t">10</span></span>
+    <a class="pill bar__pdf" href="vyral-media-apresentacao-licitacoes.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>PDF</span></a>
+    <a class="pill bar__cta" href="https://vyralmedia.com.br/#conversa" data-sheet>Falar conosco <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</header>
+<a class="cta-fixed" href="https://vyralmedia.com.br/#conversa" data-sheet>Falar conosco <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+<button class="next" type="button" aria-label="Próxima tela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+<main>
+<section class="s cover" id="capa" aria-label="Capa">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>SETOR PÚBLICO · PREFEITURAS E ESTADOS</span></div>
+  <div class="s__in cover__grid">
+    <div class="cover__text"><p class="lbl" data-r>Vyral Media · setor público</p><h1 class="h1" data-words>Comunicação pública que <em>chega</em> ao cidadão.</h1><p class="lead" data-r>Para prefeituras e governos estaduais: campanhas de utilidade pública, portais e sistemas, audiovisual, pesquisa e capacitação, com um squad dedicado e cada entrega documentada.</p></div>
+    <div class="collage" data-r aria-hidden="true">
+      <figure class="cl gv-street"><img src="img/compras-rua.jpg" alt="" width="672" height="900"><p>Sua cidade</p></figure>
+      <figure class="cl gv-cut"><img src="img/reacao-celular.jpg" alt="" width="564" height="700"><p>Cidadão informado</p></figure>
+      <div class="cl gv-phone">
+        <div class="gv-app">
+          <div class="gv-app__top"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M2 10l10-6 10 6"/></svg></i><div><b>Sua Cidade</b><span>Serviços ao cidadão</span></div></div>
+          <div class="gv-alert"><b>Defesa Civil · alerta</b><span>Chuva forte hoje à noite. Evite áreas de alagamento.</span></div>
+          <div class="gv-tiles">
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg><b>IPTU 2027</b></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Agendar consulta</b></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><b>Matrícula escolar</b></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><b>Ouvidoria</b></div>
+          </div>
+          <div class="gv-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i><div><b>Consulta confirmada</b><span>UBS Centro · 14/01, 9h</span></div></div>
+          <div class="gv-nav"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="cl gv-checks">
+        <i class="cl-heart" style="--x: 8%; --t: 3.6s; --dl: 0s; --dx: 3cqw; --s: 1; --sy: -6cqw; --o: .95"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#0b0b0b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+        <i class="cl-heart" style="--x: 52%; --t: 4.2s; --dl: .6s; --dx: -2cqw; --s: .8; --sy: -16cqw; --o: .9; --c: var(--orange)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#0b0b0b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+        <i class="cl-heart" style="--x: 26%; --t: 3.9s; --dl: 1.2s; --dx: 2.4cqw; --s: 1.15; --sy: -26cqw; --o: .85"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#0b0b0b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+        <i class="cl-heart" style="--x: 64%; --t: 3.4s; --dl: 1.7s; --dx: -3cqw; --s: .9; --sy: -34cqw; --o: .7; --c: #fff"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#0b0b0b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+        <i class="cl-heart" style="--x: 18%; --t: 4.5s; --dl: 2.2s; --dx: 3.2cqw; --s: .75; --sy: -42cqw; --o: .55"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#0b0b0b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+        <i class="cl-heart" style="--x: 44%; --t: 3.7s; --dl: 2.7s; --dx: -2.4cqw; --s: 1.05; --sy: -12cqw; --o: .9; --c: var(--orange)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#0b0b0b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+        <i class="cl-heart" style="--x: 70%; --t: 4s; --dl: 3.1s; --dx: -3.2cqw; --s: .95; --sy: -22cqw; --o: .8; --c: #fff"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#0b0b0b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+      </div>
+      <figure class="cl gv-post">
+        <div class="gv-post__head"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M2 10l10-6 10 6"/></svg></i><div><b>prefeitura.suacidade</b><span>há 2 horas</span></div></div>
+        <div class="gv-art"><small>Campanha de vacinação</small><strong>Vacina no sábado</strong><span>Postos abertos das 8h às 17h</span></div>
+        <p class="gv-post__views"><span data-tick="40">12.480</span> visualizações</p>
+        <p class="gv-post__cap"><b>prefeitura.suacidade</b> Leve a caderneta. Lista de postos no link.</p>
+      </figure>
+      <p class="cl gv-say">resolvi pelo celular!</p>
+      <div class="cl gv-notes"><ul>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg></i><div><b>Defesa Civil</b>Alerta enviado à região norte</div><small>agora</small></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/></svg></i><div><b>IPTU 2027</b>Boleto com desconto disponível</div><small>agora</small></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></i><div><b>Matrícula aberta</b>Rede municipal de ensino</div><small>1 min</small></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i><div><b>Ouvidoria</b>Sua solicitação foi respondida</div><small>2 min</small></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg></i><div><b>Defesa Civil</b>Alerta enviado à região norte</div><small>agora</small></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/></svg></i><div><b>IPTU 2027</b>Boleto com desconto disponível</div><small>agora</small></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></i><div><b>Matrícula aberta</b>Rede municipal de ensino</div><small>1 min</small></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i><div><b>Ouvidoria</b>Sua solicitação foi respondida</div><small>2 min</small></li>
+      </ul></div>
+    </div>
+
+  </div>
+  <div class="marquee" aria-hidden="true"><div><span>Utilidade pública</span><span>Portais e sistemas</span><span>Audiovisual</span><span>Pesquisa e inteligência</span><span>Relacionamento com o cidadão</span><span>Design e capacitação</span><span>Utilidade pública</span><span>Portais e sistemas</span><span>Audiovisual</span><span>Pesquisa e inteligência</span><span>Relacionamento com o cidadão</span><span>Design e capacitação</span></div></div>
+</section>
+
+<section class="s s--light" id="o-que-fazemos" aria-labelledby="o-que-fazemos-h">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>02 · O QUE FAZEMOS</span></div>
+  <div class="s__in"><div class="head2"><div class="stack"><p class="lbl" data-r>O que fazemos no setor público</p><h2 class="h2" id="o-que-fazemos-h" data-words>Da campanha ao <em>serviço resolvido</em>.</h2></div><p class="lead muted" data-r>Seis frentes para prefeituras, secretarias e governos estaduais. Cada uma corresponde a atividades registradas no CNPJ da Vyral Media (CNAE), da publicidade ao software.</p></div>
+    <ol class="areas">
+      <li data-r><span class="n">01</span><b>Comunicação de utilidade pública</b><span>Planejamento, campanhas educativas e informativas, compra e gestão de mídia.</span><p class="cnaes"><i>7311-4/00</i><i>7312-2/00</i><i>7319-0/04</i><i>7319-0/99</i></p></li>
+      <li data-r><span class="n">02</span><b>Conteúdo e audiovisual</b><span>Filmes de campanha, vídeo para redes, cobertura e pós-produção com legenda e Libras.</span><p class="cnaes"><i>5911-1/02</i><i>5911-1/99</i><i>5912-0/99</i></p></li>
+      <li data-r><span class="n">03</span><b>Portais, sistemas e serviços digitais</b><span>Portais acessíveis, carta de serviços, aplicativos e sistemas sob medida.</span><p class="cnaes"><i>6201-5/01</i><i>6201-5/02</i><i>6202-3/00</i><i>6319-4/00</i></p></li>
+      <li data-r><span class="n">04</span><b>Pesquisa e inteligência</b><span>Pesquisa de satisfação e de opinião, diagnóstico de comunicação e de gestão.</span><p class="cnaes"><i>7320-3/00</i><i>7020-4/00</i></p></li>
+      <li data-r><span class="n">05</span><b>Relacionamento com o cidadão</b><span>Avisos por WhatsApp, SMS e e-mail, mutirões e ações de rua, com base na LGPD.</span><p class="cnaes"><i>7319-0/03</i><i>7319-0/02</i></p></li>
+      <li data-r><span class="n">06</span><b>Design e capacitação</b><span>Identidade de programas, sinalização e treinamento de servidores.</span><p class="cnaes"><i>7410-2/99</i><i>8599-6/03</i><i>8599-6/04</i><i>8599-6/99</i></p></li>
+    </ol><div class="nums" data-r><div><b>19</b><span>atividades (CNAE) no CNPJ</span></div><div><b>6</b><span>frentes no mesmo plano</span></div><div><b>1</b><span>squad dedicado por órgão</span></div></div>
+  </div>
+</section>
+
+<section class="s area" id="utilidade-publica" aria-labelledby="utilidade-publica-h">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>03 · UTILIDADE PÚBLICA</span></div>
+  <div class="s__in split">
+    <div>
+      <div class="area__head"><span class="num-o" data-r>01</span><p class="lbl" data-r>Comunicação de utilidade pública</p></div>
+      <h2 class="h2" id="utilidade-publica-h" data-words>Aviso que não chega é <em>serviço que falha</em>.</h2>
+      <p class="lead" data-r>Vacinação, matrícula, IPTU, chuva forte, obra que muda o trânsito: tudo depende de o cidadão saber a tempo, numa língua que ele entende. Planejamos campanhas com objetivo, público e canal definidos antes da primeira peça.</p>
+      <p class="mini" data-r>Como fazemos</p>
+      <ul class="how"><li data-r><b>Calendário de utilidade pública</b><span>Tributos, matrículas, saúde e período de chuvas planejados com antecedência.</span></li><li data-r><b>Linguagem simples</b><span>Frase curta, a ação primeiro, como pede a Lei 15.263/2025. Com legenda e Libras.</span></li><li data-r><b>Canal certo para cada público</b><span>Redes, rádio, WhatsApp, escola e posto de saúde no mesmo plano.</span></li><li data-r><b>Sem promoção pessoal</b><span>Nome, símbolo e imagem de autoridade ficam fora, como manda a Constituição.</span></li></ul>
+    </div>
+    <div class="hub" data-r>
+      <p class="mini hub__title">Seu squad dedicado</p>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="50" y1="50" x2="50" y2="17"/><line x1="50" y1="50" x2="86" y2="38"/><line x1="50" y1="50" x2="74" y2="88"/><line x1="50" y1="50" x2="26" y2="88"/><line x1="50" y1="50" x2="14" y2="38"/><line class="p" style="--k: 0" pathLength="100" x1="50" y1="50" x2="50" y2="17"/><line class="p" style="--k: 1" pathLength="100" x1="50" y1="50" x2="86" y2="38"/><line class="p" style="--k: 2" pathLength="100" x1="50" y1="50" x2="74" y2="88"/><line class="p" style="--k: 3" pathLength="100" x1="50" y1="50" x2="26" y2="88"/><line class="p" style="--k: 4" pathLength="100" x1="50" y1="50" x2="14" y2="38"/></svg>
+      <p class="hub__core"><img src="/brand/simbolo_Y_colorido.png" alt="" width="22" height="22">Seu órgão</p>
+      <ul class="hub__nodes"><li style="--x: 50%; --y: 17%"><b>Atendimento e planejamento</b><span>Plano, calendário e relação com a comunicação do órgão.</span></li><li style="--x: 82%; --y: 38%"><b>Pesquisa e dados</b><span>Escuta do cidadão antes e medição depois.</span></li><li style="--x: 74%; --y: 88%"><b>Portais e sistemas</b><span>Serviço digital, acessibilidade e transparência.</span></li><li style="--x: 26%; --y: 88%"><b>Audiovisual</b><span>Vídeo, legenda e Libras.</span></li><li style="--x: 18%; --y: 38%"><b>Criação e linguagem</b><span>Peças, roteiros e linguagem simples.</span></li></ul>
+      <p class="hub__note">Cada frente tem um dono, e o órgão sabe com quem falar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s s--pink area" id="servicos-digitais" aria-labelledby="servicos-digitais-h">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>04 · PORTAIS E SISTEMAS</span></div>
+  <div class="s__in split split--flip">
+    <div>
+      <div class="area__head"><span class="num-o" data-r>03</span><p class="lbl" data-r>Portais, sistemas e serviços digitais</p></div>
+      <h2 class="h2" id="servicos-digitais-h" data-words>O cidadão quer <em>resolver</em>, não procurar.</h2>
+      <p class="lead" data-r>Portais e páginas de serviço que respondem em poucos toques: o que é, quem tem direito, como pedir e em quanto tempo. Feitos para o celular, com acessibilidade e transparência desde a primeira linha de código.</p>
+      <p class="mini" data-r>Como fazemos</p>
+      <ul class="how"><li data-r><b>Carta de serviços que se usa</b><span>Cada serviço com requisitos, prazo e o botão para pedir.</span></li><li data-r><b>Acessível de verdade</b><span>Contraste, teclado, leitor de tela e Libras, como pede a Lei Brasileira de Inclusão.</span></li><li data-r><b>Transparência sem garimpo</b><span>O que a Lei de Acesso à Informação exige, fácil de achar.</span></li><li data-r><b>Sistemas sob medida</b><span>Agendamento, protocolo e painéis ligados ao que o órgão já usa.</span></li></ul>
+    </div>
+    <div class="portal" data-r aria-hidden="true">
+      <div class="portal__top"><i></i><i></i><i></i><span class="portal__url">www.suacidade.uf.gov.br</span></div>
+      <div class="portal__a11y"><span>Acessibilidade</span><span>A−</span><span>A+</span><span>Alto contraste</span><span>Libras</span><span>Mapa do site</span></div>
+      <div class="portal__hero"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M2 10l10-6 10 6"/></svg>Prefeitura de Sua Cidade</b><div class="portal__busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>O que você precisa resolver?</div></div>
+      <ul class="portal__tiles"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg><b>IPTU 2027</b><span>2ª via e parcelamento</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg><b>Saúde</b><span>Agendar consulta</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><b>Educação</b><span>Matrícula na rede</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><b>Ouvidoria</b><span>Pedidos e denúncias</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20M5 20V9l7-5 7 5v11"/><path d="M9 20v-5h6v5"/></svg><b>Obras</b><span>Onde e até quando</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><b>Transparência</b><span>Receitas e despesas</span></li></ul>
+      <div class="portal__selos"><span>Acessível · LBI</span><span>Transparência · LAI</span><span>Linguagem simples</span><span>LGPD</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s s--light" id="frentes" aria-labelledby="frentes-h">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>05 · MAIS QUATRO FRENTES</span></div>
+  <div class="s__in"><div class="head2"><div class="stack"><p class="lbl" data-r>Mais quatro frentes</p><h2 class="h2" id="frentes-h" data-words>Grava, pergunta, avisa <em>e ensina</em>.</h2></div><p class="lead muted" data-r>O mesmo squad produz o vídeo, escuta a população, fala com ela no canal que ela já usa e deixa a equipe do órgão mais forte.</p></div>
+    <ul class="more">
+      <li data-r><figure><img src="img/set-campanha.jpg" alt="" style="object-position: 50% 40%"></figure><div class="more__b"><p class="more__n">02</p><h3>Conteúdo e audiovisual</h3><p>O vídeo que explica em 30 segundos o que o cidadão precisa fazer.</p><p class="tags"><span>Filmes de campanha</span><span>Vídeo vertical</span><span>Cobertura</span><span>Legenda e Libras</span></p></div></li>
+      <li data-r><figure><img src="img/sala-estrategia.jpg" alt="" style="object-position: 50% 45%"></figure><div class="more__b"><p class="more__n">04</p><h3>Pesquisa e inteligência</h3><p>Saber o que a cidade pensa antes de gastar com a campanha.</p><p class="tags"><span>Satisfação</span><span>Opinião pública</span><span>Diagnóstico</span><span>Indicadores</span></p></div></li>
+      <li data-r><figure><img src="img/maos-celular-noite.jpg" alt="" style="object-position: 50% 45%"></figure><div class="more__b"><p class="more__n">05</p><h3>Relacionamento com o cidadão</h3><p>O aviso certo, no canal que a pessoa já usa.</p><p class="tags"><span>WhatsApp</span><span>SMS e e-mail</span><span>Mutirões</span><span>Ação de rua</span></p></div></li>
+      <li data-r><figure><img src="img/mural-ideias.jpg" alt="" style="object-position: 50% 40%"></figure><div class="more__b"><p class="more__n">06</p><h3>Design e capacitação</h3><p>Servidor que comunica bem multiplica o trabalho do órgão.</p><p class="tags"><span>Identidade de programas</span><span>Sinalização</span><span>Treinamento</span><span>Ferramentas digitais</span></p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s" id="problema" aria-labelledby="problema-h">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>06 · O PROBLEMA</span></div>
+  <div class="s__in split">
+    <div class="stack" style="--sp: 18px">
+      <p class="lbl" data-r>O problema</p>
+      <h2 class="h2" id="problema-h" data-words>O serviço existe. <em>O cidadão sabe?</em></h2>
+      <p class="lead muted" data-r>Quase toda prefeitura já tem site e rede social. O que falta é o cidadão encontrar, entender e conseguir usar o serviço, e alguém medir se deu certo.</p>
+      <div class="stats2"><div class="stat" data-r><p class="stat__n" data-count="22" data-suf="%">22%</p><p class="stat__t">das prefeituras com site medem a satisfação do cidadão com os serviços digitais.</p><p class="src">Cetic.br, TIC Governo 2025 (jul/2026), autodeclarado</p></div><div class="stat" data-r><p class="stat__n" data-count="72.3" data-suf="%" data-dec="1">72,3%</p><p class="stat__t">das prefeituras ficaram sem selo de transparência no PNTP 2026.</p><p class="src">Atricon, Radar da Transparência Pública, ciclo 2026</p></div></div>
+    </div>
+    <div class="stack" style="--sp: 18px">
+      <ul class="pain"><li data-r>A campanha sai, mas não chega a quem mais precisa.</li><li data-r>O serviço está no portal, e o cidadão não encontra.</li><li data-r>O site não funciona bem no celular nem com leitor de tela.</li><li data-r>O boato corre no WhatsApp antes da nota oficial.</li><li data-r>Ninguém mede se a comunicação mudou alguma coisa.</li></ul>
+      <p class="closing" data-r>Não é vitrine. <span class="q">É serviço.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="s s--light" id="solucao" aria-labelledby="solucao-h">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>07 · A SOLUÇÃO</span></div>
+  <div class="s__in"><div class="head2"><div class="stack"><p class="lbl" data-r>A solução</p><h2 class="h2" id="solucao-h" data-words>O que o órgão sente. <em>O que a Vyral faz.</em></h2></div><p class="lead muted" data-r>Cada dor tem uma frente responsável no squad, e todas prestam contas no mesmo relatório.</p></div>
+    <ul class="fix"><li data-r><p class="fix__p">Fizemos a campanha e a procura não mudou.</p><p class="fix__s">Objetivo e indicador antes da peça: público, canal e meta, medidos no fim.</p></li><li data-r><p class="fix__p">O cidadão não acha o serviço no portal.</p><p class="fix__s">Portal organizado por tarefa, com busca, carta de serviços e teste com usuários.</p></li><li data-r><p class="fix__p">Nosso site não passa em acessibilidade.</p><p class="fix__s">Revisão e correção pelas normas, com Libras, legenda e alto contraste.</p></li><li data-r><p class="fix__p">O boato chegou antes da nota oficial.</p><p class="fix__s">Plano de resposta rápida: canal oficial, linguagem simples e monitoramento.</p></li><li data-r><p class="fix__p">Não sabemos o que a população pensa.</p><p class="fix__s">Pesquisa de satisfação e de opinião, com método e amostra declarados.</p></li><li data-r><p class="fix__p">A equipe é pequena e a demanda não para.</p><p class="fix__s">Squad dedicado e capacitação para a equipe do órgão seguir com autonomia.</p></li></ul>
+  </div>
+</section>
+
+<section class="s s--pink" id="prova" aria-labelledby="prova-h">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>08 · A PROVA</span></div>
+  <div class="s__in"><div class="head2"><div class="stack"><p class="lbl" data-r>A prova</p><h2 class="h2" id="prova-h" data-words>Os números mostram <em>onde está o cidadão</em>.</h2></div><p class="lead" data-r>O cidadão já está no celular e no WhatsApp, e resolver pelo digital custa menos para ele. Falta a comunicação fazer a ponte.</p></div>
+    <div class="proof"><div class="stat" data-r><p class="stat__n" data-count="157" data-suf=" mi">157 mi</p><p class="stat__t">de brasileiros usam a internet: 85% da população de 10 anos ou mais.</p><p class="src">Cetic.br, TIC Domicílios 2025 (dez/2025)</p></div><div class="stat" data-r><p class="stat__n" data-count="92" data-suf="%">92%</p><p class="stat__t">dos usuários de internet trocam mensagens por aplicativo, como o WhatsApp.</p><p class="src">Cetic.br, TIC Domicílios 2025 (dez/2025)</p></div><div class="stat" data-r><p class="stat__n" data-count="71" data-suf="%">71%</p><p class="stat__t">dos usuários de internet usaram um serviço público online em um ano. Nas classes D e E, 56%.</p><p class="src">Cetic.br, TIC Domicílios 2025 (dez/2025)</p></div><div class="stat" data-r><p class="stat__n" data-count="64" data-suf="%">64%</p><p class="stat__t">das prefeituras já recebem pedido de serviço pelo WhatsApp ou Telegram. Em 2023 eram 56%.</p><p class="src">Cetic.br, TIC Governo 2025 (jul/2026), autodeclarado</p></div><div class="stat" data-r><p class="stat__n" data-count="6.64" data-pre="R$ " data-dec="2">R$ 6,64</p><p class="stat__t">custa ao cidadão resolver um serviço pelo digital. No presencial, R$ 59,74.</p><p class="src">BID, Uso de serviços digitais: um retrato do Brasil (fev/2025)</p></div><div class="stat" data-r><p class="stat__n" data-count="46" data-suf="%">46%</p><p class="stat__t">dos brasileiros usam o WhatsApp para ver notícias, 10 pontos a mais em um ano.</p><p class="src">Reuters Institute, Digital News Report 2026 (amostra online)</p></div></div>
+  </div>
+</section>
+
+<section class="s" id="como-trabalhamos" aria-labelledby="como-trabalhamos-h">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>09 · COMO TRABALHAMOS</span></div>
+  <div class="s__in"><div class="head2"><div class="stack"><p class="lbl" data-r>Como trabalhamos</p><h2 class="h2" id="como-trabalhamos-h" data-words>Quatro etapas. <em>Tudo documentado.</em></h2></div><p class="lead muted" data-r>Cada entrega sai com registro do que foi feito, para quem e com que resultado. Pronto para o fiscal do contrato e para o controle.</p></div>
+    <ol class="steps"><li data-r><span class="num-o">01</span><h3 class="h3">Escuta e diagnóstico</h3><p>A demanda do órgão, o público e o ponto de partida de cada canal.</p></li><li data-r><span class="num-o">02</span><h3 class="h3">Plano e aprovação</h3><p>Objetivo, peças, cronograma e indicadores aprovados pelo órgão.</p></li><li data-r><span class="num-o">03</span><h3 class="h3">Produção e distribuição</h3><p>Campanhas, conteúdos, portais e canais em campo.</p></li><li data-r><span class="num-o">04</span><h3 class="h3">Medição e prestação de contas</h3><p>Relatório com entregas, alcance e resultado de cada ação.</p></li></ol>
+    <div class="track track--regras" data-r><p class="track__t">Regras que seguimos</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg><span><b>Constituição, art. 37, §1º:</b> caráter educativo, informativo ou de orientação social, sem promoção pessoal.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg><span><b>Lei 9.504/1997, art. 73:</b> o calendário eleitoral entra no plano desde o início.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5l-3.5 6M12 15l3.5 6"/></svg><span><b>Lei 13.146/2015, art. 63:</b> acessibilidade nos sites e nas peças.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Lei 12.527/2011:</b> transparência ativa, fácil de encontrar.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>LGPD:</b> dado do cidadão só com base legal, finalidade e segurança.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg><span><b>Prestação de contas:</b> relatório por entrega para o fiscal e o controle.</span></li></ul></div>
+  </div>
+</section>
+
+<section class="s end" id="proximos-passos" aria-labelledby="proximos-passos-h">
+  <div class="pdfmark"><img src="/brand/logo_horizontal_branca-252.png" alt=""><span>10 · PRÓXIMOS PASSOS</span></div>
+  <div class="s__in end__grid">
+    <div class="stack" style="--sp: 18px">
+      <p class="lbl" data-r>Próximos passos</p>
+      <h2 class="h2" id="proximos-passos-h" data-words>2027 é o ano de <em>estruturar</em>.</h2>
+      <p class="lead" data-r>Os governadores eleitos tomam posse em 6 de janeiro de 2027. Nas prefeituras, a eleição de outubro de 2028 limita o gasto com publicidade no 1º semestre e suspende a publicidade institucional a partir de julho. 2027 é o ano para estruturar.</p>
+      <div class="cta" data-r><a class="btn btn--pink" href="https://vyralmedia.com.br/#conversa" data-sheet>Falar conosco <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--line" href="vyral-media-apresentacao-licitacoes.pdf" download>Baixar em PDF</a></div>
+      <div class="contacts" data-r><a href="mailto:contato@vyralmedia.com.br">contato@vyralmedia.com.br</a><a href="https://vyralmedia.com.br/">vyralmedia.com.br</a><a href="https://www.instagram.com/vyralmedia.ag/">@vyralmedia.ag</a></div>
+    </div>
+    <ol class="go"><li data-r><span class="n">01</span><b>Conversa</b><span>Entendemos a demanda do órgão, o público e o prazo.</span></li><li data-r><span class="n">02</span><b>Diagnóstico</b><span>Avaliamos canais, portal, acessibilidade e o que já funciona.</span></li><li data-r><span class="n">03</span><b>Plano</b><span>Frentes, cronograma e indicadores, no formato que o processo pede.</span></li><li data-r><span class="n">04</span><b>Execução</b><span>Squad em campo e relatório a cada entrega.</span></li></ol>
+  </div>
+  <div class="s__in end__foot" data-r><img src="/brand/logo_horizontal_branca-252.png" alt="Vyral Media" width="252" height="51"><span class="sign">Criatividade que viraliza resultados.</span></div>
+</section>
+</main>
+<div class="sheet" id="falar" role="dialog" aria-modal="true" aria-labelledby="sheet-h" hidden>
+  <div class="sheet__back" data-close></div>
+  <div class="sheet__panel" tabindex="-1">
+    <div class="sheet__grip" aria-hidden="true"></div>
+    <button class="sheet__x" type="button" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <p class="lbl">Falar conosco</p>
+    <h2 id="sheet-h">Vamos falar sobre a comunicação do seu órgão.</h2>
+    <p class="sheet__lead">Conte a demanda, o público e o prazo. A gente retorna com atenção e com um próximo passo claro.</p>
+    <div class="sheet__acts">
+      <a class="btn btn--pink" href="https://vyralmedia.com.br/#conversa">Preencher o formulário <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--line" href="mailto:contato@vyralmedia.com.br?subject=Setor%20p%C3%BAblico%3A%20quero%20conversar%20com%20a%20Vyral">Mandar e-mail</a>
+      <a class="btn btn--line" href="https://www.instagram.com/vyralmedia.ag/">@vyralmedia.ag</a>
+    </div>
+    <div class="faq">
+      <h3>Perguntas frequentes</h3>
+      <details><summary>Como a Vyral pode ser contratada?</summary><p>Depende do objeto. Software, pesquisa, consultoria e treinamento seguem a Lei 14.133/2021. Publicidade, comunicação institucional, sites e gestão de redes seguem também a Lei 12.232/2010, por melhor técnica ou técnica e preço. O CNPJ da Vyral registra 19 atividades (CNAE), da publicidade ao software.</p></details>
+      <details><summary>Vocês fazem a comunicação do gestor?</summary><p>Fazemos a comunicação do órgão. As peças têm caráter educativo, informativo ou de orientação social e não levam nome, símbolo ou imagem de autoridade (Constituição, art. 37, §1º).</p></details>
+      <details><summary>E no ano de eleição?</summary><p>O plano já nasce com o calendário da Lei 9.504/1997 (art. 73): no 1º semestre do ano eleitoral o gasto com publicidade tem teto, e nos três meses antes do pleito a publicidade institucional para, salvo as exceções da lei. Na eleição municipal de 2028, a partir de julho.</p></details>
+      <details><summary>Como vocês tratam os dados do cidadão?</summary><p>Pela LGPD, o órgão é o controlador e a Vyral atua como operadora, seguindo as instruções dele: dado só para a finalidade pública, com base legal, segurança e opção de sair dos canais de mensagem.</p></details>
+      <details><summary>Atendem municípios pequenos?</summary><p>Sim. 68,5% dos municípios brasileiros têm até 20 mil habitantes (IBGE, estimativa 2026). O escopo se ajusta ao porte e à equipe do órgão, e as frentes podem começar separadas.</p></details>
+      <details><summary>Vocês treinam a equipe do órgão?</summary><p>Sim. Comunicação, linguagem simples, redes e ferramentas digitais. Falta de pessoas capacitadas é o principal motivo das prefeituras para não usar IA (40%, TIC Governo 2025).</p></details>
+      <details><summary>Quanto custa?</summary><p>Depende do objeto, do escopo e da forma de contratação. Depois do diagnóstico, a proposta chega com escopo, prazos e valores no formato que o processo pede.</p></details>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const html = document.documentElement;
+  const pdf = new URLSearchParams(location.search).has('pdf') || window.__VYRAL_PDF === true;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const anim = !pdf && !reduce && 'IntersectionObserver' in window;
+  if (pdf) { html.classList.add('pdf'); document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; }); }
+  if (anim) html.classList.add('anim');
+  const slides = [...document.querySelectorAll('.s')];
+  document.querySelector('.bar__t').textContent = String(slides.length).padStart(2, '0');
+
+  // a ordem de entrada dentro de cada tela
+  slides.forEach((s) => s.querySelectorAll('[data-r]').forEach((el, i) => el.style.setProperty('--d', i)));
+
+  // o título palavra a palavra: cada palavra na sua máscara (o leitor de tela lê o título inteiro pelo aria-label)
+  document.querySelectorAll('[data-words]').forEach((el) => {
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    let k = 0;
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 1) return walk(n);
+      if (n.nodeType !== 3) return;
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.append(' '); return; }
+        const w = document.createElement('span'), i = document.createElement('span');
+        w.className = 'w'; w.setAttribute('aria-hidden', 'true'); i.textContent = part; i.style.setProperty('--wd', k++);
+        w.append(i); frag.append(w);
+      });
+      n.replaceWith(frag);
+    });
+    walk(el);
+  });
+
+  // os números contam até o valor quando a tela chega
+  const fmt = (v, dec) => v.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const final = (el) => (el.dataset.pre || '') + fmt(parseFloat(el.dataset.count), +(el.dataset.dec || 0)) + (el.dataset.suf || '');
+  document.querySelectorAll('[data-count]').forEach((el) => { el.textContent = final(el); });
+  const count = (el) => {
+    const to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = 1500;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = (el.dataset.pre || '') + fmt(to * e, dec) + (el.dataset.suf || ''); if (k < 1) requestAnimationFrame(step); else el.textContent = final(el); };
+    requestAnimationFrame(step);
+  };
+
+  // os contadores da capa (curtidas, visualizações) não param de subir enquanto a capa está na tela
+  const ticks = [...document.querySelectorAll('[data-tick]')].map((el) => ({ el, n: parseInt(el.textContent.replace(/\D/g, ''), 10) || 0, step: +(el.dataset.tick || 30) }));
+  let tickTimer = null;
+  const likesOn = (on) => {
+    if (!anim || !ticks.length) return;
+    clearInterval(tickTimer);
+    if (on) tickTimer = setInterval(() => ticks.forEach((t) => { t.n += 1 + Math.floor(Math.random() * t.step); t.el.textContent = t.n.toLocaleString('pt-BR'); }), 380);
+  };
+
+  if (anim) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.target.id === 'capa') likesOn(e.isIntersecting);
+      if (!e.isIntersecting || e.target.classList.contains('in')) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(count);
+    }), { threshold: 0.22 });
+    slides.forEach((s) => io.observe(s));
+  } else slides.forEach((s) => s.classList.add('in'));
+
+  // o vídeo carrega só quando a tela está perto, e para fora da tela
+  if (!pdf) document.querySelectorAll('video[data-src]').forEach((v) => {
+    new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { if (!v.src) { v.src = v.dataset.src; v.load(); } if (!reduce) v.play().catch(() => {}); }
+      else if (v.src) v.pause();
+    }), { rootMargin: '200px 0px' }).observe(v);
+  });
+
+  // o painel "Falar conosco": sobe de baixo; fecha no X, no fundo escuro e no Esc; o foco fica dentro dele enquanto está aberto
+  const sheet = document.getElementById('falar'), panel = sheet ? sheet.querySelector('.sheet__panel') : null;
+  let lastFocus = null;
+  const isOpen = () => !!sheet && !sheet.hidden;
+  const open = () => {
+    lastFocus = document.activeElement; sheet.hidden = false; html.classList.add('sheet-open');
+    requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('open')));
+    panel.scrollTop = 0; setTimeout(() => sheet.querySelector('.sheet__x').focus({ preventScroll: true }), 60);
+  };
+  const close = () => {
+    sheet.classList.remove('open'); html.classList.remove('sheet-open');
+    setTimeout(() => { sheet.hidden = true; }, anim ? 450 : 0);
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  };
+  if (sheet) document.querySelectorAll('[data-sheet]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open(); }));
+  if (sheet) sheet.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', close));
+  if (sheet) sheet.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    const f = [...panel.querySelectorAll('a[href], button, summary')].filter((x) => x.offsetParent !== null);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+
+  // o número da tela, a linha de progresso e as setas do teclado
+  const cur = document.querySelector('.bar__c'), bar = document.querySelector('.prog i'), mq = document.querySelector('.marquee');
+  const here = () => { const y = scrollY + innerHeight * 0.5; const i = slides.findIndex((s) => s.offsetTop + s.offsetHeight > y); return i < 0 ? slides.length - 1 : i; };
+  const sync = () => {
+    const i = here(); cur.textContent = String(i + 1).padStart(2, '0');
+    document.body.dataset.last = String(i === slides.length - 1); document.body.dataset.first = String(i === 0);
+    const mr = mq ? mq.getBoundingClientRect() : null; document.body.dataset.mq = String(!!mr && mr.top < innerHeight && mr.bottom > 0); // os botões de baixo sobem só quando a faixa de serviços está na tela
+    document.body.dataset.tone = slides[i].classList.contains('s--pink') ? 'pink' : slides[i].classList.contains('s--light') ? 'light' : 'dark';
+    const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+  };
+  addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+  const go = (d) => { const i = Math.max(0, Math.min(slides.length - 1, here() + d)); slides[i].scrollIntoView({ behavior: anim ? 'smooth' : 'auto' }); };
+  addEventListener('keydown', (e) => {
+    if (isOpen() || e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
+    if (['ArrowDown', 'PageDown', 'ArrowRight'].includes(e.key) || (e.key === ' ' && !e.shiftKey)) { e.preventDefault(); go(1); }
+    else if (['ArrowUp', 'PageUp', 'ArrowLeft'].includes(e.key) || (e.key === ' ' && e.shiftKey)) { e.preventDefault(); go(-1); }
+  });
+  document.querySelector('.next').addEventListener('click', () => go(1));
+})();
+
+</script>
+</body>
+</html>
